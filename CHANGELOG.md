@@ -40,13 +40,13 @@ numbers.*
 - Crafting Old Fashioned creating extra tankards
 - Fix froststone cheese dupe (cutting board turns one froststone cheese wheel into 8 wedges, and 4 wedges craft back
   into a wheel)
-- Cattail can be planted on flooded farmland once again (Regression caused by NeoForge behaviour change)
 - Froststone cheese stout missing fermenting recipe
+- (Regression) Sake item using glass variant texture
+- **(1.21.1 only) (Regression) Cattail can be planted on flooded farmland once again (caused by NeoForge behavior change)
 - **(1.20.1 only)** Froststone cheese cutting recipe not loading
 - **(1.20.1 only)** Gluhwein from apples recipe using empty tag for apples
 - **(1.20.1 only)** Punch and compote being unobtainable without cropotopia
 - **(1.20.1 only)** Croptopia not being recognised as optional dependency
-- (Regression) Sake item using glass variant texture
 
 ### Technical
 
