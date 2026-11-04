@@ -22,7 +22,7 @@ numbers.*
 
 # Changelog
 
-## [v0.8.2.0] — Unreleased
+## [v0.8.2.0] — 2026-11-04
 
 ### Added
 
