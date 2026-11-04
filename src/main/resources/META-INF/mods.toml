@@ -78,7 +78,7 @@ side = "BOTH"
 [[dependencies.${ mod_id }]]
 modId = "cropotopia"
 mandatory = false
-versionRange = "${cropotopia_version_range}"
+versionRange = "${croptopia_version_range}"
 ordering = "AFTER"
 side = "BOTH"
 

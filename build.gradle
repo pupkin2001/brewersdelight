@@ -121,7 +121,7 @@ dependencies {
 	// Soft dependencies
 	implementation fg.deobf("curse.maven:corn-delight-577805:${corn_delight_version}")
 	runtimeOnly fg.deobf("curse.maven:mysterious-mountain-lib-368098:${mmlib_version}")
-	implementation fg.deobf("curse.maven:croptopia-415438:${cropotopia_version}")
+	implementation fg.deobf("curse.maven:croptopia-415438:${croptopia_version}")
 	runtimeOnly fg.deobf("curse.maven:epherolib-885449:${epherolib_version}")
 	
 	runtimeOnly fg.deobf("curse.maven:jei-238222:${jei_version}")
@@ -156,7 +156,7 @@ tasks.named('processResources', ProcessResources).configure {
 			farmersdelight_version_range : farmersdelight_version_range,
 			brewinandchewin_version_range: brewinandchewin_version_range,
 			corn_delight_version_range   : corn_delight_version_range,
-			cropotopia_version_range     : cropotopia_version_range,
+			croptopia_version_range     : croptopia_version_range,
 	]
 	inputs.properties replaceProperties
 	
