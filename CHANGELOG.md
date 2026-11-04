@@ -22,13 +22,44 @@ numbers.*
 
 # Changelog
 
+## [v0.8.2.0] — 2026-11-04
+
+### Added
+
+- Froststone cheese stout recipes
+
+### Changed
+
+- Recipes using grapes, ginger, barley or cherries accept more tag spellings
+- Vzvar and gluhwein from apples recipes accept vanilla apples
+
+### Fixed
+
+- Froststone cheese missing from Brewin' and Chewin' cheese tags and not being mineable with knives
+- Ripe froststone cheese wheel dropping nothing when broken
+- Crafting Old Fashioned creating extra tankards
+- Fix froststone cheese dupe (cutting board turns one froststone cheese wheel into 8 wedges, and 4 wedges craft back
+  into a wheel)
+- Cattail can be planted on flooded farmland once again (Regression caused by NeoForge behaviour change)
+- Froststone cheese stout missing fermenting recipe
+- **(1.20.1 only)** Froststone cheese cutting recipe not loading
+- **(1.20.1 only)** Gluhwein from apples recipe using empty tag for apples
+- **(1.20.1 only)** Punch and compote being unobtainable without cropotopia
+- **(1.20.1 only)** Croptopia not being recognised as optional dependency
+- (Regression) Sake item using glass variant texture
+
+### Technical
+
+- Recipe ID brewersdelight:frostsone_cheese_wheel_from_wedges → brewersdelight:froststone_cheese_wheel_from_wedges
+- New recipe type brewersdelight:cocktail
+
 ## [1.20.1-v0.8.1.1] — 2026-10-22
 
 ### Fixed
 
 - Game crashing without Croptopia installed
 - Froststone cheese liquid display pointing at a missing item
-- `#forge:cattail` failing to load unless every listed mod was installed
+- `#forge:cattail` tag failing to load unless every listed mod was installed
 - Croptopia wine and rum pouring recipes logging errors without Croptopia installed
 
 ## [v0.8.1] — 2026-10-17
@@ -44,10 +75,10 @@ numbers.*
 
 ### Added
 
-- Minecraft 1.21.1 NeoForge support **(1.21.1 only)**:
-  - Snow fungus now also generates in the three windswept biomes
-  - Elderflower can also be fermented with chorus flowers and spore blossoms
-  - Gut Wrecker can also be fermented with pufferfish
+- Minecraft 1.21.1 NeoForge support
+- **(1.21.1 only)** Snow fungus now also generates in the three windswept biomes
+- **(1.21.1 only)** Elderflower can also be fermented with chorus flowers and spore blossoms
+- **(1.21.1 only)** Gut Wrecker can also be fermented with pufferfish
 - Snow fungus
 - Froststone cheese
 
@@ -133,8 +164,8 @@ numbers.*
   - Scarlet Cheese Stout (Confusion 8400t → 1800t, Blindness 4200t → 1200t)
   - Gut Wrecker (Confusion 6000t → 3600t)
 - Recipes:
-  - Bourbon (Water 1000 mB, 8 min, normal temp, seeds/corn ×2 + apple ×2 → Water 1000 mB, 16 min, warm temp,
-    crops/corn ×4)
+  - Bourbon (Water 1000 mB, 8 min, normal temp, seeds/corn ×2 + apple ×2 → Water 1000 mB, 16 min, warm temp, crops/corn
+    ×4)
   - Brandy (Water 1000 mB, 8 min, normal temp → Cider 750 mB, 16 min, warm temp; output 1000 mB → 500 mB)
   - Cahors (Wine 250 mB, grape ×4 → grape ×2 + sugar ×2)
   - Cognac (Wine 250 mB, 8 min, normal temp, grape ×2 + apple ×2 → Wine 500 mB, 16 min, warm temp, grape ×2)
@@ -145,8 +176,8 @@ numbers.*
   - Gut wrecker (Milk 500 mB, normal temp → 250 mB, warm temp; output 1000 mB → 500 mB)
   - Melon schnapps, melon juice (250 mB, 8 min → 500 mB → 500 mB, 4 min → 750 mB)
   - Melon schnapps, water (8 min → 4 min)
-  - Moonshine (Braga 250 mB, 8 min, vegetables/corn ×2 + sugar ×2 → 500 mB → Braga 500 mB, 4 min, crops/corn ×2 +
-    sugar ×2 → 750 mB)
+  - Moonshine (Braga 250 mB, 8 min, vegetables/corn ×2 + sugar ×2 → 500 mB → Braga 500 mB, 4 min, crops/corn ×2 + sugar
+    ×2 → 750 mB)
   - Old-fashioned (Vodka + Bourbon + Tequila + Whisky → 4 → Bourbon or Whisky + Sugar + Bitter → 2)
   - Sake (normal temp → cold temp)
   - Scarlet cheese stout (Water 250 mB → Beer 500 mB)
