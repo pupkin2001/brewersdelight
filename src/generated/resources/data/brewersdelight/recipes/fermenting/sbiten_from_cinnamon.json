@@ -7,14 +7,9 @@
   "experience": 2.0,
   "fermentingtime": 19200,
   "ingredients": [
-    [
-      {
-        "tag": "forge:crops/cinnamon"
-      },
-      {
-        "tag": "forge:cinnamon"
-      }
-    ],
+    {
+      "tag": "forge:crops/cinnamon"
+    },
     [
       {
         "tag": "forge:crops/ginger"

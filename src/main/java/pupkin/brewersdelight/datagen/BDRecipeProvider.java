@@ -64,10 +64,13 @@ public class BDRecipeProvider extends RecipeProvider implements IConditionBuilde
 			LARGE_EXP = 2.0F;
 	
 	private static final Ingredient
+			FRUITS = anyOf("forge:fruits",
+			               Items.APPLE, Items.GOLDEN_APPLE, Items.ENCHANTED_GOLDEN_APPLE, Items.CHORUS_FRUIT, Items.MELON_SLICE);
+	
+	private static final Ingredient
 			GRAPES = anyOf("forge:fruits/grape", "forge:crops/grape", "forge:grapes"),
 			GINGER = anyOf("forge:crops/ginger", "forge:vegetables/ginger", "forge:gingers"),
-			CINNAMON = anyOf("forge:crops/cinnamon", "forge:cinnamon"),
-			BARLEY = anyOf("forge:crops/barley", "forge:grain/barley", "forge:barley");
+			BARLEY = anyOf("forge:crops/barley", "forge:grain/barley");
 	
 	public BDRecipeProvider(PackOutput output)
 	{
@@ -196,13 +199,13 @@ public class BDRecipeProvider extends RecipeProvider implements IConditionBuilde
 		                       FAST_FERMENTING, NORMAL_TEMPERATURE, SMALL_EXP,
 		                       BrewersFluids.PUNCH.id(), 1000,
 		                       List.of(unlock("has_tankard", BnCItems.TANKARD)),
-		                       "forge:fruits", "forge:fruits", "forge:fruits", Items.SUGAR);
+		                       FRUITS, FRUITS, FRUITS, Items.SUGAR);
 		createFermentingRecipe(consumer, "toddy", "drinks",
 		                       BnCFluids.MEAD, 500,
 		                       FAST_FERMENTING, WARM_TEMPERATURE, SMALL_EXP,
 		                       BrewersFluids.TODDY.id(), 500,
 		                       List.of(unlock("has_tankard", BnCItems.TANKARD)),
-		                       CINNAMON, Items.HONEY_BOTTLE);
+		                       "forge:crops/cinnamon", Items.HONEY_BOTTLE);
 		createFermentingRecipe(consumer, "wine", "drinks",
 		                       Fluids.WATER, 1000,
 		                       NORMAL_FERMENTING, NORMAL_TEMPERATURE, SMALL_EXP,
@@ -381,7 +384,7 @@ public class BDRecipeProvider extends RecipeProvider implements IConditionBuilde
 		                       LONG_FERMENTING, WARM_TEMPERATURE, LARGE_EXP,
 		                       BrewersFluids.SBITEN.id(), 1000,
 		                       List.of(unlock("has_tankard", BnCItems.TANKARD)),
-		                       CINNAMON, GINGER);
+		                       "forge:crops/cinnamon", GINGER);
 		createFermentingRecipe(consumer, "syta", "drinks",
 		                       Fluids.WATER, 500,
 		                       FAST_FERMENTING, NORMAL_TEMPERATURE, SMALL_EXP,
