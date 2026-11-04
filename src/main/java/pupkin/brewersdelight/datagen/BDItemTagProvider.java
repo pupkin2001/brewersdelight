@@ -51,6 +51,8 @@ public class BDItemTagProvider extends ItemTagsProvider
 		assert BnCItems.WITHERING_DROSS.getKey() != null;
 		tag(BrewersTags.CHALLENGE_DRINKS).add(BnCItems.WITHERING_DROSS.getKey());
 		addBoozeItems(BrewersItems.CHALLENGE_DRINKS, BrewersTags.CHALLENGE_DRINKS);
+
+		tag(BnCTags.CHEESE_WEDGES).add(BrewersItems.FROSTSTONE_CHEESE_WEDGE.get());
 	}
 	
 	private void addBoozeItems(DeferredRegister<Item> registry, TagKey<Item> tagKey)
