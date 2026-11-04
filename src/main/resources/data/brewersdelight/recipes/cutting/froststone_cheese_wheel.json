@@ -6,14 +6,12 @@
   ],
   "result": [
     {
-      "item": {
-        "count": 8,
-        "id": "brewersdelight:froststone_cheese_wedge"
-      }
+      "count": 4,
+      "item": "brewersdelight:froststone_cheese_wedge"
     }
   ],
   "tool": {
-    "tag": "c:tools/knife"
+    "tag": "forge:tools/knives"
   },
   "type": "farmersdelight:cutting"
 }
