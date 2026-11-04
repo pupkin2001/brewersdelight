@@ -7,12 +7,28 @@
   "experience": 1.0,
   "fermentingtime": 9600,
   "ingredients": [
-    {
-      "tag": "forge:fruits/grape"
-    },
-    {
-      "tag": "forge:fruits/grape"
-    },
+    [
+      {
+        "tag": "forge:fruits/grape"
+      },
+      {
+        "tag": "forge:crops/grape"
+      },
+      {
+        "tag": "forge:grapes"
+      }
+    ],
+    [
+      {
+        "tag": "forge:fruits/grape"
+      },
+      {
+        "tag": "forge:crops/grape"
+      },
+      {
+        "tag": "forge:grapes"
+      }
+    ],
     {
       "item": "minecraft:sugar"
     },

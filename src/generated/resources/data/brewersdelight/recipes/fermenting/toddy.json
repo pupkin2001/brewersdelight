@@ -7,9 +7,14 @@
   "experience": 0.5,
   "fermentingtime": 4800,
   "ingredients": [
-    {
-      "tag": "forge:crops/cinnamon"
-    },
+    [
+      {
+        "tag": "forge:crops/cinnamon"
+      },
+      {
+        "tag": "forge:cinnamon"
+      }
+    ],
     {
       "item": "minecraft:honey_bottle"
     }

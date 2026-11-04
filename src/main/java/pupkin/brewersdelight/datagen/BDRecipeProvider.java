@@ -14,8 +14,13 @@ import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.FinishedRecipe;
 import net.minecraft.data.recipes.RecipeProvider;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraftforge.common.ForgeMod;
@@ -30,6 +35,7 @@ import umpaz.brewinandchewin.common.registry.BnCFluids;
 import umpaz.brewinandchewin.common.registry.BnCItems;
 import vectorwing.farmersdelight.common.registry.ModItems;
 
+import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 import java.util.function.Consumer;
@@ -57,6 +63,12 @@ public class BDRecipeProvider extends RecipeProvider implements IConditionBuilde
 			MEDIUM_EXP = 1.0F,
 			LARGE_EXP = 2.0F;
 	
+	private static final Ingredient
+			GRAPES = anyOf("forge:fruits/grape", "forge:crops/grape", "forge:grapes"),
+			GINGER = anyOf("forge:crops/ginger", "forge:vegetables/ginger", "forge:gingers"),
+			CINNAMON = anyOf("forge:crops/cinnamon", "forge:cinnamon"),
+			BARLEY = anyOf("forge:crops/barley", "forge:grain/barley", "forge:barley");
+	
 	public BDRecipeProvider(PackOutput output)
 	{
 		super(output);
@@ -65,6 +77,25 @@ public class BDRecipeProvider extends RecipeProvider implements IConditionBuilde
 	private static ResourceLocation glassVariant(ResourceLocation drinkId)
 	{
 		return ResourceLocation.fromNamespaceAndPath(drinkId.getNamespace(), drinkId.getPath() + "_glass");
+	}
+	
+	private static TagKey<Item> itemTag(String id)
+	{
+		return ItemTags.create(ResourceLocation.parse(id));
+	}
+	
+	// Any of several tags (String tag representations) or items, written as a JSON array of alternatives
+	private static Ingredient anyOf(Object... alternatives)
+	{
+		return Ingredient.fromValues(Arrays.stream(alternatives).map(alternative -> {
+			if (alternative instanceof ItemLike item) {
+				return new Ingredient.ItemValue(new ItemStack(item));
+			} else if (alternative instanceof String s) {
+				return new Ingredient.TagValue(itemTag(s));
+			} else {
+				throw new IllegalArgumentException("Alternative must be an Item or String tag representation: " + alternative);
+			}
+		}));
 	}
 	
 	// Shared ingredient serializer used by fermenting, cooking, and shaped key entries.
@@ -171,13 +202,13 @@ public class BDRecipeProvider extends RecipeProvider implements IConditionBuilde
 		                       FAST_FERMENTING, WARM_TEMPERATURE, SMALL_EXP,
 		                       BrewersFluids.TODDY.id(), 500,
 		                       List.of(unlock("has_tankard", BnCItems.TANKARD)),
-		                       "forge:crops/cinnamon", Items.HONEY_BOTTLE);
+		                       CINNAMON, Items.HONEY_BOTTLE);
 		createFermentingRecipe(consumer, "wine", "drinks",
 		                       Fluids.WATER, 1000,
 		                       NORMAL_FERMENTING, NORMAL_TEMPERATURE, SMALL_EXP,
 		                       BrewersFluids.WINE.id(), 1000,
 		                       List.of(unlock("has_tankard", BnCItems.TANKARD)),
-		                       "forge:fruits/grape", "forge:fruits/grape", "forge:fruits/grape", "forge:fruits/grape");
+		                       GRAPES, GRAPES, GRAPES, GRAPES);
 		//		createFermentingRecipe(consumer, "red_wine", "drinks", // TODO
 		//		                       Fluids.WATER, 1000,
 		//		                       NORMAL_FERMENTING, NORMAL_TEMPERATURE, SMALL_EXP,
@@ -281,7 +312,7 @@ public class BDRecipeProvider extends RecipeProvider implements IConditionBuilde
 		                       NORMAL_FERMENTING, NORMAL_TEMPERATURE, MEDIUM_EXP,
 		                       BrewersFluids.BITTER.source().getId(), 500,
 		                       List.of(unlock("has_tankard", BnCItems.TANKARD)),
-		                       "forge:crops/ginger", "forge:raisins");
+		                       GINGER, "forge:raisins");
 		createFermentingRecipe(consumer, "bourbon", "drinks",
 		                       Fluids.WATER, 1000,
 		                       LONG_FERMENTING, WARM_TEMPERATURE,
@@ -294,13 +325,13 @@ public class BDRecipeProvider extends RecipeProvider implements IConditionBuilde
 		                       NORMAL_FERMENTING, NORMAL_TEMPERATURE, MEDIUM_EXP,
 		                       BrewersFluids.CAHORS.id(), 500,
 		                       List.of(unlock("has_tankard", BnCItems.TANKARD)),
-		                       "forge:fruits/grape", "forge:fruits/grape", Items.SUGAR, Items.SUGAR);
+		                       GRAPES, GRAPES, Items.SUGAR, Items.SUGAR);
 		createFermentingRecipe(consumer, "cognac", "drinks",
 		                       BrewersFluids.WINE.id(), 500,
 		                       LONG_FERMENTING, WARM_TEMPERATURE, MEDIUM_EXP, // oak aging abstractions, see bourbon comment
 		                       BrewersFluids.COGNAC.id(), 500,
 		                       List.of(unlock("has_tankard", BnCItems.TANKARD)),
-		                       "forge:fruits/grape", "forge:fruits/grape");
+		                       GRAPES, GRAPES);
 		createFermentingRecipe(consumer, "liqueur", "drinks",
 		                       BnCFluids.HONEY_FLUID, 500,
 		                       NORMAL_FERMENTING, NORMAL_TEMPERATURE, MEDIUM_EXP,
@@ -336,7 +367,7 @@ public class BDRecipeProvider extends RecipeProvider implements IConditionBuilde
 		                       LONG_FERMENTING, WARM_TEMPERATURE, MEDIUM_EXP,
 		                       BrewersFluids.WHISKY.id(), 1000,
 		                       List.of(unlock("has_tankard", BnCItems.TANKARD)),
-		                       "forge:crops/barley", "forge:crops/barley", "forge:crops/barley");
+		                       BARLEY, BARLEY, BARLEY);
 		
 		// Vintage
 		createFermentingRecipe(consumer, "sbiten", "drinks",
@@ -350,7 +381,7 @@ public class BDRecipeProvider extends RecipeProvider implements IConditionBuilde
 		                       LONG_FERMENTING, WARM_TEMPERATURE, LARGE_EXP,
 		                       BrewersFluids.SBITEN.id(), 1000,
 		                       List.of(unlock("has_tankard", BnCItems.TANKARD)),
-		                       "forge:crops/cinnamon", "forge:crops/ginger");
+		                       CINNAMON, GINGER);
 		createFermentingRecipe(consumer, "syta", "drinks",
 		                       Fluids.WATER, 500,
 		                       FAST_FERMENTING, NORMAL_TEMPERATURE, SMALL_EXP,
@@ -766,6 +797,11 @@ public class BDRecipeProvider extends RecipeProvider implements IConditionBuilde
 				
 				JsonArray ingredientsJson = new JsonArray();
 				for (Object ingredient : ingredients) {
+					if (ingredient instanceof Ingredient alternatives) {
+						ingredientsJson.add(alternatives.toJson());
+						continue;
+					}
+					
 					JsonObject ingredientJson = new JsonObject();
 					if (ingredient instanceof Item) {
 						// Regular item

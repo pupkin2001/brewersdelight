@@ -7,15 +7,39 @@
   "experience": 1.0,
   "fermentingtime": 19200,
   "ingredients": [
-    {
-      "tag": "forge:crops/barley"
-    },
-    {
-      "tag": "forge:crops/barley"
-    },
-    {
-      "tag": "forge:crops/barley"
-    }
+    [
+      {
+        "tag": "forge:crops/barley"
+      },
+      {
+        "tag": "forge:grain/barley"
+      },
+      {
+        "tag": "forge:barley"
+      }
+    ],
+    [
+      {
+        "tag": "forge:crops/barley"
+      },
+      {
+        "tag": "forge:grain/barley"
+      },
+      {
+        "tag": "forge:barley"
+      }
+    ],
+    [
+      {
+        "tag": "forge:crops/barley"
+      },
+      {
+        "tag": "forge:grain/barley"
+      },
+      {
+        "tag": "forge:barley"
+      }
+    ]
   ],
   "recipe_book_tab": "drinks",
   "result": {

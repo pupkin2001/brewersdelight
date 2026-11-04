@@ -2,12 +2,25 @@
   "cookingtime": 200,
   "experience": 1.0,
   "ingredients": [
-    {
-      "tag": "forge:fruits/grape"
-    },
-    {
-      "tag": "forge:crops/cinnamon"
-    },
+    [
+      {
+        "tag": "forge:fruits/grape"
+      },
+      {
+        "tag": "forge:crops/grape"
+      },
+      {
+        "tag": "forge:grapes"
+      }
+    ],
+    [
+      {
+        "tag": "forge:crops/cinnamon"
+      },
+      {
+        "tag": "forge:cinnamon"
+      }
+    ],
     {
       "item": "minecraft:sugar"
     },

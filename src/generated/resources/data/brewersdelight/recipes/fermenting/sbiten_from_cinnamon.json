@@ -7,12 +7,25 @@
   "experience": 2.0,
   "fermentingtime": 19200,
   "ingredients": [
-    {
-      "tag": "forge:crops/cinnamon"
-    },
-    {
-      "tag": "forge:crops/ginger"
-    }
+    [
+      {
+        "tag": "forge:crops/cinnamon"
+      },
+      {
+        "tag": "forge:cinnamon"
+      }
+    ],
+    [
+      {
+        "tag": "forge:crops/ginger"
+      },
+      {
+        "tag": "forge:vegetables/ginger"
+      },
+      {
+        "tag": "forge:gingers"
+      }
+    ]
   ],
   "recipe_book_tab": "drinks",
   "result": {

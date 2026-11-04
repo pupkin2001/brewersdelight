@@ -7,9 +7,17 @@
   "experience": 1.0,
   "fermentingtime": 9600,
   "ingredients": [
-    {
-      "tag": "forge:crops/ginger"
-    },
+    [
+      {
+        "tag": "forge:crops/ginger"
+      },
+      {
+        "tag": "forge:vegetables/ginger"
+      },
+      {
+        "tag": "forge:gingers"
+      }
+    ],
     {
       "tag": "forge:raisins"
     }

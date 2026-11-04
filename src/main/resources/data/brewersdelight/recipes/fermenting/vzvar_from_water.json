@@ -15,6 +15,12 @@
       },
       {
         "tag": "forge:fruits/cherry"
+      },
+      {
+        "tag": "forge:crops/cherry"
+      },
+      {
+        "tag": "forge:cherries"
       }
     ],
     {
