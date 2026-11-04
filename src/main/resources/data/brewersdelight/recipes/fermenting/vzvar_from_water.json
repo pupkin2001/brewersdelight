@@ -11,6 +11,9 @@
         "tag": "forge:fruits/apple"
       },
       {
+        "item": "minecraft:apple"
+      },
+      {
         "tag": "forge:fruits/cherry"
       }
     ],

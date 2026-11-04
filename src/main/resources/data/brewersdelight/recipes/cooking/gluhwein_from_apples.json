@@ -2,12 +2,22 @@
   "cookingtime": 200,
   "experience": 1.0,
   "ingredients": [
-    {
-      "tag": "forge:fruits/apples"
-    },
-    {
-      "tag": "forge:fruits/apples"
-    },
+    [
+      {
+        "tag": "forge:fruits/apple"
+      },
+      {
+        "item": "minecraft:apple"
+      }
+    ],
+    [
+      {
+        "tag": "forge:fruits/apple"
+      },
+      {
+        "item": "minecraft:apple"
+      }
+    ],
     {
       "item": "minecraft:sugar"
     },
