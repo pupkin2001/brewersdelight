@@ -10,6 +10,7 @@ import pupkin.brewersdelight.block.BrewersBlocks;
 import pupkin.brewersdelight.item.BrewersItems;
 import pupkin.brewersdelight.misc.BrewersDelightTab;
 import pupkin.brewersdelight.misc.BrewersFluids;
+import pupkin.brewersdelight.misc.BrewersRecipes;
 
 @Mod(BrewersDelight.MOD_ID)
 @Mod.EventBusSubscriber(modid = BrewersDelight.MOD_ID)
@@ -26,6 +27,7 @@ public class BrewersDelight
 		BrewersBlocks.register(eventBus);
 		BrewersFluids.register(eventBus);
 		BrewersItems.register(eventBus);
+		BrewersRecipes.register(eventBus);
 		BrewersDelightTab.CREATIVE_TABS.register(eventBus);
 		
 		MinecraftForge.EVENT_BUS.register(this);
