@@ -31,7 +31,9 @@
         "tag": "c:grapes"
       }
     ],
-    [],
+    {
+      "item": "minecraft:charcoal"
+    },
     []
   ],
   "result": {

@@ -61,16 +61,6 @@
       },
       "trigger": "minecraft:inventory_changed"
     },
-    "bc_kombucha": {
-      "conditions": {
-        "items": [
-          {
-            "items": "brewinandchewin:kombucha"
-          }
-        ]
-      },
-      "trigger": "minecraft:inventory_changed"
-    },
     "bc_mead": {
       "conditions": {
         "items": [
@@ -520,9 +510,6 @@
     ],
     [
       "bc_withering_dross"
-    ],
-    [
-      "bc_kombucha"
     ],
     [
       "braga"
