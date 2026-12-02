@@ -291,10 +291,10 @@ public class BDRecipeProvider extends RecipeProvider implements IConditionBuilde
 		createFermentingRecipe(consumer, "bourbon", "drinks",
 		                       Tags.Fluids.WATER, 1000,
 		                       LONG_FERMENTING, WARM_TEMPERATURE,
-		                       MEDIUM_EXP, // the cellar/oak abstraction as the only thing separating bourbon from corn whiskey is aging in charred oak
+		                       MEDIUM_EXP,
 		                       BrewersFluids.BOURBON.id(), 1000,
 		                       List.of(unlock("has_tankard", BnCItems.TANKARD)),
-		                       "c:crops/corn", "c:crops/corn", "c:crops/corn", "c:crops/corn");
+		                       "c:crops/corn", "c:crops/corn", "c:crops/corn", Items.CHARCOAL);
 		createFermentingRecipe(consumer, "cahors", "drinks",
 		                       BrewersFluids.WINE.id(), 250,
 		                       NORMAL_FERMENTING, NORMAL_TEMPERATURE, MEDIUM_EXP,
@@ -303,10 +303,10 @@ public class BDRecipeProvider extends RecipeProvider implements IConditionBuilde
 		                       GRAPES, GRAPES, Items.SUGAR, Items.SUGAR);
 		createFermentingRecipe(consumer, "cognac", "drinks",
 		                       BrewersFluids.WINE.id(), 500,
-		                       LONG_FERMENTING, WARM_TEMPERATURE, MEDIUM_EXP, // oak aging abstractions, see bourbon comment
+		                       LONG_FERMENTING, WARM_TEMPERATURE, MEDIUM_EXP,
 		                       BrewersFluids.COGNAC.id(), 500,
 		                       List.of(unlock("has_tankard", BnCItems.TANKARD)),
-		                       GRAPES, GRAPES);
+		                       GRAPES, GRAPES, Items.CHARCOAL);
 		createFermentingRecipe(consumer, "liqueur", "drinks",
 		                       Tags.Fluids.HONEY, 500,
 		                       NORMAL_FERMENTING, NORMAL_TEMPERATURE, MEDIUM_EXP,
