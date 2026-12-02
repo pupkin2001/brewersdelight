@@ -1,0 +1,104 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:or",
+      "values": [
+        {
+          "type": "neoforge:not",
+          "value": {
+            "type": "neoforge:tag_empty",
+            "tag": "c:fruits/grape"
+          }
+        },
+        {
+          "type": "neoforge:not",
+          "value": {
+            "type": "neoforge:tag_empty",
+            "tag": "c:crops/grape"
+          }
+        },
+        {
+          "type": "neoforge:not",
+          "value": {
+            "type": "neoforge:tag_empty",
+            "tag": "c:grapes"
+          }
+        }
+      ]
+    }
+  ],
+  "parent": "brewersdelight:every_drink",
+  "criteria": {
+    "cahors": {
+      "conditions": {
+        "items": [
+          {
+            "items": "brewersdelight:cahors"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "cognac": {
+      "conditions": {
+        "items": [
+          {
+            "items": "brewersdelight:cognac"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "vermouth_glow_berries": {
+      "conditions": {
+        "items": [
+          {
+            "items": "brewersdelight:vermouth_glow_berries"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "vermouth_mushroom": {
+      "conditions": {
+        "items": [
+          {
+            "items": "brewersdelight:vermouth_mushroom"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.every_grape_drink.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "brewersdelight:cahors"
+    },
+    "title": {
+      "translate": "advancements.every_grape_drink.title"
+    }
+  },
+  "requirements": [
+    [
+      "vermouth_glow_berries"
+    ],
+    [
+      "vermouth_mushroom"
+    ],
+    [
+      "cahors"
+    ],
+    [
+      "cognac"
+    ]
+  ],
+  "rewards": {
+    "experience": 100
+  },
+  "sends_telemetry_event": true
+}

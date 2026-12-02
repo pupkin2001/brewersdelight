@@ -1,0 +1,72 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:crops/corn"
+      }
+    }
+  ],
+  "parent": "brewersdelight:every_drink",
+  "criteria": {
+    "bourbon": {
+      "conditions": {
+        "items": [
+          {
+            "items": "brewersdelight:bourbon"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "corn_whisky": {
+      "conditions": {
+        "items": [
+          {
+            "items": "brewersdelight:corn_whisky"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "moonshine": {
+      "conditions": {
+        "items": [
+          {
+            "items": "brewersdelight:moonshine"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.every_corn_drink.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "brewersdelight:corn_whisky"
+    },
+    "title": {
+      "translate": "advancements.every_corn_drink.title"
+    }
+  },
+  "requirements": [
+    [
+      "corn_whisky"
+    ],
+    [
+      "moonshine"
+    ],
+    [
+      "bourbon"
+    ]
+  ],
+  "rewards": {
+    "experience": 100
+  },
+  "sends_telemetry_event": true
+}
