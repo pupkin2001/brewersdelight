@@ -45,15 +45,6 @@ jobs:
           rm -rf src/generated/resources
           ./gradlew runData
 
-      - name: Check Generated Resources Are Committed
-        run: |
-          git add --intent-to-add src/generated
-          if ! git diff --quiet -- src/generated; then
-            echo "::error::src/generated is out of date. Run the runData task and commit the result."
-            git diff --stat -- src/generated
-            exit 1
-          fi
-
       - name: Save Gradle Cache
         if: steps.cache.outputs.cache-hit != 'true'
         uses: actions/cache/save@v6
@@ -62,6 +53,15 @@ jobs:
             ~/.gradle
             ~/gradle
           key: ${{ steps.cache.outputs.cache-primary-key }}
+
+      - name: Check Generated Resources Are Committed
+        run: |
+          git add --intent-to-add src/generated
+          if ! git diff --quiet -- src/generated; then
+            echo "::error::src/generated is out of date. Run the runData task and commit the result."
+            git diff --stat -- src/generated
+            exit 1
+          fi
 
       - name: Build
         run: ./gradlew build
