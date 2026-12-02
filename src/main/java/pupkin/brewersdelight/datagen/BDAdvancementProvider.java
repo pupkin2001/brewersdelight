@@ -47,6 +47,26 @@ public class BDAdvancementProvider extends AdvancementProvider
 		}
 		
 		/**
+		 * Brewin' and Chewin' drinks whose only recipe needs a mod that is not a dependency of either mod (kombucha needs Farmer's Respite).
+		 */
+		private static final Set<String> BNC_DRINKS_NEEDING_OTHER_MODS = Set.of("kombucha");
+		
+		private static List<Item> bncDrinksExcept(Set<String> excludedIds)
+		{
+			return bncDrinks().stream()
+			                  .filter(item -> !excludedIds.contains(BuiltInRegistries.ITEM.getKey(item).getPath()))
+			                  .toList();
+		}
+		
+		/**
+		 * Brewin' and Chewin' challenge drinks ({@link BrewersItems#CHALLENGE_DRINKS} for B&C)
+		 */
+		private static List<Item> bncChallengeDrinks()
+		{
+			return List.of(BnCItems.DREAD_NOG, BnCItems.STEEL_TOE_STOUT, BnCItems.WITHERING_DROSS);
+		}
+		
+		/**
 		 * A helper function that generates an advancement.
 		 *
 		 * @param consumer           The consumer to save the advancement.
@@ -122,7 +142,7 @@ public class BDAdvancementProvider extends AdvancementProvider
 					BrewersItems.WHISKY.get(),
 					"every_drink",
 					builder -> {
-						addCriteria(bncDrinks(), builder, null, "bc_");
+						addCriteria(bncDrinksExcept(BNC_DRINKS_NEEDING_OTHER_MODS), builder, null, "bc_");
 						List.of(BrewersItems.DRINKS).forEach(reg -> addCriteriaFromRegistry(reg, builder, null));
 						List.of(BrewersItems.VINTAGE_DRINKS).forEach(reg -> addCriteriaFromRegistry(reg, builder, null));
 					},
@@ -175,7 +195,7 @@ public class BDAdvancementProvider extends AdvancementProvider
 					"any_challenge_drink",
 					builder -> {
 						List<String> criteria = new ArrayList<>();
-						addCriteria(bncDrinks(), builder, criteria, "bc_");
+						bncChallengeDrinks().forEach(drink -> criteria.add(addCriterion(builder, drink, "bc_")));
 						List.of(BrewersItems.CHALLENGE_DRINKS).forEach(reg -> addCriteriaFromRegistry(reg, builder, criteria));
 						builder.requirements(AdvancementRequirements.anyOf(criteria));
 					},
@@ -193,9 +213,7 @@ public class BDAdvancementProvider extends AdvancementProvider
 					BrewersItems.GUT_WRECKER.get(),
 					"every_challenge_drink",
 					builder -> {
-						addCriterion(builder, BnCItems.DREAD_NOG, "bc_");
-						addCriterion(builder, BnCItems.STEEL_TOE_STOUT, "bc_");
-						addCriterion(builder, BnCItems.WITHERING_DROSS, "bc_");
+						bncChallengeDrinks().forEach(drink -> addCriterion(builder, drink, "bc_"));
 						addCriteriaFromRegistry(BrewersItems.CHALLENGE_DRINKS, builder, null);
 					},
 					null,
@@ -245,11 +263,12 @@ public class BDAdvancementProvider extends AdvancementProvider
 			addCriterion(builder, item, "");
 		}
 		
-		private void addCriterion(Advancement.Builder builder, Item item, String prefix)
+		private String addCriterion(Advancement.Builder builder, Item item, String prefix)
 		{
 			String key = prefix + BuiltInRegistries.ITEM.getKey(item).getPath();
 			BrewersDelight.LOGGER.debug("Adding criterion for item : {} with id : {} to advancement builder : {}", item, key, builder);
 			builder.addCriterion(key, InventoryChangeTrigger.TriggerInstance.hasItems(item));
+			return key;
 		}
 	}
 }
