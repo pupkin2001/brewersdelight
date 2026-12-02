@@ -1,7 +1,7 @@
 {
   "type": "brewinandchewin:fermenting",
   "base_fluid": {
-    "amount": 500,
+    "amount": 1000,
     "ingredient": {
       "id": "brewersdelight:liqueur"
     }
@@ -19,14 +19,26 @@
         "tag": "c:gingers"
       }
     ],
+    [
+      {
+        "tag": "c:crops/ginger"
+      },
+      {
+        "tag": "c:vegetables/ginger"
+      },
+      {
+        "tag": "c:gingers"
+      }
+    ],
     {
       "tag": "c:raisins"
     },
-    [],
-    []
+    {
+      "tag": "c:raisins"
+    }
   ],
   "result": {
-    "amount": 500,
+    "amount": 1000,
     "id": "brewersdelight:bitter"
   }
 }

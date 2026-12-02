@@ -1,7 +1,7 @@
 {
   "type": "brewinandchewin:fermenting",
   "base_fluid": {
-    "amount": 500,
+    "amount": 1000,
     "ingredient": {
       "id": "brewersdelight:wine"
     }
@@ -22,7 +22,7 @@
     }
   ],
   "result": {
-    "amount": 500,
+    "amount": 1000,
     "id": "brewersdelight:vermouth_glow_berries"
   }
 }

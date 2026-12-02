@@ -1,19 +1,23 @@
 {
   "type": "brewinandchewin:fermenting",
   "base_fluid": {
-    "amount": 500,
+    "amount": 1000,
     "ingredient": {
-      "id": "brewersdelight:rum"
+      "tag": "#c:water"
     }
   },
   "experience": 0.5,
   "fermenting_time": 4800,
   "ingredients": [
     {
+      "item": "brewersdelight:rum"
+    },
+    {
+      "item": "brewersdelight:rum"
+    },
+    {
       "item": "minecraft:sugar"
     },
-    [],
-    [],
     []
   ],
   "result": {

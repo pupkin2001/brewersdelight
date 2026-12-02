@@ -1,7 +1,7 @@
 {
   "type": "brewinandchewin:fermenting",
   "base_fluid": {
-    "amount": 500,
+    "amount": 1000,
     "ingredient": {
       "tag": "#brewinandchewin:mead"
     }
@@ -13,13 +13,17 @@
       "tag": "c:crops/cinnamon"
     },
     {
+      "tag": "c:crops/cinnamon"
+    },
+    {
       "item": "minecraft:honey_bottle"
     },
-    [],
-    []
+    {
+      "item": "minecraft:honey_bottle"
+    }
   ],
   "result": {
-    "amount": 500,
+    "amount": 1000,
     "id": "brewersdelight:toddy"
   },
   "temperature": 4

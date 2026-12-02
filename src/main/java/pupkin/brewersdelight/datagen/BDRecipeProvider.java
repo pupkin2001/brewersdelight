@@ -161,11 +161,11 @@ public class BDRecipeProvider extends RecipeProvider implements IConditionBuilde
 		                       List.of(unlock("has_tankard", BnCItems.TANKARD)),
 		                       "c:foods/bread", "c:foods/bread", "c:foods/bread", "c:foods/bread");
 		createFermentingRecipe(consumer, "grog", "drinks",
-		                       BrewersFluids.RUM.id(), 500, // watered-down rum
+		                       Tags.Fluids.WATER, 1000, // watered-down rum
 		                       FAST_FERMENTING, NORMAL_TEMPERATURE, SMALL_EXP,
 		                       BrewersFluids.GROG.id(), 1000,
 		                       List.of(unlock("has_tankard", BnCItems.TANKARD)),
-		                       Items.SUGAR);
+		                       BrewersItems.RUM, BrewersItems.RUM, Items.SUGAR);
 		createFermentingRecipe(consumer, "punch", "drinks",
 		                       Tags.Fluids.WATER, 1000,
 		                       FAST_FERMENTING, NORMAL_TEMPERATURE, SMALL_EXP,
@@ -173,11 +173,11 @@ public class BDRecipeProvider extends RecipeProvider implements IConditionBuilde
 		                       List.of(unlock("has_tankard", BnCItems.TANKARD)),
 		                       FRUITS, FRUITS, FRUITS, Items.SUGAR);
 		createFermentingRecipe(consumer, "toddy", "drinks",
-		                       BnCTags.Fluids.MEAD, 500,
+		                       BnCTags.Fluids.MEAD, 1000,
 		                       FAST_FERMENTING, WARM_TEMPERATURE, SMALL_EXP,
-		                       BrewersFluids.TODDY.id(), 500,
+		                       BrewersFluids.TODDY.id(), 1000,
 		                       List.of(unlock("has_tankard", BnCItems.TANKARD)),
-		                       "c:crops/cinnamon", Items.HONEY_BOTTLE);
+		                       "c:crops/cinnamon", "c:crops/cinnamon", Items.HONEY_BOTTLE, Items.HONEY_BOTTLE);
 		createFermentingRecipe(consumer, "wine", "drinks",
 		                       Tags.Fluids.WATER, 1000,
 		                       NORMAL_FERMENTING, NORMAL_TEMPERATURE, SMALL_EXP,
@@ -205,29 +205,29 @@ public class BDRecipeProvider extends RecipeProvider implements IConditionBuilde
 		                       List.of(unlock("has_tankard", BnCItems.TANKARD)),
 		                       "c:crops/wheat", "c:crops/wheat", Items.HONEYCOMB);
 		createFermentingRecipe(consumer, "melon_schnapps_from_melon_juice", "drinks",
-		                       BrewersFluids.MELON_JUICE.id(), 500,
+		                       BrewersFluids.MELON_JUICE.id(), 1000,
 		                       FAST_FERMENTING, NORMAL_TEMPERATURE, SMALL_EXP,
-		                       BrewersFluids.MELON_SCHNAPPS.id(), 750,
+		                       BrewersFluids.MELON_SCHNAPPS.id(), 1000,
 		                       List.of(unlock("has_tankard", BnCItems.TANKARD)),
-		                       "c:crops/wheat");
+		                       "c:crops/wheat", "c:crops/wheat");
 		createFermentingRecipe(consumer, "melon_schnapps_from_water", "drinks",
-		                       Tags.Fluids.WATER, 500,
+		                       Tags.Fluids.WATER, 1000,
 		                       FAST_FERMENTING, NORMAL_TEMPERATURE, SMALL_EXP,
-		                       BrewersFluids.MELON_SCHNAPPS.id(), 500,
+		                       BrewersFluids.MELON_SCHNAPPS.id(), 1000,
 		                       List.of(unlock("has_tankard", BnCItems.TANKARD)),
-		                       Items.MELON_SLICE, Items.MELON_SLICE, "c:crops/wheat", "c:crops/wheat");
+		                       Items.MELON_SLICE, Items.MELON_SLICE, Items.MELON_SLICE, "c:crops/wheat");
 		
 		// Cheap convenience
 		createFermentingRecipe(consumer, "brandy", "drinks",
-		                       BrewersFluids.CIDER.id(), 750,
+		                       BrewersFluids.CIDER.id(), 1000,
 		                       LONG_FERMENTING, WARM_TEMPERATURE, MEDIUM_EXP,
-		                       BrewersFluids.BRANDY.id(), 500,
+		                       BrewersFluids.BRANDY.id(), 1000,
 		                       List.of(unlock("has_tankard", BnCItems.TANKARD)),
 		                       "c:foods/berry", "c:foods/berry", Items.APPLE, Items.APPLE);
 		createFermentingRecipe(consumer, "cider", "drinks",
-		                       Tags.Fluids.WATER, 500,
+		                       Tags.Fluids.WATER, 1000,
 		                       LONG_FERMENTING, NORMAL_TEMPERATURE, SMALL_EXP,
-		                       BrewersFluids.CIDER.id(), 500,
+		                       BrewersFluids.CIDER.id(), 1000,
 		                       List.of(unlock("has_tankard", BnCItems.TANKARD)),
 		                       Items.APPLE, Items.APPLE, Items.APPLE, Items.APPLE);
 		createFermentingRecipe(consumer, "corn_whisky", "drinks",
@@ -249,15 +249,15 @@ public class BDRecipeProvider extends RecipeProvider implements IConditionBuilde
 		                       List.of(unlock("has_tankard", BnCItems.TANKARD)),
 		                       "c:seeds/wheat", "c:seeds/wheat", "c:foods/berry", "c:foods/berry");
 		createFermentingRecipe(consumer, "vermouth_glow_berries", "drinks",
-		                       BrewersFluids.WINE.id(), 500,
+		                       BrewersFluids.WINE.id(), 1000,
 		                       NORMAL_FERMENTING, NORMAL_TEMPERATURE, MEDIUM_EXP,
-		                       BrewersFluids.VERMOUTH_GLOW_BERRIES.id(), 500,
+		                       BrewersFluids.VERMOUTH_GLOW_BERRIES.id(), 1000,
 		                       List.of(unlock("has_tankard", BnCItems.TANKARD)),
 		                       Items.GLOW_BERRIES, Items.GLOW_BERRIES, Items.SUGAR, Items.SUGAR);
 		createFermentingRecipe(consumer, "vermouth_mushroom", "drinks",
-		                       BrewersFluids.WINE.id(), 500,
+		                       BrewersFluids.WINE.id(), 1000,
 		                       NORMAL_FERMENTING, NORMAL_TEMPERATURE, MEDIUM_EXP,
-		                       BrewersFluids.VERMOUTH_MUSHROOM.id(), 500,
+		                       BrewersFluids.VERMOUTH_MUSHROOM.id(), 1000,
 		                       List.of(unlock("has_tankard", BnCItems.TANKARD)),
 		                       "c:mushrooms", "c:mushrooms", Items.SUGAR, Items.SUGAR);
 		
@@ -269,13 +269,13 @@ public class BDRecipeProvider extends RecipeProvider implements IConditionBuilde
 		                       List.of(unlock("has_tankard", BnCItems.TANKARD)),
 		                       Items.FERN, Items.FERN, Items.SHORT_GRASS, Items.SHORT_GRASS);
 		createFermentingRecipe(consumer, "moonshine", "drinks",
-		                       BrewersFluids.BRAGA.id(), 500,
+		                       BrewersFluids.BRAGA.id(), 1000,
 		                       FAST_FERMENTING, NORMAL_TEMPERATURE, MEDIUM_EXP,
-		                       BrewersFluids.MOONSHINE.id(), 750,
+		                       BrewersFluids.MOONSHINE.id(), 1000,
 		                       List.of(unlock("has_tankard", BnCItems.TANKARD)),
 		                       "c:crops/corn", "c:crops/corn", Items.SUGAR, Items.SUGAR);
 		createFermentingRecipe(consumer, "tequila", "drinks",
-		                       Tags.Fluids.WATER, 500,
+		                       Tags.Fluids.WATER, 1000,
 		                       NORMAL_FERMENTING, NORMAL_TEMPERATURE, MEDIUM_EXP,
 		                       BrewersFluids.TEQUILA.id(), 1000,
 		                       List.of(unlock("has_tankard", BnCItems.TANKARD)),
@@ -283,34 +283,36 @@ public class BDRecipeProvider extends RecipeProvider implements IConditionBuilde
 		
 		// Clean buff
 		createFermentingRecipe(consumer, "bitter", "drinks",
-		                       BrewersFluids.LIQUEUR.id(), 500,
+		                       BrewersFluids.LIQUEUR.id(), 1000,
 		                       NORMAL_FERMENTING, NORMAL_TEMPERATURE, MEDIUM_EXP,
-		                       BrewersFluids.BITTER.id(), 500,
+		                       BrewersFluids.BITTER.id(), 1000,
 		                       List.of(unlock("has_tankard", BnCItems.TANKARD)),
-		                       GINGER, "c:raisins");
+		                       GINGER, GINGER, "c:raisins", "c:raisins");
 		createFermentingRecipe(consumer, "bourbon", "drinks",
 		                       Tags.Fluids.WATER, 1000,
 		                       LONG_FERMENTING, WARM_TEMPERATURE,
-		                       MEDIUM_EXP,
+		                       MEDIUM_EXP, // the cellar/oak abstraction as the only thing separating bourbon from corn whiskey is aging in charred oak
 		                       BrewersFluids.BOURBON.id(), 1000,
 		                       List.of(unlock("has_tankard", BnCItems.TANKARD)),
+		                       // Charcoal stands in for the charred oak, and keeps the inputs distinct from corn whisky
 		                       "c:crops/corn", "c:crops/corn", "c:crops/corn", Items.CHARCOAL);
 		createFermentingRecipe(consumer, "cahors", "drinks",
-		                       BrewersFluids.WINE.id(), 250,
+		                       BrewersFluids.WINE.id(), 1000,
 		                       NORMAL_FERMENTING, NORMAL_TEMPERATURE, MEDIUM_EXP,
-		                       BrewersFluids.CAHORS.id(), 500,
+		                       BrewersFluids.CAHORS.id(), 1000,
 		                       List.of(unlock("has_tankard", BnCItems.TANKARD)),
 		                       GRAPES, GRAPES, Items.SUGAR, Items.SUGAR);
 		createFermentingRecipe(consumer, "cognac", "drinks",
-		                       BrewersFluids.WINE.id(), 500,
-		                       LONG_FERMENTING, WARM_TEMPERATURE, MEDIUM_EXP,
-		                       BrewersFluids.COGNAC.id(), 500,
+		                       BrewersFluids.WINE.id(), 1000,
+		                       LONG_FERMENTING, WARM_TEMPERATURE, MEDIUM_EXP, // oak aging abstractions, see bourbon comment
+		                       BrewersFluids.COGNAC.id(), 1000,
 		                       List.of(unlock("has_tankard", BnCItems.TANKARD)),
-		                       GRAPES, GRAPES, Items.CHARCOAL);
+		                       // Charcoal stands in for the oak barrel, and keeps the inputs distinct from cahors
+		                       GRAPES, GRAPES, GRAPES, Items.CHARCOAL);
 		createFermentingRecipe(consumer, "liqueur", "drinks",
-		                       Tags.Fluids.HONEY, 500,
+		                       Tags.Fluids.HONEY, 1000,
 		                       NORMAL_FERMENTING, NORMAL_TEMPERATURE, MEDIUM_EXP,
-		                       BrewersFluids.LIQUEUR.id(), 750,
+		                       BrewersFluids.LIQUEUR.id(), 1000,
 		                       List.of(unlock("has_tankard", BnCItems.TANKARD)),
 		                       ModItems.MELON_JUICE, ModItems.MELON_JUICE, "c:foods/berry", "c:foods/berry");
 		createFermentingRecipe(consumer, "rum", "drinks",
@@ -346,19 +348,19 @@ public class BDRecipeProvider extends RecipeProvider implements IConditionBuilde
 		
 		// Vintage
 		createFermentingRecipe(consumer, "sbiten", "drinks",
-		                       BnCTags.Fluids.BEER, 500,
+		                       BnCTags.Fluids.BEER, 1000,
 		                       LONG_FERMENTING, WARM_TEMPERATURE, LARGE_EXP,
 		                       BrewersFluids.SBITEN.id(), 1000,
 		                       List.of(unlock("has_tankard", BnCItems.TANKARD)),
 		                       Items.HONEY_BLOCK, "c:crops/wheat");
 		createFermentingRecipe(consumer, "sbiten_from_cinnamon", "drinks",
-		                       BnCTags.Fluids.BEER, 500,
+		                       BnCTags.Fluids.BEER, 1000,
 		                       LONG_FERMENTING, WARM_TEMPERATURE, LARGE_EXP,
 		                       BrewersFluids.SBITEN.id(), 1000,
 		                       List.of(unlock("has_tankard", BnCItems.TANKARD)),
 		                       "c:crops/cinnamon", GINGER);
 		createFermentingRecipe(consumer, "syta", "drinks",
-		                       Tags.Fluids.WATER, 500,
+		                       Tags.Fluids.WATER, 1000,
 		                       FAST_FERMENTING, NORMAL_TEMPERATURE, SMALL_EXP,
 		                       BrewersFluids.SYTA.id(), 1000,
 		                       List.of(unlock("has_tankard", BnCItems.TANKARD)),
@@ -366,33 +368,33 @@ public class BDRecipeProvider extends RecipeProvider implements IConditionBuilde
 		
 		// Challenge
 		createFermentingRecipe(consumer, "flaxen_cheese_stout", "drinks",
-		                       BnCTags.Fluids.VODKA, 250,
+		                       BnCTags.Fluids.VODKA, 1000,
 		                       NORMAL_FERMENTING, WARM_TEMPERATURE, LARGE_EXP,
-		                       BrewersFluids.FLAXEN_CHEESE_STOUT.id(), 250,
+		                       BrewersFluids.FLAXEN_CHEESE_STOUT.id(), 1000,
 		                       List.of(unlock("has_tankard", BnCItems.TANKARD)),
-		                       BnCItems.FLAXEN_CHEESE_WEDGE, BnCItems.FLAXEN_CHEESE_WEDGE, GRAIN, "c:mushrooms");
+		                       BnCItems.FLAXEN_CHEESE_WHEEL, BnCItems.FLAXEN_CHEESE_WHEEL, GRAIN, "c:mushrooms");
 		createFermentingRecipe(consumer, "scarlet_cheese_stout", "drinks",
-		                       BnCTags.Fluids.BEER, 500,
+		                       BnCTags.Fluids.BEER, 1000,
 		                       NORMAL_FERMENTING, HOT_TEMPERATURE, LARGE_EXP,
-		                       BrewersFluids.SCARLET_CHEESE_STOUT.id(), 250, // evaporation or something
+		                       BrewersFluids.SCARLET_CHEESE_STOUT.id(), 1000,
 		                       List.of(unlock("has_tankard", BnCItems.TANKARD)),
-		                       BnCItems.SCARLET_CHEESE_WEDGE, BnCItems.SCARLET_CHEESE_WEDGE, Items.NETHER_WART, "c:mushrooms");
+		                       BnCItems.SCARLET_CHEESE_WHEEL, BnCItems.SCARLET_CHEESE_WHEEL, Items.NETHER_WART, "c:mushrooms");
 		createFermentingRecipe(consumer, "froststone_cheese_stout", "drinks",
-		                       Tags.Fluids.WATER, 250,
+		                       Tags.Fluids.WATER, 1000,
 		                       LONG_FERMENTING, FRIGID_TEMPERATURE, LARGE_EXP,
-		                       BrewersFluids.FROSTSTONE_CHEESE_STOUT.id(), 250,
+		                       BrewersFluids.FROSTSTONE_CHEESE_STOUT.id(), 1000,
 		                       List.of(unlock("has_tankard", BnCItems.TANKARD)),
-		                       BrewersItems.FROSTSTONE_CHEESE_WEDGE, BrewersItems.FROSTSTONE_CHEESE_WEDGE, Items.CHARCOAL, BrewersItems.SNOW_FUNGUS_ITEM);
+		                       BrewersItems.FROSTSTONE_CHEESE_WHEEL, BrewersItems.FROSTSTONE_CHEESE_WHEEL, Items.CHARCOAL, BrewersItems.SNOW_FUNGUS_ITEM);
 		createFermentingRecipe(consumer, "flying_dutchman", "drinks",
 		                       Tags.Fluids.WATER, 1000,
 		                       NORMAL_FERMENTING, COLD_TEMPERATURE, LARGE_EXP,
-		                       BrewersFluids.FLYING_DUTCHMAN.id(), 500,
+		                       BrewersFluids.FLYING_DUTCHMAN.id(), 1000,
 		                       List.of(unlock("has_tankard", BnCItems.TANKARD)),
 		                       Items.APPLE, Items.SUGAR, Items.GLOW_INK_SAC, Items.KELP);
 		createFermentingRecipe(consumer, "gut_wrecker", "drinks",
-		                       Tags.Fluids.MILK, 250,
+		                       Tags.Fluids.MILK, 1000,
 		                       NORMAL_FERMENTING, WARM_TEMPERATURE, LARGE_EXP,
-		                       BrewersFluids.GUT_WRECKER.id(), 500, // open cattails take up a lot more volume
+		                       BrewersFluids.GUT_WRECKER.id(), 1000,
 		                       List.of(unlock("has_tankard", BnCItems.TANKARD)),
 		                       "c:foods/raw_fish", "c:cattail", Items.SPIDER_EYE, "c:foods/vegetable");
 		
