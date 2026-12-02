@@ -27,7 +27,7 @@ public class BDFluidDisplayProvider implements DataProvider
 			"melon_juice", new Display("farmersdelight:melon_juice", false),
 			"froststone_cheese", new Display(MOD_ID + ":unripe_froststone_cheese_wheel", false)
 	                                                            );
-	// Source fluids that should get NO display entry (BnC then falls back to the fluid's pouring recipe output)
+	// Source fluids that should get NO display entry (B&C then falls back to the fluid's pouring recipe output)
 	private static final Set<String> EXCLUDE = Set.of(
 			"wine", "red_wine", "white_wine"
 	                                                 );
