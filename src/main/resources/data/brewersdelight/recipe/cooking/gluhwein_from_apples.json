@@ -2,22 +2,28 @@
   "cookingtime": 200,
   "experience": 1.0,
   "ingredients": [
-    [
-      {
-        "tag": "c:fruits/apple"
-      },
-      {
-        "item": "minecraft:apple"
-      }
-    ],
-    [
-      {
-        "tag": "c:fruits/apple"
-      },
-      {
-        "item": "minecraft:apple"
-      }
-    ],
+    {
+      "children": [
+        {
+          "tag": "c:fruits/apple"
+        },
+        {
+          "item": "minecraft:apple"
+        }
+      ],
+      "type": "neoforge:compound"
+    },
+    {
+      "children": [
+        {
+          "tag": "c:fruits/apple"
+        },
+        {
+          "item": "minecraft:apple"
+        }
+      ],
+      "type": "neoforge:compound"
+    },
     {
       "item": "minecraft:sugar"
     },

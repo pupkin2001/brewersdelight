@@ -2,17 +2,20 @@
   "cookingtime": 200,
   "experience": 1.0,
   "ingredients": [
-    [
-      {
-        "tag": "c:fruits/grape"
-      },
-      {
-        "tag": "c:crops/grape"
-      },
-      {
-        "tag": "c:grapes"
-      }
-    ],
+    {
+      "children": [
+        {
+          "tag": "c:fruits/grape"
+        },
+        {
+          "tag": "c:crops/grape"
+        },
+        {
+          "tag": "c:grapes"
+        }
+      ],
+      "type": "neoforge:compound"
+    },
     {
       "tag": "c:crops/cinnamon"
     },
