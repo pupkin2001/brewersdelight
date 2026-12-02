@@ -8,6 +8,9 @@
           "properties": {
             "half": "lower"
           }
+        },
+        {
+          "condition": "minecraft:survives_explosion"
         }
       ],
       "entries": [
