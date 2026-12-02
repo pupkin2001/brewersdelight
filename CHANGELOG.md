@@ -22,6 +22,39 @@ numbers.*
 
 # Changelog
 
+## [v0.9.0.0] - Unreleased
+
+### Added
+
+- Froststone cheese stout advancement
+- Advancements for drinks that need ingredients from other mods: "In vino veritas" (grapes), "Kernel of truth" (corn) and "Spice route" (cinnamon, ginger and raisins)
+
+### Changed
+
+- "Every drink" advancement no longer requires kombucha
+- "Every vintage drink" advancement only appears when a loaded mod adds raisins
+
+### Fixed
+
+- Bourbon or corn whisky never fermenting, as both used the same ingredients
+- "Any challenge drink" advancement being granted by any Brewin' and Chewin' drink
+- Cattail disappearing without drops when a block is placed into it
+- Cattail drops ignoring explosion decay
+- **(1.21.1 only)** (Regression) Gluhwein recipes not loading
+- **(1.21.1 only)** Cahors kegs fermenting into cognac or stalling
+- **(1.21.1 only)** Partly eaten froststone cheese wheel dropping wedges when broken without a knife
+- **(1.20.1 only)** Brandy, liqueur (bitter and Old Fashioned by extension), melon schnapps from melon juice, moonshine and vzvar from water never fermenting
+- **(1.20.1 only)** Compote still being unobtainable without Croptopia (incomplete fix in v0.8.2.0)
+- **(1.20.1 only)** Croptopia still not being recognised as optional dependency (incomplete fix in v0.8.2.0)
+- **(1.20.1 only)** Gluhwein accepting cinnamon saplings as cinnamon
+
+### Technical
+
+- Removed empty mixin config
+- Data generators and unused textures are no longer included in the jar
+- CI runs separately per branch, validates Gradle wrapper and fails when generated data is out of date
+- **(1.20.1 only)** CI no longer builds Brewin' and Chewin' from source
+
 ## [v0.8.2.0] — 2026-11-04
 
 ### Added
@@ -42,7 +75,7 @@ numbers.*
   into a wheel)
 - Froststone cheese stout missing fermenting recipe
 - (Regression) Sake item using glass variant texture
-- **(1.21.1 only) (Regression) Cattail can be planted on flooded farmland once again (caused by NeoForge behavior change)
+- **(1.21.1 only)** (Regression) Cattail can be planted on flooded farmland once again (caused by NeoForge behavior change)
 - **(1.20.1 only)** Froststone cheese cutting recipe not loading
 - **(1.20.1 only)** Gluhwein from apples recipe using empty tag for apples
 - **(1.20.1 only)** Punch and compote being unobtainable without cropotopia
