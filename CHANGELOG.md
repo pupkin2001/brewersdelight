@@ -27,29 +27,113 @@ numbers.*
 ### Added
 
 - Froststone cheese stout advancement
-- Advancements for drinks that need ingredients from other mods: "In vino veritas" (grapes), "Kernel of truth" (corn) and "Spice route" (cinnamon, ginger and raisins)
+- Advancements for drinks that need ingredients from other mods: "In vino veritas" (grapes), "Kernel of truth" (corn) and "Spice route" (cinnamon, ginger and raisins). Each only appears when a loaded mod adds its ingredients
+- Kazakh localisation
 
 ### Changed
 
-- "Every drink" advancement no longer requires kombucha
-- "Every vintage drink" advancement only appears when a loaded mod adds raisins
+- Bourbon takes charcoal in place of one corn, and cognac also takes charcoal (stands in for oak ageing)
+- Cognac takes charcoal in place of one grape (stands in for oak ageing)
+- "Master brewer" advancement no longer requires kombucha
+- "Any vintage drink" advancement renamed to "Old ways"
+- "Every vintage drink" advancement renamed to "History on tap"
+- "History on tap" advancement only appears when any loaded mod adds raisins
+- Brewer's Delight creative mode tab renamed in Russian from "Пивоварский Восторг" to "Пивоварские Изыски"
+- Every fermenting recipe turns 1000 mB into 1000 mB (Brewin' and Chewin' parity):
+  - Bitter (Liqueur 500 mB, ginger + raisins → Liqueur 1000 mB, ginger ×2 + raisins ×2; output 500 mB → 1000 mB)
+  - Brandy (Cider 750 mB → 1000 mB; output 500 mB → 1000 mB)
+  - Cahors (Wine 250 mB → 1000 mB; output 500 mB → 1000 mB)
+  - Cider (Water 500 mB → 1000 mB; output 500 mB → 1000 mB)
+  - Cognac (Wine 500 mB, grape ×2 → Wine 1000 mB, grape ×3; output 500 mB → 1000 mB)
+  - Flaxen cheese stout (Vodka 250 mB, cheese wedge ×2 → Vodka 1000 mB, cheese wheel ×2; output 250 mB → 1000 mB)
+  - Flying Dutchman (output 500 mB → 1000 mB)
+  - Froststone cheese stout (Water 250 mB, cheese wedge ×2 → Water 1000 mB, cheese wheel ×2; output 250 mB → 1000 mB)
+  - Grog (Rum 500 mB, sugar → Water 1000 mB, rum ×2 + sugar)
+  - Gut Wrecker (Milk 250 mB → 1000 mB; output 500 mB → 1000 mB)
+  - Liqueur (Honey 500 mB → 1000 mB; output 750 mB → 1000 mB)
+  - Melon schnapps from melon juice (Melon juice 500 mB, wheat → Melon juice 1000 mB, wheat ×2; output 750 mB → 1000 mB)
+  - Melon schnapps from water (Water 500 mB, melon slice ×2 + wheat ×2 → Water 1000 mB, melon slice ×3 + wheat; output 500 mB → 1000 mB)
+  - Moonshine (Braga 500 mB → 1000 mB; output 750 mB → 1000 mB)
+  - Sbiten (Beer 500 mB → 1000 mB)
+  - Scarlet cheese stout (Beer 500 mB, cheese wedge ×2 → Beer 1000 mB, cheese wheel ×2; output 250 mB → 1000 mB)
+  - Syta (Water 500 mB → 1000 mB)
+  - Tequila (Water 500 mB → 1000 mB)
+  - Toddy (Mead 500 mB, cinnamon + honey bottle → Mead 1000 mB, cinnamon ×2 + honey bottle ×2; output 500 mB → 1000 mB)
+  - Vermouth, both kinds (Wine 500 mB → 1000 mB; output 500 mB → 1000 mB)
+  - Vzvar from beer (Beer 250 mB, fruit + raisins + honey bottle → Beer 1000 mB, fruit + raisins; output 500 mB → 1000 mB)
+  - Vzvar from water (Water 750 mB, fruit + raisins + honey bottle → Water 1000 mB, fruit ×2 + raisins + honey bottle)
+- Drinks rebalanced to not make another drink or something else useless (excluding tipsy, intoxication):
+  - Absinthe (Speed II 3:00 + Regeneration 2:00 + 30% Nausea 0:30 → Speed II 1:00 + Regeneration 0:30 + Nausea 0:20)
+  - Bitter (Regeneration 2:00 + Nourishment 5:00 → Haste 1:30 + Regeneration 0:30 + Nourishment 1:00)
+  - Bourbon (Resistance 2:00 + Fire Resistance 8:00 + Nourishment 3:00 → Resistance 0:20 + Fire Resistance 1:30 + Nourishment 1:00)
+  - Brandy (Speed II 3:00 + Jump Boost 2:00 → Speed II 1:00 + Jump Boost 1:00)
+  - Cahors (Absorption 3:00 + 80% Luck 3:00 + Nourishment 3:00 → Luck 8:00 + Nourishment 1:00)
+  - Cider (Regeneration 1:00 → Speed 1:30)
+  - Cognac (Resistance 3:00 + 60% Saturation + Nourishment 3:00 → Resistance 0:45 + Nourishment 1:00)
+  - Compote (Nourishment 5:00 → 0:45)
+  - Corn whisky (Strength 3:00 + 80% Hunger 2:00 → Strength 0:45 + Hunger 1:30)
+  - Elderflower (Jump Boost II 2:00 + 30% Luck 3:00 + 50% Speed 2:00 → Jump Boost II 0:45 + Luck 1:00)
+  - Flying Dutchman (Dolphin's Grace + Bad Omen → + Mining Fatigue II + Slowness II, all 10:00)
+  - Gin (Speed 3:00 + 80% Night Vision 2:00 → Speed 1:30 + Night Vision 0:30)
+  - Gluhwein (Fire Resistance 3:00 + Nourishment 3:00 → Fire Resistance 1:00 + Nourishment 0:45)
+  - Gut Wrecker (Health Boost II 10:00 + Nausea III 3:00 + 50% Slowness 5:00 → Health Boost II + Weakness + Slowness + Hunger II, all 10:00, + Nausea 0:15; saturation modifier 2.0 → 0.2)
+  - Kvass (Nourishment 5:00 → 1:30)
+  - Liqueur (Sweet Heart 5:00 + 70% Regeneration 2:00 + Nourishment 5:00 → Sweet Heart 1:30 + Regeneration 0:20 + Nourishment 1:00)
+  - Melon schnapps (Saturation + Nourishment 2:00 → Nourishment 0:30; nutrition 3 → 5, saturation modifier 0.3 → 0.8)
+  - Moonshine (90% Night Vision 2:00 + Speed 3:00 → Strength 2:00 + Blindness 0:10)
+  - Old Fashioned (Resistance 3:00 + Strength 2:00 + Nourishment 3:00 → Resistance 0:30 + Strength 0:45 + Nourishment 1:00)
+  - Rum (Raging 3:00 + Nourishment 3:00 → Raging 0:45 + Nourishment 1:00)
+  - Sake (Absorption 3:00 + Nourishment 3:00 → Absorption 0:30 + Nourishment 1:00)
+  - Sbiten (Haste II 8:00 + Fire Resistance 3:00 + Nourishment 8:00 → Haste II 1:00 + Fire Resistance 1:00 + Nourishment 1:00)
+  - Syta (Nourishment 2:00 → Sweet Heart 0:15)
+  - Tequila (Speed II 3:00 + Jump Boost II 2:00 + Weakness 3:00 + 20% Instant Damage → Speed II 1:30 + Weakness 1:30 + 20% Instant Damage)
+  - Vermouth, glow berries (70% Night Vision 5:00 + 30% Glowing 5:00 → Night Vision 1:30 + Glowing 1:30)
+  - Vermouth, mushroom (Health Boost 5:00 + 30% Poison 1:00 + Nourishment 5:00 → Health Boost 2:00 + 30% Poison 0:05 + Nourishment 1:00)
+  - Vzvar (Nourishment 5:00 + Saturation → Nourishment 1:00 + Saturation)
+  - Whisky (Resistance 3:00 + Nourishment 3:00 → Resistance 0:30 + Nourishment 1:00)
 
 ### Fixed
 
 - Bourbon or corn whisky never fermenting, as both used the same ingredients
-- "Any challenge drink" advancement being granted by any Brewin' and Chewin' drink
-- Cattail disappearing without drops when a block is placed into it
+- "Exquisite Elixir" advancement being granted by any Brewin' and Chewin' drink
+- Snow fungus using up bone meal without growing
+- Cattail disappearing without a drop when a block is placed into it
 - Cattail drops ignoring explosion decay
-- **(1.21.1 only)** (Regression) Gluhwein recipes not loading
+- "Old fashioned" fluid being referred to as "Old fashion"
+- Mistakes in Русский (ru_ru) locale:
+  - Challenge drinks being called exceptional
+  - Froststone cheese wheels and wedge not following the names of Brewin' and Chewin' cheeses
+  - Elderflower being named after the whole plant
+  - "On the Brew Wave" advancement asking for beer specifically
+  - Corn whisky using the wrong grammatical gender
+  - Challenge drink names being in title case
+  - "Master brewer" advancement title missing a hyphen
+  - Punctuation mistakes in "Was the sea calling?" and "A waste of good milk" advancement descriptions
+- Mistakes in Русскій дореформенный (rpr) locale:
+  - Various spelling mistakes
+  - Old fashioned being called outdated, and sake being called rice vodka
+  - Kelp and spider eye not matching their vanilla names in advancement descriptions
+- Mistakes in 简体中文 (zh_cn) locale:
+  - Missing snow fungus and froststone cheese names
+  - Vintage drinks being called aged
+  - Elderflower being called champagne
+  - Cider having the same name as Farmer's Delight apple cider
+  - Melon juice and schnapps being called honeydew ones
+  - Flaxen and scarlet cheese stouts not matching the names of Brewin' and Chewin' cheeses
+  - Cahors being named after the French wine, and braga after the Portuguese city
+  - "On the Brew Wave" advancement asking for beer specifically
+  - Flying Dutchman being the unwelcome guest instead of the player in "Was the sea calling?" advancement description
+- **(1.21.1 only)** (Regression) Gluhwein being unobtainable, as both its recipes failed to load
 - **(1.21.1 only)** Cahors kegs fermenting into cognac or stalling
 - **(1.21.1 only)** Partly eaten froststone cheese wheel dropping wedges when broken without a knife
-- **(1.20.1 only)** Brandy, liqueur (bitter and Old Fashioned by extension), melon schnapps from melon juice, moonshine and vzvar from water never fermenting
+- **(1.20.1 only)** Brandy, liqueur (and so bitter and Old Fashioned), melon schnapps from melon juice, moonshine and vzvar from water never fermenting
 - **(1.20.1 only)** Compote still being unobtainable without Croptopia (incomplete fix in v0.8.2.0)
 - **(1.20.1 only)** Croptopia still not being recognised as optional dependency (incomplete fix in v0.8.2.0)
 - **(1.20.1 only)** Gluhwein accepting cinnamon saplings as cinnamon
 
 ### Technical
 
+- Added translation notes (`TRANSLATION_NOTES.md`) explaining wordplay, references and names that must match other mods
 - Removed empty mixin config
 - Data generators and unused textures are no longer included in the jar
 - CI runs separately per branch, validates Gradle wrapper and fails when generated data is out of date

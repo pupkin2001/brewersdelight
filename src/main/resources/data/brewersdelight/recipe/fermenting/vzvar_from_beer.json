@@ -1,6 +1,6 @@
 {
   "base_fluid": {
-    "amount": 250,
+    "amount": 1000,
     "ingredient": {
       "tag": "#brewinandchewin:beer"
     },
@@ -28,13 +28,10 @@
     ],
     {
       "tag": "c:raisins"
-    },
-    {
-      "item": "minecraft:honey_bottle"
     }
   ],
   "result": {
-    "amount": 500,
+    "amount": 1000,
     "id": "brewersdelight:vzvar"
   },
   "temperature": 3,

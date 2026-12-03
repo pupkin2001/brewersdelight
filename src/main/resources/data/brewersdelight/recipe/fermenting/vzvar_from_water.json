@@ -1,6 +1,6 @@
 {
   "base_fluid": {
-    "amount": 750,
+    "amount": 1000,
     "ingredient": {
       "tag": "#c:water"
     },
@@ -9,6 +9,23 @@
   "experience": 1.0,
   "fermenting_time": 9600,
   "ingredients": [
+    [
+      {
+        "tag": "c:fruits/apple"
+      },
+      {
+        "item": "minecraft:apple"
+      },
+      {
+        "tag": "c:fruits/cherry"
+      },
+      {
+        "tag": "c:crops/cherry"
+      },
+      {
+        "tag": "c:cherries"
+      }
+    ],
     [
       {
         "tag": "c:fruits/apple"
