@@ -1,6 +1,8 @@
 package pupkin.brewersdelight.block;
 
+import com.mojang.datafixers.util.Pair;
 import com.mojang.serialization.MapCodec;
+import net.minecraft.Util;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -20,12 +22,16 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.NotNull;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Map;
 
 public class SnowFungusBlock extends Block implements BonemealableBlock
 {
 	public static final DirectionProperty FACING = BlockStateProperties.FACING;
 	public static final MapCodec<SnowFungusBlock> CODEC = simpleCodec(SnowFungusBlock::new);
+	
+	private static final int SPREAD_RADIUS = 2, SPREAD_HEIGHT = 1;
 	
 	private static final Map<Direction, VoxelShape> SHAPES = Map.of(
 			Direction.UP, Block.box(2, 0, 2, 14, 7, 14),
@@ -108,8 +114,7 @@ public class SnowFungusBlock extends Block implements BonemealableBlock
 	                                     @NotNull BlockPos pos,
 	                                     @NotNull BlockState state)
 	{
-		// TODO: return state.canSurvive(level, pos) once performBonemeal grows or spreads
-		return false;
+		return !findSpreadSpots(level, pos).isEmpty();
 	}
 	
 	@Override
@@ -127,6 +132,25 @@ public class SnowFungusBlock extends Block implements BonemealableBlock
 	                            @NotNull BlockPos pos,
 	                            @NotNull BlockState state)
 	{
-		// TODO: actual growth/spread logic here.
+		Util.getRandomSafe(findSpreadSpots(level, pos), random)
+		    .ifPresent(spot -> level.setBlockAndUpdate(spot.getFirst(), spot.getSecond()));
+	}
+	
+	// Every way to place a fungus on the log faces around the position
+	private List<Pair<BlockPos, BlockState>> findSpreadSpots(LevelReader level, BlockPos origin)
+	{
+		List<Pair<BlockPos, BlockState>> spots = new ArrayList<>();
+		for (BlockPos pos : BlockPos.betweenClosed(origin.offset(-SPREAD_RADIUS, -SPREAD_HEIGHT, -SPREAD_RADIUS),
+		                                           origin.offset(SPREAD_RADIUS, SPREAD_HEIGHT, SPREAD_RADIUS))) {
+			if (!level.getBlockState(pos).isAir() || level.isOutsideBuildHeight(pos)) continue;
+			
+			for (Direction facing : Direction.values()) {
+				BlockState state = this.defaultBlockState().setValue(FACING, facing);
+				if (state.canSurvive(level, pos)) {
+					spots.add(Pair.of(pos.immutable(), state));
+				}
+			}
+		}
+		return spots;
 	}
 }
