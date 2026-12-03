@@ -7,6 +7,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.LevelReader;
@@ -15,12 +16,24 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.NotNull;
+
+import java.util.Map;
 
 public class SnowFungusBlock extends Block implements BonemealableBlock
 {
 	public static final DirectionProperty FACING = BlockStateProperties.FACING;
 	public static final MapCodec<SnowFungusBlock> CODEC = simpleCodec(SnowFungusBlock::new);
+	
+	private static final Map<Direction, VoxelShape> SHAPES = Map.of(
+			Direction.UP, Block.box(2, 0, 2, 14, 7, 14),
+			Direction.DOWN, Block.box(2, 9, 2, 14, 16, 14),
+			Direction.NORTH, Block.box(2, 2, 9, 14, 14, 16),
+			Direction.SOUTH, Block.box(2, 2, 0, 14, 14, 7),
+			Direction.EAST, Block.box(0, 2, 2, 7, 14, 14),
+			Direction.WEST, Block.box(9, 2, 2, 16, 14, 14));
 	
 	public SnowFungusBlock(Properties props)
 	{
@@ -40,6 +53,19 @@ public class SnowFungusBlock extends Block implements BonemealableBlock
 	{
 		super.createBlockStateDefinition(builder);
 		builder.add(FACING);
+	}
+	
+	@Override
+	protected @NotNull VoxelShape getShape(@NotNull BlockState state, @NotNull BlockGetter level, @NotNull BlockPos pos, @NotNull CollisionContext context)
+	{
+		return SHAPES.get(state.getValue(FACING));
+	}
+	
+	// The mushroom properties make it tick randomly, but it has nothing to do
+	@Override
+	protected boolean isRandomlyTicking(@NotNull BlockState state)
+	{
+		return false;
 	}
 	
 	@Override
@@ -82,7 +108,8 @@ public class SnowFungusBlock extends Block implements BonemealableBlock
 	                                     @NotNull BlockPos pos,
 	                                     @NotNull BlockState state)
 	{
-		return state.canSurvive(level, pos);
+		// TODO: return state.canSurvive(level, pos) once performBonemeal grows or spreads
+		return false;
 	}
 	
 	@Override
