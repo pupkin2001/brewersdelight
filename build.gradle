@@ -154,13 +154,17 @@ tasks.named('jar', Jar).configure {
 	// The data generators only run in the data run, keep them out of the mod jar
 	exclude 'pupkin/brewersdelight/datagen/**'
 	
+	from(['LICENSE.md', 'THIRD_PARTY_NOTICES.md']) {
+		rename '(LICENSE|THIRD_PARTY_NOTICES)', "\$1_${mod_id}"
+	}
+	
 	manifest {
 		attributes([
 				'Specification-Title'   : mod_id,
 				'Specification-Vendor'  : mod_authors,
 				'Specification-Version' : '1', // We are version 1 of ourselves
 				'Implementation-Title'  : project.name,
-				'Implementation-Version': project.jar.archiveVersion,
+				'Implementation-Version': "${minecraft_version}-${mod_version}",
 				'Implementation-Vendor' : mod_authors
 		])
 	}
