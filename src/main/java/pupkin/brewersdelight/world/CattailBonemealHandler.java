@@ -28,7 +28,7 @@ public class CattailBonemealHandler
 		if (!CattailBlock.isSoil(event.getState())) return;
 		
 		BlockPos pos = event.getPos();
-		if (level.getBlockState(pos.above()).getBlock() != Blocks.WATER) return;
+		if (!CattailBlock.isOpenWater(level.getBlockState(pos.above()))) return;
 		if (level.getBlockState(pos.above(2)).getBlock() != Blocks.AIR) return;
 		
 		if (!level.getBiome(pos).is(Tags.Biomes.IS_SWAMP)) return;

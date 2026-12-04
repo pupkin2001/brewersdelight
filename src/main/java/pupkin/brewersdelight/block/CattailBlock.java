@@ -55,9 +55,17 @@ public class CattailBlock extends DoublePlantBlock implements SimpleWaterloggedB
 		                                  .setValue(WATERLOGGED, true);
 	}
 	
+	/**
+	 * Water a cattail can grow in. Full water block or seagrass. Shared with CattailBonemealHandler.
+	 */
+	public static boolean isOpenWater(BlockState state)
+	{
+		return state.is(Blocks.WATER) || state.is(Blocks.SEAGRASS);
+	}
+	
 	private static boolean canSpreadTo(LevelReader level, BlockPos pos)
 	{
-		return level.getBlockState(pos).getBlock() == Blocks.WATER
+		return isOpenWater(level.getBlockState(pos))
 				&& level.getBlockState(pos.above()).getBlock() == Blocks.AIR
 				&& spreadState().canSurvive(level, pos);
 	}
@@ -109,7 +117,7 @@ public class CattailBlock extends DoublePlantBlock implements SimpleWaterloggedB
 	
 	// No water here to restrict gen to 1 block deep water
 	@Override
-	protected boolean mayPlaceOn(BlockState state, @NotNull BlockGetter level, @NotNull BlockPos pos)
+	protected boolean mayPlaceOn(@NotNull BlockState state, @NotNull BlockGetter level, @NotNull BlockPos pos)
 	{
 		return isSoil(state);
 	}
