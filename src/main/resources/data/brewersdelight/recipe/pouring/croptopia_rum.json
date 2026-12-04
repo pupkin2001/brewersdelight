@@ -1,4 +1,5 @@
 {
+  "can_fill": false,
   "container": {
     "count": 1,
     "id": "minecraft:glass_bottle"
