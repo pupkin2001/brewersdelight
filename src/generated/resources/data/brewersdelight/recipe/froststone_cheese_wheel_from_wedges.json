@@ -1,4 +1,5 @@
 {
+  "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
     "p": {
@@ -12,7 +13,5 @@
   "result": {
     "count": 1,
     "id": "brewersdelight:froststone_cheese_wheel"
-  },
-  "show_notification": true,
-  "type": "minecraft:crafting_shaped"
+  }
 }

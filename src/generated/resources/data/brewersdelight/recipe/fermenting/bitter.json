@@ -1,4 +1,20 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "brewersdelight:ginger"
+      }
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:raisins"
+      }
+    }
+  ],
   "type": "brewinandchewin:fermenting",
   "base_fluid": {
     "amount": 1000,
@@ -8,28 +24,12 @@
   },
   "experience": 1.0,
   "ingredients": [
-    [
-      {
-        "tag": "c:crops/ginger"
-      },
-      {
-        "tag": "c:vegetables/ginger"
-      },
-      {
-        "tag": "c:gingers"
-      }
-    ],
-    [
-      {
-        "tag": "c:crops/ginger"
-      },
-      {
-        "tag": "c:vegetables/ginger"
-      },
-      {
-        "tag": "c:gingers"
-      }
-    ],
+    {
+      "tag": "brewersdelight:ginger"
+    },
+    {
+      "tag": "brewersdelight:ginger"
+    },
     {
       "tag": "c:raisins"
     },

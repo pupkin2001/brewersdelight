@@ -14,14 +14,9 @@
     {
       "item": "brewinandchewin:flaxen_cheese_wheel"
     },
-    [
-      {
-        "tag": "c:crops/grain"
-      },
-      {
-        "tag": "c:grain"
-      }
-    ],
+    {
+      "tag": "brewersdelight:grain"
+    },
     {
       "tag": "c:mushrooms"
     }

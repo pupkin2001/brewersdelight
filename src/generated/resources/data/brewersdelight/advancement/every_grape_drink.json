@@ -1,30 +1,11 @@
 {
   "neoforge:conditions": [
     {
-      "type": "neoforge:or",
-      "values": [
-        {
-          "type": "neoforge:not",
-          "value": {
-            "type": "neoforge:tag_empty",
-            "tag": "c:fruits/grape"
-          }
-        },
-        {
-          "type": "neoforge:not",
-          "value": {
-            "type": "neoforge:tag_empty",
-            "tag": "c:crops/grape"
-          }
-        },
-        {
-          "type": "neoforge:not",
-          "value": {
-            "type": "neoforge:tag_empty",
-            "tag": "c:grapes"
-          }
-        }
-      ]
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "brewersdelight:grapes"
+      }
     }
   ],
   "parent": "brewersdelight:every_drink",
@@ -72,7 +53,7 @@
   },
   "display": {
     "description": {
-      "translate": "advancements.every_grape_drink.description"
+      "translate": "advancements.brewersdelight.every_grape_drink.description"
     },
     "frame": "goal",
     "icon": {
@@ -80,7 +61,7 @@
       "id": "brewersdelight:cahors"
     },
     "title": {
-      "translate": "advancements.every_grape_drink.title"
+      "translate": "advancements.brewersdelight.every_grape_drink.title"
     }
   },
   "requirements": [

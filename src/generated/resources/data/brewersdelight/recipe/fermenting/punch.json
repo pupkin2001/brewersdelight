@@ -9,30 +9,15 @@
   "experience": 0.5,
   "fermenting_time": 4800,
   "ingredients": [
-    [
-      {
-        "tag": "c:foods/fruit"
-      },
-      {
-        "tag": "c:fruits"
-      }
-    ],
-    [
-      {
-        "tag": "c:foods/fruit"
-      },
-      {
-        "tag": "c:fruits"
-      }
-    ],
-    [
-      {
-        "tag": "c:foods/fruit"
-      },
-      {
-        "tag": "c:fruits"
-      }
-    ],
+    {
+      "tag": "brewersdelight:fruits"
+    },
+    {
+      "tag": "brewersdelight:fruits"
+    },
+    {
+      "tag": "brewersdelight:fruits"
+    },
     {
       "item": "minecraft:sugar"
     }

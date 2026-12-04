@@ -344,7 +344,7 @@
   },
   "display": {
     "description": {
-      "translate": "advancements.every_drink.description"
+      "translate": "advancements.brewersdelight.every_drink.description"
     },
     "frame": "goal",
     "icon": {
@@ -352,7 +352,7 @@
       "id": "brewersdelight:whisky"
     },
     "title": {
-      "translate": "advancements.every_drink.title"
+      "translate": "advancements.brewersdelight.every_drink.title"
     }
   },
   "requirements": [

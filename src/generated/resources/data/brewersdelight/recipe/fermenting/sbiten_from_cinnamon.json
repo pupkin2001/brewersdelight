@@ -1,4 +1,20 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:crops/cinnamon"
+      }
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "brewersdelight:ginger"
+      }
+    }
+  ],
   "type": "brewinandchewin:fermenting",
   "base_fluid": {
     "amount": 1000,
@@ -12,17 +28,9 @@
     {
       "tag": "c:crops/cinnamon"
     },
-    [
-      {
-        "tag": "c:crops/ginger"
-      },
-      {
-        "tag": "c:vegetables/ginger"
-      },
-      {
-        "tag": "c:gingers"
-      }
-    ],
+    {
+      "tag": "brewersdelight:ginger"
+    },
     [],
     []
   ],

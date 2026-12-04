@@ -8,30 +8,11 @@
       }
     },
     {
-      "type": "neoforge:or",
-      "values": [
-        {
-          "type": "neoforge:not",
-          "value": {
-            "type": "neoforge:tag_empty",
-            "tag": "c:crops/ginger"
-          }
-        },
-        {
-          "type": "neoforge:not",
-          "value": {
-            "type": "neoforge:tag_empty",
-            "tag": "c:vegetables/ginger"
-          }
-        },
-        {
-          "type": "neoforge:not",
-          "value": {
-            "type": "neoforge:tag_empty",
-            "tag": "c:gingers"
-          }
-        }
-      ]
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "brewersdelight:ginger"
+      }
     },
     {
       "type": "neoforge:not",
@@ -86,7 +67,7 @@
   },
   "display": {
     "description": {
-      "translate": "advancements.every_spiced_drink.description"
+      "translate": "advancements.brewersdelight.every_spiced_drink.description"
     },
     "frame": "goal",
     "icon": {
@@ -94,7 +75,7 @@
       "id": "brewersdelight:old_fashioned"
     },
     "title": {
-      "translate": "advancements.every_spiced_drink.title"
+      "translate": "advancements.brewersdelight.every_spiced_drink.title"
     }
   },
   "requirements": [

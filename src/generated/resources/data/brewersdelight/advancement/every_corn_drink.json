@@ -43,7 +43,7 @@
   },
   "display": {
     "description": {
-      "translate": "advancements.every_corn_drink.description"
+      "translate": "advancements.brewersdelight.every_corn_drink.description"
     },
     "frame": "goal",
     "icon": {
@@ -51,7 +51,7 @@
       "id": "brewersdelight:corn_whisky"
     },
     "title": {
-      "translate": "advancements.every_corn_drink.title"
+      "translate": "advancements.brewersdelight.every_corn_drink.title"
     }
   },
   "requirements": [

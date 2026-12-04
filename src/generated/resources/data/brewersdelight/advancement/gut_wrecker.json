@@ -1,12 +1,11 @@
 {
+  "parent": "brewersdelight:any_challenge_drink",
   "criteria": {
     "requirement": {
       "conditions": {
         "items": [
           {
-            "items": [
-              "brewersdelight:gut_wrecker"
-            ]
+            "items": "brewersdelight:gut_wrecker"
           }
         ]
       },
@@ -15,18 +14,24 @@
   },
   "display": {
     "description": {
-      "translate": "advancements.gut_wrecker.description"
+      "translate": "advancements.brewersdelight.gut_wrecker.description"
     },
     "frame": "challenge",
     "icon": {
+      "count": 1,
       "id": "brewersdelight:gut_wrecker"
     },
     "title": {
-      "translate": "advancements.gut_wrecker.title"
+      "translate": "advancements.brewersdelight.gut_wrecker.title"
     }
   },
-  "parent": "brewersdelight:any_challenge_drink",
+  "requirements": [
+    [
+      "requirement"
+    ]
+  ],
   "rewards": {
     "experience": 25
-  }
+  },
+  "sends_telemetry_event": true
 }

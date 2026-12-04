@@ -43,7 +43,7 @@
   },
   "display": {
     "description": {
-      "translate": "advancements.every_vintage_drink.description"
+      "translate": "advancements.brewersdelight.every_vintage_drink.description"
     },
     "frame": "goal",
     "icon": {
@@ -51,7 +51,7 @@
       "id": "brewersdelight:vzvar"
     },
     "title": {
-      "translate": "advancements.every_vintage_drink.title"
+      "translate": "advancements.brewersdelight.every_vintage_drink.title"
     }
   },
   "requirements": [

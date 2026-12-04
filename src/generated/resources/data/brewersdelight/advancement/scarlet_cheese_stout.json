@@ -1,12 +1,11 @@
 {
+  "parent": "brewersdelight:any_challenge_drink",
   "criteria": {
     "requirement": {
       "conditions": {
         "items": [
           {
-            "items": [
-              "brewersdelight:scarlet_cheese_stout"
-            ]
+            "items": "brewersdelight:scarlet_cheese_stout"
           }
         ]
       },
@@ -15,18 +14,24 @@
   },
   "display": {
     "description": {
-      "translate": "advancements.scarlet_cheese_stout.description"
+      "translate": "advancements.brewersdelight.scarlet_cheese_stout.description"
     },
     "frame": "challenge",
     "icon": {
+      "count": 1,
       "id": "brewersdelight:scarlet_cheese_stout"
     },
     "title": {
-      "translate": "advancements.scarlet_cheese_stout.title"
+      "translate": "advancements.brewersdelight.scarlet_cheese_stout.title"
     }
   },
-  "parent": "brewersdelight:any_challenge_drink",
+  "requirements": [
+    [
+      "requirement"
+    ]
+  ],
   "rewards": {
     "experience": 25
-  }
+  },
+  "sends_telemetry_event": true
 }

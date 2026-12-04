@@ -11,10 +11,29 @@ public class BrewersTags
 {
 	public static final TagKey<Item>
 			VINTAGE_DRINKS = modItemTag("vintage_drinks"),
-			CHALLENGE_DRINKS = modItemTag("challenge_drinks");
+			CHALLENGE_DRINKS = modItemTag("challenge_drinks"),
+	
+	// Recipe ingredients added to by other mods
+	APPLES = modItemTag("apples"),
+			FRUITS = modItemTag("fruits"),
+			VZVAR_FRUITS = modItemTag("vzvar_fruits"),
+			GRAIN = modItemTag("grain"),
+			BARLEY = modItemTag("barley"),
+			GINGER = modItemTag("ginger"),
+			GRAPES = modItemTag("grapes"),
+			MELONS = commonItemTag("melons"),
+			CINNAMON = commonItemTag("crops/cinnamon"),
+			CORN = commonItemTag("crops/corn"),
+			MOLASSES = commonItemTag("molasses"),
+			RAISINS = commonItemTag("raisins");
 	
 	private static @NotNull TagKey<Item> modItemTag(String path)
 	{
 		return ItemTags.create(ResourceLocation.fromNamespaceAndPath(BrewersDelight.MOD_ID, path));
+	}
+	
+	private static @NotNull TagKey<Item> commonItemTag(String path)
+	{
+		return ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", path));
 	}
 }
