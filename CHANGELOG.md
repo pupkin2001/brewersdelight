@@ -20,25 +20,35 @@ numbers.*
 
 ---
 
-# Changelog
-
 ## [v0.9.0.0] - Unreleased
 
 ### Added
 
 - Froststone cheese stout advancement
-- Advancements for drinks that need ingredients from other mods: "In vino veritas" (grapes), "Kernel of truth" (corn) and "Spice route" (cinnamon, ginger and raisins). Each only appears when a loaded mod adds its ingredients
+- Advancements for drinks that need ingredients from other mods: "In Vino Veritas" (grapes), "Kernel of Truth" (corn) and "Spice Route" (cinnamon, ginger and raisins)
+- Recipe book unlocks for compote, gluhwein, Old Fashioned, vzvar, froststone cheese, froststone cheese wheel and keg from barrel recipes
+- Cattails and snow fungus can be composted
+- Bone meal spreads snow fungus to surrounding logs
 - Kazakh localisation
 
 ### Changed
 
-- Bourbon takes charcoal in place of one corn, and cognac also takes charcoal (stands in for oak ageing)
-- Cognac takes charcoal in place of one grape (stands in for oak ageing)
+- Bourbon takes charcoal in place of one corn
+- Cognac takes charcoal in place of one grape
 - "Master brewer" advancement no longer requires kombucha
 - "Any vintage drink" advancement renamed to "Old ways"
 - "Every vintage drink" advancement renamed to "History on tap"
-- "History on tap" advancement only appears when any loaded mod adds raisins
-- Brewer's Delight creative mode tab renamed in Russian from "Пивоварский Восторг" to "Пивоварские Изыски"
+- Recipes that need ingredients or drinks made from ingredients from other mods only load when a loaded mod adds them
+- Cattails also generate in swamp and river biome added by other mods
+- Froststone cheese fermentation temperature to chilly (was warm)
+- Melon schnapps from water also takes other melons, like cantaloupe and honeydew
+- Compote and punch recipes no longer take golden apples, chorus fruit, nuts, bell peppers or olives
+- **(1.21.1 only)** Compote, punch and flaxen cheese stout fermenting recipes no longer take fruit or grain seeds
+- Croptopia rum and wine can no longer be poured back into a keg
+- "On the Brew Wave" advancement no longer gives experience, shows toast and chat message
+- Clear drinks (cider, cognac, corn whisky, elderflower, gin, melon schnapps, moonshine, Old Fashioned and tequila) are less transparent in the keg
+- Bourbon, froststone cheese stout, liqueur, moonshine and punch fluid colours match their textures
+- Compote and gluhwein are no longer tagged as fermented drinks
 - Every fermenting recipe turns 1000 mB into 1000 mB (Brewin' and Chewin' parity):
   - Bitter (Liqueur 500 mB, ginger + raisins → Liqueur 1000 mB, ginger ×2 + raisins ×2; output 500 mB → 1000 mB)
   - Brandy (Cider 750 mB → 1000 mB; output 500 mB → 1000 mB)
@@ -96,22 +106,30 @@ numbers.*
 
 - Bourbon or corn whisky never fermenting, as both used the same ingredients
 - "Exquisite Elixir" advancement being granted by any Brewin' and Chewin' drink
-- Snow fungus using up bone meal without growing
 - Cattail disappearing without a drop when a block is placed into it
 - Cattail drops ignoring explosion decay
-- "Old fashioned" fluid being referred to as "Old fashion"
+- Bone meal being used up on cattails that have no room to spread, and on swamp ground when no cattail grows from it
+- Upper half of a placed cattail appearing with a delay
+- Cattail roots being tinted by biome
+- Snow fungus having the outline and shadow of a full block
+- Brewin' and Chewin's "Acquired Taste" advancement being granted for compote and gluhwein
+- Mod logo being blurry in the mod list
+- Froststone cheese wedge restores as much as the other cheese wedges (nutrition 2 → 4)
+- English (en_us) locale item, fluid, tag and advancement names changed to Title Case (Corn Whisky, Melon Schnapps, Old Fashioned, Challenge Drinks, Master Brewer)
+- "Old Fashioned" fluid being referred to as "Old fashion" in English (en_us) locale
 - Mistakes in Русский (ru_ru) locale:
+  - Brewer's Delight tab name not matching Farmer's Delight tab name
   - Challenge drinks being called exceptional
   - Froststone cheese wheels and wedge not following the names of Brewin' and Chewin' cheeses
   - Elderflower being named after the whole plant
   - "On the Brew Wave" advancement asking for beer specifically
   - Corn whisky using the wrong grammatical gender
   - Challenge drink names being in title case
-  - "Master brewer" advancement title missing a hyphen
-  - Punctuation mistakes in "Was the sea calling?" and "A waste of good milk" advancement descriptions
+  - "Master Brewer" advancement title missing a hyphen
+  - Punctuation mistakes in "Was the Sea Calling?" and "A Waste of Good Milk" advancement descriptions
 - Mistakes in Русскій дореформенный (rpr) locale:
   - Various spelling mistakes
-  - Old fashioned being called outdated, and sake being called rice vodka
+  - Old Fashioned being called outdated, and sake being called rice vodka
   - Kelp and spider eye not matching their vanilla names in advancement descriptions
 - Mistakes in 简体中文 (zh_cn) locale:
   - Missing snow fungus and froststone cheese names
@@ -122,21 +140,30 @@ numbers.*
   - Flaxen and scarlet cheese stouts not matching the names of Brewin' and Chewin' cheeses
   - Cahors being named after the French wine, and braga after the Portuguese city
   - "On the Brew Wave" advancement asking for beer specifically
-  - Flying Dutchman being the unwelcome guest instead of the player in "Was the sea calling?" advancement description
+  - Flying Dutchman being the unwelcome guest instead of the player in "Was the Sea Calling?" advancement description
+  - Incorrect Gut Wrecker translation
 - **(1.21.1 only)** (Regression) Gluhwein being unobtainable, as both its recipes failed to load
 - **(1.21.1 only)** Cahors kegs fermenting into cognac or stalling
 - **(1.21.1 only)** Partly eaten froststone cheese wheel dropping wedges when broken without a knife
+- **(1.21.1 only)** No particles when bone meal grows cattails
 - **(1.20.1 only)** Brandy, liqueur (and so bitter and Old Fashioned), melon schnapps from melon juice, moonshine and vzvar from water never fermenting
 - **(1.20.1 only)** Compote still being unobtainable without Croptopia (incomplete fix in v0.8.2.0)
 - **(1.20.1 only)** Croptopia still not being recognised as optional dependency (incomplete fix in v0.8.2.0)
-- **(1.20.1 only)** Gluhwein accepting cinnamon saplings as cinnamon
 
 ### Technical
 
-- Added translation notes (`TRANSLATION_NOTES.md`) explaining wordplay, references and names that must match other mods
-- Removed empty mixin config
-- Data generators and unused textures are no longer included in the jar
-- CI runs separately per branch, validates Gradle wrapper and fails when generated data is out of date
+- Translation notes (`TRANSLATION_NOTES.md`) explaining wordplay, references and names that must match other mods
+- Locale sync script also syncs Kazakh
+- Advancement translation keys `advancements.<name>` → `advancements.brewersdelight.<name>`
+- Item tags for recipe ingredients, in place of several tags listed in each recipe: `brewersdelight:apples`, `barley`, `fruits`, `ginger`, `grapes`, `vzvar_fruits` and **(1.21.1 only)** `grain`
+- Biome tag for cattail generation: `brewersdelight:has_cattails`
+- "On the Brew Wave" and "Exquisite Elixir" advancements check tags instead of listing Brewin' and Chewin' drinks, so they may have to be earned again in existing worlds
+- The mod jar includes the license, and Brewin' and Chewin' and Farmer's Delight licenses for the material used from them
+- Drink textures are composited on top of Brewin' and Chewin's tankard texture
+- Game tests for plants, recipes and advancements, which CI runs with and without Croptopia and Corn Delight
+- Removed the empty mixin config
+- Data generators and unused glass drink and pickles textures are no longer included in the jar
+- CI runs separately per branch, validates the Gradle wrapper and fails when generated data is out of date
 - **(1.20.1 only)** CI no longer builds Brewin' and Chewin' from source
 
 ## [v0.8.2.0] — 2026-11-04
@@ -155,14 +182,13 @@ numbers.*
 - Froststone cheese missing from Brewin' and Chewin' cheese tags and not being mineable with knives
 - Ripe froststone cheese wheel dropping nothing when broken
 - Crafting Old Fashioned creating extra tankards
-- Fix froststone cheese dupe (cutting board turns one froststone cheese wheel into 8 wedges, and 4 wedges craft back
-  into a wheel)
+- Froststone cheese dupe (cutting board turns one froststone cheese wheel into 8 wedges, and 4 wedges craft back into a wheel)
 - Froststone cheese stout missing fermenting recipe
 - (Regression) Sake item using glass variant texture
 - **(1.21.1 only)** (Regression) Cattail can be planted on flooded farmland once again (caused by NeoForge behavior change)
 - **(1.20.1 only)** Froststone cheese cutting recipe not loading
 - **(1.20.1 only)** Gluhwein from apples recipe using empty tag for apples
-- **(1.20.1 only)** Punch and compote being unobtainable without cropotopia
+- **(1.20.1 only)** Punch and compote being unobtainable without Croptopia
 - **(1.20.1 only)** Croptopia not being recognised as optional dependency
 
 ### Technical
@@ -201,7 +227,7 @@ numbers.*
 
 ### Changed
 
-- Cattail stem tinting depending on biome foliage colour
+- Cattail stem tinting depending on biome grass colour
 
 ### Removed
 
@@ -281,8 +307,7 @@ numbers.*
   - Scarlet Cheese Stout (Confusion 8400t → 1800t, Blindness 4200t → 1200t)
   - Gut Wrecker (Confusion 6000t → 3600t)
 - Recipes:
-  - Bourbon (Water 1000 mB, 8 min, normal temp, seeds/corn ×2 + apple ×2 → Water 1000 mB, 16 min, warm temp, crops/corn
-    ×4)
+  - Bourbon (Water 1000 mB, 8 min, normal temp, seeds/corn ×2 + apple ×2 → Water 1000 mB, 16 min, warm temp, crops/corn ×4)
   - Brandy (Water 1000 mB, 8 min, normal temp → Cider 750 mB, 16 min, warm temp; output 1000 mB → 500 mB)
   - Cahors (Wine 250 mB, grape ×4 → grape ×2 + sugar ×2)
   - Cognac (Wine 250 mB, 8 min, normal temp, grape ×2 + apple ×2 → Wine 500 mB, 16 min, warm temp, grape ×2)
@@ -293,8 +318,7 @@ numbers.*
   - Gut wrecker (Milk 500 mB, normal temp → 250 mB, warm temp; output 1000 mB → 500 mB)
   - Melon schnapps, melon juice (250 mB, 8 min → 500 mB → 500 mB, 4 min → 750 mB)
   - Melon schnapps, water (8 min → 4 min)
-  - Moonshine (Braga 250 mB, 8 min, vegetables/corn ×2 + sugar ×2 → 500 mB → Braga 500 mB, 4 min, crops/corn ×2 + sugar
-    ×2 → 750 mB)
+  - Moonshine (Braga 250 mB, 8 min, vegetables/corn ×2 + sugar ×2 → 500 mB → Braga 500 mB, 4 min, crops/corn ×2 + sugar ×2 → 750 mB)
   - Old-fashioned (Vodka + Bourbon + Tequila + Whisky → 4 → Bourbon or Whisky + Sugar + Bitter → 2)
   - Sake (normal temp → cold temp)
   - Scarlet cheese stout (Water 250 mB → Beer 500 mB)
@@ -373,10 +397,10 @@ numbers.*
   - Scarlet Cheese Stout (WARM → HOT)
   - Gut Wrecker (NORMAL → WARM)
 - Recipe costs:
-  - Compote (TODO: How much?)
+  - Compote (apple ×3 → apple ×4 + sugar)
   - Rum (4 Sugar Cane → 3 Sugar Cane)
   - Scarlet Cheese Stout (Water → Beer)
-- Rebalanced some drinks (TODO: Which ones?)
+- Rebalanced all drinks except cider and the challenge drinks
 - Brandy tankard texture to add more colour variety, similar to its glass variant
 - Glass variant textures for drinks to add more depth:
   - Braga
@@ -385,8 +409,7 @@ numbers.*
 
 ### Fixed
 
-- Game crashing due to missing registry entries when forge decides to load Brewin' and Chewin' or Farmer's Delight after
-  Brewer's Delight
+- Game crashing due to missing registry entries when forge decides to load Brewin' and Chewin' or Farmer's Delight after Brewer's Delight
 - Pouring recipes not displaying output item icons
 - Missing translation strings for mod melon juice and three wine liquids
 - Pouring into glass bottles giving tankard drink variants
@@ -394,7 +417,7 @@ numbers.*
 - Fermenting recipes not loading:
   - Compote
   - Vzvar from beer
-- Vzvar recipe using incorrect ingredients (TODO: How it is now?)
+- Vzvar from beer recipe using incorrect ingredients (bread ×4 → fruit + raisins + honey bottle)
 - Incorrect fluid colours (Hex colour code ordering ARGB → RGBA)
 - Drinks without fermenting recipes missing pouring recipe
 - Flying Dutchman recipe requiring items with non-existent fruits/apple tag instead of apples
@@ -404,7 +427,7 @@ numbers.*
 ### Added
 
 - Fluids for every beverage (Brewin' and Chewin' v3.0 support)
-- Glass variants for some beverages (TODO: Which ones?)
+- Glass variants for some beverages
 - Recipe datagen
 - Russian translation for all tags
 - Croptopia wine support
@@ -462,10 +485,8 @@ numbers.*
 ### Changed
 
 - Effects:
-  - Kvass now increases duration of tipsy effect if it is already applied (spam healing with it while under effects of
-    other beverages now has consequences).
-  - Level and duration of speed effect given by braga reduced to level 1 and 2 minutes (because it was a cheap speed 2
-    potion).
+  - Kvass now increases duration of tipsy effect if it is already applied (spam healing with it while under effects of other beverages now has consequences).
+  - Level and duration of speed effect given by braga reduced to level 1 and 2 minutes (because it was a cheap speed 2 potion).
   - Duration of strength effect given by braga reduced to 1 minute (because it was a cheap strength potion).
   - Level of speed given by gin reduced to 2.
   - Duration of strength given by melon schnapps reduced to 1 minute (overshadowed strength potions).
@@ -493,8 +514,7 @@ numbers.*
 
 ### Changed
 
-- Achievements 'Any beverage' and 'Every beverage' now also count Brewin' and Chewin' beverages. Dread Nog, Steel Toe
-  Stout and Withering Dross count as challenging beverages.
+- Achievements 'Any beverage' and 'Every beverage' now also count Brewin' and Chewin' beverages; Dread Nog, Steel Toe Stout and Withering Dross count as challenging beverages.
 
 ## [v0.5.1] — 2024-11-02
 
@@ -510,9 +530,7 @@ numbers.*
 ### Changed
 
 - **(1.20.1 only)** Increased temperature for most fermenting recipes to 'warm'.
-- **(1.20.1 only)** Increased result of fermenting recipes - everything using water or milk results in 4, anything else
-  2, except sbiten (because of its expensive recipe) that results in four and challenge beverages that only result in
-  one.
+- **(1.20.1 only)** Increased result of fermenting recipes - everything using water or milk results in 4, anything else 2, except sbiten (because of its expensive recipe) that results in four and challenge beverages that only result in one.
 - **(1.20.1 only)** Sbiten ingredient requirements set to honey block and wheat instead of two honey bottles.
 - **(1.20.1 only)** Cheese Stout renamed to Flaxen Cheese Stout.
 - **(1.20.1 only)** Flaxen Cheese Stout liquid requirement changed to vodka instead of milk.
@@ -645,14 +663,11 @@ numbers.*
 - Recipes:
   - Braga - replaced 'minecraft:wheat' item with 'forge:bread' tag.
   - Brandy - replaced 'minecraft:sweet_berries' item with 'forge:berries' tag.
-  - Gin - replaced 'minecraft:wheat_seeds' item with 'forge:seeds/wheat' tag; 'minecraft:sweet_berries' item with '
-    forge:berries' tag; 'minecraft:water_bucket' with 'brewinandchewin:vodka'.
-  - Kvass - replaced 'minecraft:wheat' item with 'forge:grain/wheat' tag; 'minecraft:bread' item with 'forge:
-    bread/wheat' tag.
+  - Gin - replaced 'minecraft:wheat_seeds' item with 'forge:seeds/wheat' tag; 'minecraft:sweet_berries' item with ' forge:berries' tag; 'minecraft:water_bucket' with 'brewinandchewin:vodka'.
+  - Kvass - replaced 'minecraft:wheat' item with 'forge:grain/wheat' tag; 'minecraft:bread' item with 'forge: bread/wheat' tag.
   - Liqueur - replaced 'minecraft:sweet_berries' item with 'forge:berries' tag.
   - Martini from glow berries - replaced 'minecraft:water_bucket' with 'italian_delight:sweet_berry_wine'.
-  - Martini from mushroom - replaced 'minecraft:brown_mushroom' item with 'forge:mushrooms' tag; 'minecraft:
-    water_bucket' with 'italian_delight:sweet_berry_wine'.
+  - Martini from mushroom - replaced 'minecraft:brown_mushroom' item with 'forge:mushrooms' tag; 'minecraft: water_bucket' with 'italian_delight:sweet_berry_wine'.
   - Melon schnapps - replaced 'minecraft:wheat' item with 'forge:grain/wheat' tag.
   - Sake - replaced 'farmersdelight:rice' item with 'forge:grain/rice' tag, removed liquid.
   - Whisky - replaced 'minecraft:wheat' item with 'forge:grain/wheat' tag.
