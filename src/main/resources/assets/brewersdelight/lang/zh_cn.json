@@ -49,7 +49,7 @@
   "item.brewersdelight.scarlet_cheese_stout": "绯红奶酪黑啤",
   "item.brewersdelight.froststone_cheese_stout": "霜石奶酪黑啤",
   "item.brewersdelight.flying_dutchman": "飞翔的荷兰人",
-  "item.brewersdelight.gut_wrecker": "破肠者",
+  "item.brewersdelight.gut_wrecker": "翻肠搅肚酒",
 
   "fluid_type.brewersdelight.melon_juice": "西瓜汁",
   "fluid_type.brewersdelight.froststone_cheese": "霜石奶酪",
@@ -98,7 +98,7 @@
   "fluid_type.brewersdelight.scarlet_cheese_stout": "绯红奶酪黑啤",
   "fluid_type.brewersdelight.froststone_cheese_stout": "霜石奶酪黑啤",
   "fluid_type.brewersdelight.flying_dutchman": "飞翔的荷兰人",
-  "fluid_type.brewersdelight.gut_wrecker": "破肠者",
+  "fluid_type.brewersdelight.gut_wrecker": "翻肠搅肚酒",
 
   "advancements.brewersdelight.root.title": "踏上酿酒浪潮",
   "advancements.brewersdelight.root.description": "酿造你的第一杯酒。",
@@ -121,7 +121,7 @@
   "advancements.brewersdelight.flying_dutchman.title": "大海在呼唤吗？",
   "advancements.brewersdelight.flying_dutchman.description": "酿造一杯飞翔的荷兰人。用水、苹果、糖、荧光墨囊和海带发酵而成。它能让你成为游泳健将，也会让你成为不速之客。",
   "advancements.brewersdelight.gut_wrecker.title": "浪费了好牛奶",
-  "advancements.brewersdelight.gut_wrecker.description": "酿造一杯破肠者。牛奶与生鱼、蜘蛛眼、香蒲和蔬菜发酵而成。奇怪的是，它对你有益。",
+  "advancements.brewersdelight.gut_wrecker.description": "酿造一杯翻肠搅肚酒。牛奶与生鱼、蜘蛛眼、香蒲和蔬菜发酵而成。奇怪的是，它对你有益。",
   "advancements.brewersdelight.every_challenge_drink.title": "传奇酿酒师",
   "advancements.brewersdelight.every_challenge_drink.description": "酿造所有可能的挑战饮品。",
   "advancements.brewersdelight.any_vintage_drink.title": "老法子",
