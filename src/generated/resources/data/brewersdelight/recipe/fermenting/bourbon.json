@@ -1,4 +1,13 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:crops/corn"
+      }
+    }
+  ],
   "type": "brewinandchewin:fermenting",
   "base_fluid": {
     "amount": 1000,
@@ -19,7 +28,7 @@
       "tag": "c:crops/corn"
     },
     {
-      "tag": "c:crops/corn"
+      "item": "minecraft:charcoal"
     }
   ],
   "result": {

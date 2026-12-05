@@ -1,0 +1,33 @@
+{
+  "remove": [
+    "minecraft:golden_apple",
+    "minecraft:enchanted_golden_apple",
+    "minecraft:chorus_fruit",
+    {
+      "id": "#c:nuts",
+      "required": false
+    },
+    {
+      "id": "#c:bellpeppers",
+      "required": false
+    },
+    {
+      "id": "#c:olives",
+      "required": false
+    },
+    {
+      "id": "#c:seeds/honeydew",
+      "required": false
+    }
+  ],
+  "values": [
+    {
+      "id": "#c:foods/fruit",
+      "required": false
+    },
+    {
+      "id": "#c:fruits",
+      "required": false
+    }
+  ]
+}

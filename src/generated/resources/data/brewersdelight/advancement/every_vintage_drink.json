@@ -1,4 +1,13 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:raisins"
+      }
+    }
+  ],
   "parent": "brewersdelight:any_vintage_drink",
   "criteria": {
     "sbiten": {
@@ -34,7 +43,7 @@
   },
   "display": {
     "description": {
-      "translate": "advancements.every_vintage_drink.description"
+      "translate": "advancements.brewersdelight.every_vintage_drink.description"
     },
     "frame": "goal",
     "icon": {
@@ -42,7 +51,7 @@
       "id": "brewersdelight:vzvar"
     },
     "title": {
-      "translate": "advancements.every_vintage_drink.title"
+      "translate": "advancements.brewersdelight.every_vintage_drink.title"
     }
   },
   "requirements": [

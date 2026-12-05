@@ -1,0 +1,99 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:crops/cinnamon"
+      }
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "brewersdelight:ginger"
+      }
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:raisins"
+      }
+    }
+  ],
+  "parent": "brewersdelight:every_drink",
+  "criteria": {
+    "bitter": {
+      "conditions": {
+        "items": [
+          {
+            "items": "brewersdelight:bitter"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "old_fashioned": {
+      "conditions": {
+        "items": [
+          {
+            "items": "brewersdelight:old_fashioned"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "toddy": {
+      "conditions": {
+        "items": [
+          {
+            "items": "brewersdelight:toddy"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "vzvar": {
+      "conditions": {
+        "items": [
+          {
+            "items": "brewersdelight:vzvar"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.brewersdelight.every_spiced_drink.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "brewersdelight:old_fashioned"
+    },
+    "title": {
+      "translate": "advancements.brewersdelight.every_spiced_drink.title"
+    }
+  },
+  "requirements": [
+    [
+      "toddy"
+    ],
+    [
+      "bitter"
+    ],
+    [
+      "old_fashioned"
+    ],
+    [
+      "vzvar"
+    ]
+  ],
+  "rewards": {
+    "experience": 100
+  },
+  "sends_telemetry_event": true
+}

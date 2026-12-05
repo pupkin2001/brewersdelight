@@ -1,7 +1,7 @@
 {
   "type": "brewinandchewin:fermenting",
   "base_fluid": {
-    "amount": 500,
+    "amount": 1000,
     "ingredient": {
       "tag": "#c:water"
     }
@@ -10,20 +10,20 @@
   "fermenting_time": 4800,
   "ingredients": [
     {
-      "item": "minecraft:melon_slice"
+      "tag": "c:melons"
     },
     {
-      "item": "minecraft:melon_slice"
+      "tag": "c:melons"
     },
     {
-      "tag": "c:crops/wheat"
+      "tag": "c:melons"
     },
     {
       "tag": "c:crops/wheat"
     }
   ],
   "result": {
-    "amount": 500,
+    "amount": 1000,
     "id": "brewersdelight:melon_schnapps"
   }
 }

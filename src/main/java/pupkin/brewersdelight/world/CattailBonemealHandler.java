@@ -1,17 +1,14 @@
 package pupkin.brewersdelight.world;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Holder;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.tags.BlockTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.biome.Biome;
-import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.event.entity.player.BonemealEvent;
 import pupkin.brewersdelight.BrewersDelight;
 import pupkin.brewersdelight.block.CattailBlock;
@@ -28,22 +25,24 @@ public class CattailBonemealHandler
 		Level level = event.getLevel();
 		if (level.isClientSide()) return;
 		
-		BlockState ground = event.getState();
-		boolean validGround = ground.is(BlockTags.DIRT) || ground.is(Blocks.SAND)
-				|| ground.is(Blocks.CLAY) || ground.is(Blocks.GRAVEL) || ground.is(Blocks.MUD);
-		if (!validGround) return;
+		if (!CattailBlock.isSoil(event.getState())) return;
 		
 		BlockPos pos = event.getPos();
-		if (level.getBlockState(pos.above()).getBlock() != Blocks.WATER) return;
+		if (!CattailBlock.isOpenWater(level.getBlockState(pos.above()))) return;
 		if (level.getBlockState(pos.above(2)).getBlock() != Blocks.AIR) return;
 		
-		Holder<Biome> biome = level.getBiome(pos);
-		if (!biome.is(Biomes.SWAMP) && !biome.is(Biomes.MANGROVE_SWAMP)) return;
+		if (!level.getBiome(pos).is(Tags.Biomes.IS_SWAMP)) return;
 		
 		RandomSource random = level.getRandom();
 		if (random.nextInt(GROUND_BONEMEAL_CHANCE) != 0) return;
 		
-		CattailBlock.trySpreadNearby((ServerLevel) level, random, pos.above());
+		ServerLevel serverLevel = (ServerLevel) level;
+		// Without a spot for a cattail, vanilla grows seagrass as usual
+		if (!CattailBlock.trySpreadNearby(serverLevel, random, pos.above())) return;
+		
+		// Bone meal only shows particles on plants and water, but this was used on the ground
+		serverLevel.sendParticles(ParticleTypes.HAPPY_VILLAGER, pos.getX() + 0.5, pos.getY() + 1.5, pos.getZ() + 0.5,
+		                          45, 1.5, 0.5, 1.5, 0);
 		// Cancelling skips vanilla handling, so consume the bone meal here like Forge's Result.ALLOW did
 		event.getStack().shrink(1);
 		event.setSuccessful(true);

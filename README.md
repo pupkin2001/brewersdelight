@@ -3,7 +3,7 @@
 # Welcome to the Brewer's Delight repository.
 
 **Brewer's Delight** is an add-on to **[Farmer's Delight](https://github.com/vectorwing/FarmersDelight)** and
-**[Brewin' and Chewin'](https://github.com/wiidotmom/BrewinAndChewin)**, adding more drinks.
+**[Brewin' and Chewin'](https://github.com/Monad-Modding/BrewinAndChewin)**, adding more drinks.
 
 ### About versions and dependencies
 
@@ -17,12 +17,11 @@ Brewer's Delight only supports Forge and NeoForge. Support for Fabric or Quilt i
   <tr>
     <td>1.21.1</td>
     <td>v0.8.0 and later</td>
-    <td></td>
+    <td rowspan="2">Use the original Brewin' and Chewin' mod, version 4.5.0 or later. Releases are available on <a href="https://www.curseforge.com/minecraft/mc-mods/brewin-and-chewin">CurseForge</a> or can be built from the source code in the <a href="https://github.com/Monad-Modding/BrewinAndChewin">GitHub repository</a>.</td>
   </tr>
   <tr>
     <td rowspan="2">1.20.1</td>
     <td>v0.7.0-a1 and later</td>
-    <td>Use the original Brewin' and Chewin' mod. Releases are available on <a href="https://www.curseforge.com/minecraft/mc-mods/brewin-and-chewin">CurseForge</a> or can be built from the source code in the <a href="https://github.com/MerchantCalico/BrewinAnd-Chewin">GitHub repository</a>.</td>
   </tr>
   <tr>
     <td>v0.5.0-v0.6.2</td>
@@ -49,4 +48,4 @@ Licensed under the [MIT License](LICENSE.md).
 Parts of the code, as well as some palettes and texture shapes were used or inspired by both required modifications to
 better match them functionally and visually.
 All modification material has been used in accordance with the MIT licence requirements, which are applicable to both
-required modifications.
+required modifications. See [third-party notices](THIRD_PARTY_NOTICES.md) for their licenses.

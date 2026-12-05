@@ -1,0 +1,34 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:raisins"
+      }
+    }
+  ],
+  "type": "brewinandchewin:fermenting",
+  "base_fluid": {
+    "amount": 1000,
+    "ingredient": {
+      "tag": "#brewinandchewin:beer"
+    }
+  },
+  "experience": 1.0,
+  "fermenting_time": 4800,
+  "ingredients": [
+    {
+      "tag": "brewersdelight:vzvar_fruits"
+    },
+    {
+      "tag": "c:raisins"
+    },
+    [],
+    []
+  ],
+  "result": {
+    "amount": 1000,
+    "id": "brewersdelight:vzvar"
+  }
+}

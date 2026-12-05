@@ -34,7 +34,7 @@
   },
   "display": {
     "description": {
-      "translate": "advancements.any_vintage_drink.description"
+      "translate": "advancements.brewersdelight.any_vintage_drink.description"
     },
     "frame": "challenge",
     "icon": {
@@ -42,7 +42,7 @@
       "id": "brewersdelight:sbiten"
     },
     "title": {
-      "translate": "advancements.any_vintage_drink.title"
+      "translate": "advancements.brewersdelight.any_vintage_drink.title"
     }
   },
   "requirements": [

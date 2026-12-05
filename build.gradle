@@ -1,6 +1,5 @@
 plugins {
 	id 'java-library'
-	id 'maven-publish'
 	id 'net.neoforged.moddev' version '2.0.148'
 	id 'idea'
 }
@@ -100,10 +99,6 @@ repositories {
 			includeGroup 'curse.maven'
 		}
 	}
-
-	flatDir {
-		dir 'libs'
-	}
 }
 
 dependencies {
@@ -156,29 +151,22 @@ sourceSets.main.resources.srcDir generateModMetadata
 neoForge.ideSyncTask generateModMetadata
 
 tasks.named('jar', Jar).configure {
+	// The data generators only run in the data run, keep them out of the mod jar
+	exclude 'pupkin/brewersdelight/datagen/**'
+	
+	from(['LICENSE.md', 'THIRD_PARTY_NOTICES.md']) {
+		rename '(LICENSE|THIRD_PARTY_NOTICES)', "\$1_${mod_id}"
+	}
+	
 	manifest {
 		attributes([
 				'Specification-Title'   : mod_id,
 				'Specification-Vendor'  : mod_authors,
 				'Specification-Version' : '1', // We are version 1 of ourselves
 				'Implementation-Title'  : project.name,
-				'Implementation-Version': project.jar.archiveVersion,
+				'Implementation-Version': "${minecraft_version}-${mod_version}",
 				'Implementation-Vendor' : mod_authors
 		])
-	}
-}
-
-// Example configuration to allow publishing using the maven-publish plugin
-publishing {
-	publications {
-		register('mavenJava', MavenPublication) {
-			from components.java
-		}
-	}
-	repositories {
-		maven {
-			url "file://${project.projectDir}/mcmodsrepo"
-		}
 	}
 }
 

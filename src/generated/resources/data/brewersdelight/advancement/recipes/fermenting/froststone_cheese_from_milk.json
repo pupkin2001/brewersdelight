@@ -1,0 +1,33 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_snow_fungus": {
+      "conditions": {
+        "items": [
+          {
+            "items": "brewersdelight:snow_fungus"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "brewersdelight:fermenting/froststone_cheese_from_milk"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_snow_fungus",
+      "has_the_recipe"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "brewersdelight:fermenting/froststone_cheese_from_milk"
+    ]
+  },
+  "sends_telemetry_event": true
+}

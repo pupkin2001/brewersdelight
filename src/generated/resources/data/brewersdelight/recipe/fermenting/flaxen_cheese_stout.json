@@ -1,7 +1,7 @@
 {
   "type": "brewinandchewin:fermenting",
   "base_fluid": {
-    "amount": 250,
+    "amount": 1000,
     "ingredient": {
       "tag": "#brewinandchewin:vodka"
     }
@@ -9,25 +9,20 @@
   "experience": 2.0,
   "ingredients": [
     {
-      "item": "brewinandchewin:flaxen_cheese_wedge"
+      "item": "brewinandchewin:flaxen_cheese_wheel"
     },
     {
-      "item": "brewinandchewin:flaxen_cheese_wedge"
+      "item": "brewinandchewin:flaxen_cheese_wheel"
     },
-    [
-      {
-        "tag": "c:crops/grain"
-      },
-      {
-        "tag": "c:grain"
-      }
-    ],
+    {
+      "tag": "brewersdelight:grain"
+    },
     {
       "tag": "c:mushrooms"
     }
   ],
   "result": {
-    "amount": 250,
+    "amount": 1000,
     "id": "brewersdelight:flaxen_cheese_stout"
   },
   "temperature": 4

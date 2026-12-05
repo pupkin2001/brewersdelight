@@ -1,35 +1,28 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "brewersdelight:grapes"
+      }
+    }
+  ],
   "type": "brewinandchewin:fermenting",
   "base_fluid": {
-    "amount": 250,
+    "amount": 1000,
     "ingredient": {
       "id": "brewersdelight:wine"
     }
   },
   "experience": 1.0,
   "ingredients": [
-    [
-      {
-        "tag": "c:fruits/grape"
-      },
-      {
-        "tag": "c:crops/grape"
-      },
-      {
-        "tag": "c:grapes"
-      }
-    ],
-    [
-      {
-        "tag": "c:fruits/grape"
-      },
-      {
-        "tag": "c:crops/grape"
-      },
-      {
-        "tag": "c:grapes"
-      }
-    ],
+    {
+      "tag": "brewersdelight:grapes"
+    },
+    {
+      "tag": "brewersdelight:grapes"
+    },
     {
       "item": "minecraft:sugar"
     },
@@ -38,7 +31,7 @@
     }
   ],
   "result": {
-    "amount": 500,
+    "amount": 1000,
     "id": "brewersdelight:cahors"
   }
 }
