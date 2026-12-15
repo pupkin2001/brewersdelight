@@ -60,7 +60,7 @@ public class CattailBlock extends DoublePlantBlock implements SimpleWaterloggedB
 	 */
 	public static boolean isOpenWater(BlockState state)
 	{
-		return state.is(Blocks.WATER) || state.is(Blocks.SEAGRASS);
+		return state.is(Blocks.WATER) && state.getFluidState().isSource() || state.is(Blocks.SEAGRASS);
 	}
 	
 	private static boolean canSpreadTo(LevelReader level, BlockPos pos)
