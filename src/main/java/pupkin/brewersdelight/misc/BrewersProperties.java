@@ -75,7 +75,8 @@ public class BrewersProperties
 			TEQUILA = strong(new FoodProperties.Builder().alwaysEdible()
 			                                             .effect(() -> new MobEffectInstance(MobEffects.MOVEMENT_SPEED, MODERATE_DURATION, 1), 1.0F)
 			                                             .effect(() -> new MobEffectInstance(MobEffects.WEAKNESS, MODERATE_DURATION, 0), 1.0F) // can't fight
-			                                             .effect(() -> new MobEffectInstance(MobEffects.HARM, 1, 0), 0.2F)).build(), // cacti don't, in fact, dissolve in water completely. xd
+			                                             .effect(() -> new MobEffectInstance(MobEffects.HARM, 1, 0),
+			                                                     0.2F)).build(), // cacti don't, in fact, dissolve in water completely. xd
 	
 	//  Clean buff (no-potion effect + Nourishment)
 	BITTER = medium(new FoodProperties.Builder().alwaysEdible()

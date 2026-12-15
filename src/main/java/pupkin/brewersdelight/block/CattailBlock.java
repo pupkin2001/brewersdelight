@@ -51,8 +51,8 @@ public class CattailBlock extends DoublePlantBlock implements SimpleWaterloggedB
 	private static BlockState spreadState()
 	{
 		return BrewersBlocks.CATTAIL.get().defaultBlockState()
-		                                  .setValue(HALF, DoubleBlockHalf.LOWER)
-		                                  .setValue(WATERLOGGED, true);
+		                            .setValue(HALF, DoubleBlockHalf.LOWER)
+		                            .setValue(WATERLOGGED, true);
 	}
 	
 	/**
@@ -100,6 +100,11 @@ public class CattailBlock extends DoublePlantBlock implements SimpleWaterloggedB
 		Optional<BlockPos> spot = findSpreadSpot(level, origin);
 		spot.ifPresent(pos -> DoublePlantBlock.placeAt(level, spreadState(), pos, 2));
 		return spot.isPresent();
+	}
+	
+	private static BlockPos lowerPos(BlockPos pos, BlockState state)
+	{
+		return state.getValue(HALF) == DoubleBlockHalf.UPPER ? pos.below() : pos;
 	}
 	
 	@Override
@@ -200,10 +205,5 @@ public class CattailBlock extends DoublePlantBlock implements SimpleWaterloggedB
 	public @NotNull Type getType()
 	{
 		return Type.NEIGHBOR_SPREADER;
-	}
-	
-	private static BlockPos lowerPos(BlockPos pos, BlockState state)
-	{
-		return state.getValue(HALF) == DoubleBlockHalf.UPPER ? pos.below() : pos;
 	}
 }

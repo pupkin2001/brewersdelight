@@ -21,15 +21,15 @@ import pupkin.brewersdelight.block.CattailBlock;
 public class CattailBonemealHandler
 {
 	public static final int GROUND_BONEMEAL_CHANCE = 8;
-
+	
 	@SubscribeEvent
 	public static void onBonemeal(BonemealEvent event)
 	{
 		if (!(event.getLevel() instanceof ServerLevel level)) return;
 		BlockPos water = event.getState().is(Blocks.SEAGRASS) ? event.getPos() : event.getPos().above();
 		if (!(CattailBlock.isSoil(level.getBlockState(water.below()))
-						&& CattailBlock.isOpenWater(level.getBlockState(water))
-						&& level.getBlockState(water.above()).is(Blocks.AIR)) || !level.getBiome(water.below()).is(Tags.Biomes.IS_SWAMP)) return;
+				&& CattailBlock.isOpenWater(level.getBlockState(water))
+				&& level.getBlockState(water.above()).is(Blocks.AIR)) || !level.getBiome(water.below()).is(Tags.Biomes.IS_SWAMP)) { return; }
 		
 		RandomSource random = level.getRandom();
 		boolean grown = random.nextInt(GROUND_BONEMEAL_CHANCE) == 0 && CattailBlock.trySpreadNearby(level, random, water);

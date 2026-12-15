@@ -53,16 +53,6 @@
         ]
       },
       "trigger": "minecraft:inventory_changed"
-    },
-    "vzvar": {
-      "conditions": {
-        "items": [
-          {
-            "items": "brewersdelight:vzvar"
-          }
-        ]
-      },
-      "trigger": "minecraft:inventory_changed"
     }
   },
   "display": {
@@ -87,9 +77,6 @@
     ],
     [
       "old_fashioned"
-    ],
-    [
-      "vzvar"
     ]
   ],
   "rewards": {
