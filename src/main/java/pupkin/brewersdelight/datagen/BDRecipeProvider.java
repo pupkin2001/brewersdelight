@@ -78,12 +78,6 @@ public class BDRecipeProvider extends RecipeProvider implements IConditionBuilde
 		return TagKey.create(Registries.ITEM, ResourceLocation.parse(id));
 	}
 	
-	// For tags that may not have any items (ingredients added by other mods)
-	private ICondition hasItems(TagKey<Item> tag)
-	{
-		return not(tagEmpty(tag));
-	}
-	
 	// Shared ingredient conversion used by fermenting and cooking recipes
 	@SuppressWarnings("unchecked")
 	private static Ingredient toIngredient(Object ingredient)
@@ -135,6 +129,31 @@ public class BDRecipeProvider extends RecipeProvider implements IConditionBuilde
 	private static ResourceLocation recipeId(String category, String recipeName)
 	{
 		return ResourceLocation.fromNamespaceAndPath(BrewersDelight.MOD_ID, category + "/" + recipeName);
+	}
+	
+	// Cocktails have the same format as shapeless crafting recipes
+	private static RecipeOutput asCocktail(RecipeOutput consumer)
+	{
+		return new RecipeOutput()
+		{
+			@Override
+			public Advancement.@NotNull Builder advancement()
+			{
+				return consumer.advancement();
+			}
+			
+			@Override
+			public void accept(@NotNull ResourceLocation id, @NotNull Recipe<?> recipe, @Nullable AdvancementHolder advancement, ICondition @NotNull ... conditions)
+			{
+				consumer.accept(id, new CocktailRecipe((ShapelessRecipe) recipe), advancement, conditions);
+			}
+		};
+	}
+	
+	// For tags that may not have any items (ingredients added by other mods)
+	private ICondition hasItems(TagKey<Item> tag)
+	{
+		return not(tagEmpty(tag));
 	}
 	
 	@Override
@@ -211,7 +230,7 @@ public class BDRecipeProvider extends RecipeProvider implements IConditionBuilde
 		                       FAST_FERMENTING, NORMAL_TEMPERATURE, SMALL_EXP,
 		                       BrewersFluids.MELON_SCHNAPPS.id(), 1000,
 		                       List.of(unlock("has_tankard", BnCItems.TANKARD)),
-		                       MELONS, MELONS, MELONS, "c:crops/wheat");
+		                       Items.MELON_SLICE, Items.MELON_SLICE, Items.MELON_SLICE, "c:crops/wheat");
 		
 		// Cheap convenience
 		createFermentingRecipe(consumer, "brandy", "drinks",
@@ -291,7 +310,7 @@ public class BDRecipeProvider extends RecipeProvider implements IConditionBuilde
 		                       BrewersFluids.BOURBON.id(), 1000,
 		                       List.of(unlock("has_tankard", BnCItems.TANKARD)),
 		                       // Charcoal stands in for the charred oak, and keeps the inputs distinct from corn whisky
-		                       CORN, CORN, CORN, Items.CHARCOAL);
+				               CORN, CORN, CORN, Items.CHARCOAL);
 		createFermentingRecipe(consumer.withConditions(hasItems(GRAPES)), "cahors", "drinks",
 		                       BrewersFluids.WINE.id(), 1000,
 		                       NORMAL_FERMENTING, NORMAL_TEMPERATURE, MEDIUM_EXP,
@@ -304,7 +323,7 @@ public class BDRecipeProvider extends RecipeProvider implements IConditionBuilde
 		                       BrewersFluids.COGNAC.id(), 1000,
 		                       List.of(unlock("has_tankard", BnCItems.TANKARD)),
 		                       // Charcoal stands in for the oak barrel, and keeps the inputs distinct from cahors
-		                       GRAPES, GRAPES, GRAPES, Items.CHARCOAL);
+				               GRAPES, GRAPES, GRAPES, Items.CHARCOAL);
 		createFermentingRecipe(consumer, "liqueur", "drinks",
 		                       Tags.Fluids.HONEY, 1000,
 		                       NORMAL_FERMENTING, NORMAL_TEMPERATURE, MEDIUM_EXP,
@@ -427,9 +446,9 @@ public class BDRecipeProvider extends RecipeProvider implements IConditionBuilde
 			      if (remainder.isEmpty()) return;
 			      
 			      createPouringRecipe(consumer, drink.getId().getPath(),
-			                    booze.getFluid(), 250,
-			                    remainder.getItem(), booze,
-			                    true, false);
+			                          booze.getFluid(), 250,
+			                          remainder.getItem(), booze,
+			                          true, false);
 		      });
 	}
 	
@@ -477,25 +496,6 @@ public class BDRecipeProvider extends RecipeProvider implements IConditionBuilde
 		                      .unlockedBy("has_bitter", has(BrewersItems.BITTER))
 		                      .save(asCocktail(consumer.withConditions(hasItems(GINGER), hasItems(RAISINS))),
 		                            ResourceLocation.fromNamespaceAndPath(BrewersDelight.MOD_ID, "old_fashioned"));
-	}
-	
-	// Cocktails have the same format as shapeless crafting recipes
-	private static RecipeOutput asCocktail(RecipeOutput consumer)
-	{
-		return new RecipeOutput()
-		{
-			@Override
-			public Advancement.@NotNull Builder advancement()
-			{
-				return consumer.advancement();
-			}
-			
-			@Override
-			public void accept(@NotNull ResourceLocation id, @NotNull Recipe<?> recipe, @Nullable AdvancementHolder advancement, ICondition @NotNull ... conditions)
-			{
-				consumer.accept(id, new CocktailRecipe((ShapelessRecipe) recipe), advancement, conditions);
-			}
-		};
 	}
 	
 	@SuppressWarnings("unchecked")
