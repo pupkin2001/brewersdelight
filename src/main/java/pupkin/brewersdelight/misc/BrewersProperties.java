@@ -16,7 +16,7 @@ public class BrewersProperties
 	// Food
 	public static final FoodProperties
 			FROSTSTONE_CHEESE_WEDGE = (new FoodProperties.Builder())
-			.nutrition(2)
+			.nutrition(4)
 			.saturationModifier(1.0F)
 			.build(),
 	
