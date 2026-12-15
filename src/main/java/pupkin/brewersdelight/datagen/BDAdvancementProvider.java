@@ -90,14 +90,14 @@ public class BDAdvancementProvider implements DataProvider
 	public static class BDAdvancementGenerator implements IConditionBuilder
 	{
 		/**
-		 * Drinks whose every recipe needs an ingredient that neither this mod nor its required dependencies add.
+		 * Drinks who's every recipe needs an ingredient that neither this mod nor its required dependencies add.
 		 * "Every drink" leaves them out, and each group gets its own advancement that only loads when the tags of those
 		 * ingredients have items.
 		 */
 		private static final List<DeferredItem<Item>>
 				GRAPE_DRINKS = List.of(BrewersItems.VERMOUTH_GLOW, BrewersItems.VERMOUTH_MUSHROOM, BrewersItems.CAHORS, BrewersItems.COGNAC),
 				CORN_DRINKS = List.of(BrewersItems.CORN_WHISKY, BrewersItems.MOONSHINE, BrewersItems.BOURBON),
-				SPICED_DRINKS = List.of(BrewersItems.TODDY, BrewersItems.BITTER, BrewersItems.OLD_FASHIONED, BrewersItems.VZVAR);
+				SPICED_DRINKS = List.of(BrewersItems.TODDY, BrewersItems.BITTER, BrewersItems.OLD_FASHIONED);
 
 		/**
 		 * Brewin' and Chewin' drinks whose only recipe needs a mod that is not a dependency of either mod
@@ -110,7 +110,7 @@ public class BDAdvancementProvider implements DataProvider
 			return ResourceLocation.fromNamespaceAndPath(BrewersDelight.MOD_ID, id);
 		}
 
-		private static Set<String> idsOf(List<DeferredItem<Item>> drinks)
+		private static Set<String> idsOf(Collection<? extends DeferredHolder<Item, ? extends Item>> drinks)
 		{
 			return drinks.stream().map(drink -> drink.getId().getPath()).collect(Collectors.toSet());
 		}
@@ -229,10 +229,14 @@ public class BDAdvancementProvider implements DataProvider
 					AdvancementRewards.EMPTY
 			                                            );
 
-			// every_drink
-			Set<String> drinksNeedingOtherMods = Stream.of(GRAPE_DRINKS, CORN_DRINKS, SPICED_DRINKS)
-			                                           .flatMap(drinks -> idsOf(drinks).stream())
-			                                           .collect(Collectors.toSet());
+			// every_drink only contains drinks not covered by other "every" advancements
+			Set<String> inOtherAdvancements = Stream.of(GRAPE_DRINKS, CORN_DRINKS, SPICED_DRINKS, BrewersItems.VINTAGE_DRINKS.getEntries())
+			                                        .flatMap(drinks -> idsOf(drinks).stream())
+			                                        .collect(Collectors.toSet());
+			// for every_challenge_drink
+			Set<String> bncChallengeDrinks = BDItemTagProvider.bncChallengeDrinks().stream()
+			                                                  .map(drink -> BuiltInRegistries.ITEM.getKey(drink).getPath())
+			                                                  .collect(Collectors.toSet());
 			AdvancementHolder everyDrink = generateAdvancement(
 					saver,
 					existingFileHelper,
@@ -241,9 +245,9 @@ public class BDAdvancementProvider implements DataProvider
 					BrewersItems.WHISKY.get(),
 					"every_drink",
 					builder -> {
-						addCriteria(bncDrinks(), builder, null, "bc_", id -> !BNC_DRINKS_NEEDING_OTHER_MODS.contains(id));
+						addCriteria(bncDrinks(), builder, null, "bc_", id -> !BNC_DRINKS_NEEDING_OTHER_MODS.contains(id) && !bncChallengeDrinks.contains(id));
 						List.of(BrewersItems.DRINKS, BrewersItems.VINTAGE_DRINKS)
-						    .forEach(reg -> addCriteriaFromRegistry(reg, builder, null, id -> !drinksNeedingOtherMods.contains(id)));
+						    .forEach(reg -> addCriteriaFromRegistry(reg, builder, null, id -> !inOtherAdvancements.contains(id)));
 					},
 					null,
 					AdvancementType.GOAL,
