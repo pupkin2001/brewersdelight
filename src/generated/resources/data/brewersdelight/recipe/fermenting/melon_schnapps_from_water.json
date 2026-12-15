@@ -10,13 +10,13 @@
   "fermenting_time": 4800,
   "ingredients": [
     {
-      "tag": "c:melons"
+      "item": "minecraft:melon_slice"
     },
     {
-      "tag": "c:melons"
+      "item": "minecraft:melon_slice"
     },
     {
-      "tag": "c:melons"
+      "item": "minecraft:melon_slice"
     },
     {
       "tag": "c:crops/wheat"
