@@ -2,8 +2,7 @@
 
 # Welcome to the Brewer's Delight repository.
 
-**Brewer's Delight** is an add-on to **[Farmer's Delight](https://github.com/vectorwing/FarmersDelight)** and
-**[Brewin' and Chewin'](https://github.com/Monad-Modding/BrewinAndChewin)**, adding more drinks.
+**Brewer's Delight** is an add-on for **[Brewin' and Chewin'](https://github.com/Monad-Modding/BrewinAndChewin)** that adds new drinks. Requires **[Farmer's Delight](https://github.com/vectorwing/FarmersDelight)**.
 
 ### About versions and dependencies
 
