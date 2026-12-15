@@ -109,7 +109,7 @@
   "advancements.brewersdelight.every_corn_drink.title": "粒粒皆真",
   "advancements.brewersdelight.every_corn_drink.description": "酿造玉米威士忌、私酿酒和波本。",
   "advancements.brewersdelight.every_spiced_drink.title": "香料之路",
-  "advancements.brewersdelight.every_spiced_drink.description": "酿造托迪酒、比特酒、维兹瓦尔和古典鸡尾酒。",
+  "advancements.brewersdelight.every_spiced_drink.description": "酿造托迪酒、比特酒和古典鸡尾酒。",
   "advancements.brewersdelight.any_challenge_drink.title": "绝妙灵药",
   "advancements.brewersdelight.any_challenge_drink.description": "酿造你的第一杯挑战饮品。",
   "advancements.brewersdelight.flaxen_cheese_stout.title": "你为何要酿造*那个*？！",
@@ -141,7 +141,5 @@
   "tag.item.brewersdelight.grain": "谷物",
   "tag.item.brewersdelight.grapes": "葡萄",
   "tag.item.c.cattail": "香蒲",
-  "tag.item.c.melons": "瓜类",
-  "tag.item.forge.cattail": "香蒲",
-  "tag.item.forge.melons": "瓜类"
+  "tag.item.forge.cattail": "香蒲"
 }

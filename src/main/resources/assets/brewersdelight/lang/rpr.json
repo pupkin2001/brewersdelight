@@ -109,7 +109,7 @@
   "advancements.brewersdelight.every_corn_drink.title": "Зерно истины",
   "advancements.brewersdelight.every_corn_drink.description": "Сварите кукурузное виски, самогонную водку и бурбонъ.",
   "advancements.brewersdelight.every_spiced_drink.title": "Путь пряностей",
-  "advancements.brewersdelight.every_spiced_drink.description": "Сварите тодди, биттеръ, взваръ и олд фешен.",
+  "advancements.brewersdelight.every_spiced_drink.description": "Сварите тодди, биттеръ и олд фешен.",
   "advancements.brewersdelight.any_challenge_drink.title": "Дивный эликсиръ",
   "advancements.brewersdelight.any_challenge_drink.description": "Сварите вашъ первый заковыристый напитокъ.",
   "advancements.brewersdelight.flaxen_cheese_stout.title": "На кой лядъ вы сотворили *это*?!",
@@ -141,7 +141,5 @@
   "tag.item.brewersdelight.grain": "Зерно",
   "tag.item.brewersdelight.grapes": "Виноградъ",
   "tag.item.c.cattail": "Рогозъ",
-  "tag.item.c.melons": "Арбузы и дыни",
-  "tag.item.forge.cattail": "Рогозъ",
-  "tag.item.forge.melons": "Арбузы и дыни"
+  "tag.item.forge.cattail": "Рогозъ"
 }

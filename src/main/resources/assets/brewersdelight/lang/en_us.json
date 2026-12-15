@@ -109,7 +109,7 @@
   "advancements.brewersdelight.every_corn_drink.title": "Kernel of Truth",
   "advancements.brewersdelight.every_corn_drink.description": "Brew corn whisky, moonshine and bourbon.",
   "advancements.brewersdelight.every_spiced_drink.title": "Spice Route",
-  "advancements.brewersdelight.every_spiced_drink.description": "Brew toddy, bitter, vzvar and Old Fashioned.",
+  "advancements.brewersdelight.every_spiced_drink.description": "Brew toddy, bitter and Old Fashioned.",
   "advancements.brewersdelight.any_challenge_drink.title": "Exquisite Elixir",
   "advancements.brewersdelight.any_challenge_drink.description": "Brew your first challenge drink.",
   "advancements.brewersdelight.flaxen_cheese_stout.title": "Why Did You Brew *That*?!",
@@ -141,7 +141,5 @@
   "tag.item.brewersdelight.grain": "Grain",
   "tag.item.brewersdelight.grapes": "Grapes",
   "tag.item.c.cattail": "Cattails",
-  "tag.item.c.melons": "Melons",
-  "tag.item.forge.cattail": "Cattails",
-  "tag.item.forge.melons": "Melons"
+  "tag.item.forge.cattail": "Cattails"
 }

@@ -109,7 +109,7 @@
   "advancements.brewersdelight.every_corn_drink.title": "Ақиқат дәні",
   "advancements.brewersdelight.every_corn_drink.description": "Жүгері вискиін, самогонды және бурбонды қайнатыңыз.",
   "advancements.brewersdelight.every_spiced_drink.title": "Дәмдеуіштер жолы",
-  "advancements.brewersdelight.every_spiced_drink.description": "Тоддиді, биттерді, взварды және олд фешенді қайнатыңыз.",
+  "advancements.brewersdelight.every_spiced_drink.description": "Тоддиді, биттерді және олд фешенді қайнатыңыз.",
   "advancements.brewersdelight.any_challenge_drink.title": "Керемет эликсир",
   "advancements.brewersdelight.any_challenge_drink.description": "Алғашқы сынақ сусынын қайнатыңыз.",
   "advancements.brewersdelight.flaxen_cheese_stout.title": "Неге *мұны* қайнаттыңыз?!",
@@ -141,7 +141,5 @@
   "tag.item.brewersdelight.grain": "Астық",
   "tag.item.brewersdelight.grapes": "Жүзім",
   "tag.item.c.cattail": "Қоға",
-  "tag.item.c.melons": "Қарбыздар мен қауындар",
-  "tag.item.forge.cattail": "Қоға",
-  "tag.item.forge.melons": "Қарбыздар мен қауындар"
+  "tag.item.forge.cattail": "Қоға"
 }
