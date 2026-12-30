@@ -1,0 +1,10 @@
+{
+  "sources": [
+    {
+      "type": "brewersdelight:tankard",
+      "directory": "drink",
+      "prefix": "item/drink/",
+      "tankard": "brewinandchewin:item/tankard"
+    }
+  ]
+}
