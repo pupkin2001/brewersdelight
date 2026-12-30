@@ -14,110 +14,68 @@ jobs:
         with:
           concurrent_skipping: 'same_content_newer'
 
-  build-dependency:
-    name: Build Dependency
+  build:
+    name: Build
     needs: duplicate_check
     if: needs.duplicate_check.outputs.should_skip != 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 20
-
-    steps:
-      - name: Checkout Dependency Repository
-        uses: actions/checkout@v4
-        with:
-          repository: wiidotmom/BrewinAndChewin
-
-      - name: Setup JDK
-        uses: actions/setup-java@v4
-        with:
-          distribution: 'temurin'
-          java-version: '17'
-
-      - name: Cache Dependency Gradle
-        id: cache-dep
-        uses: actions/cache@v4
-        with:
-          path: |
-            ~/.gradle
-            ~/gradle
-          key: ${{ runner.os }}-dep-gradle-${{ hashFiles('build.gradle', 'gradle/wrapper/gradle-wrapper.properties', 'gradle.properties') }}
-          restore-keys: |
-            ${{ runner.os }}-dep-gradle-${{ hashFiles('build.gradle', 'gradle/wrapper/gradle-wrapper.properties', 'gradle.properties') }}
-            ${{ runner.os }}-dep-gradle-
-
-      - name: Grant Permissions to Gradlew
-        run: chmod +x ./gradlew
-
-      - name: Initialize Dependency Gradlew
-        if: steps.cache-dep.outputs.cache-hit != 'true'
-        run: ./gradlew
-
-      - name: Build Dependency
-        run: ./gradlew build
-
-      - name: Capture Dependency Build Artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: brewinandchewin
-          path: build/libs/
-          if-no-files-found: error
-          retention-days: 7
-
-  build:
-    name: Build
-    needs: [ duplicate_check, build-dependency ]
-    if: needs.duplicate_check.outputs.should_skip != 'true'
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
 
     steps:
       - name: Checkout Repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
-      - name: Setup JDK
-        uses: actions/setup-java@v4
+      - name: Validate Gradle Wrapper
+        uses: gradle/actions/wrapper-validation@v6
+
+      - name: Setup JDK 17
+        uses: actions/setup-java@v6
         with:
           distribution: 'temurin'
           java-version: '17'
 
       - name: Restore Gradle Cache
         id: cache
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: |
             ~/.gradle
             ~/gradle
-          key: ${{ runner.os }}-gradle-${{ hashFiles('build.gradle', 'gradle/wrapper/gradle-wrapper.properties', 'gradle.properties') }}
+          key: ${{ runner.os }}-gradle-1.20.1-${{ hashFiles('build.gradle', 'gradle/wrapper/gradle-wrapper.properties', 'gradle.properties') }}
           restore-keys: |
-            ${{ runner.os }}-gradle-${{ hashFiles('build.gradle', 'gradle/wrapper/gradle-wrapper.properties', 'gradle.properties') }}
-            ${{ runner.os }}-gradle-
-
-      - name: Download Dependency Artifact
-        uses: actions/download-artifact@v4
-        with:
-          name: brewinandchewin
-          path: ./libs
+            ${{ runner.os }}-gradle-1.20.1-
 
       - name: Grant Permissions to Gradlew
         run: chmod +x ./gradlew
 
       - name: Generate Resources
-        run: ./gradlew runData
+        run: |
+          rm -rf src/generated/resources
+          ./gradlew runData
 
-      - name: Cache
+      - name: Save Gradle Cache
         if: steps.cache.outputs.cache-hit != 'true'
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v6
         with:
           path: |
             ~/.gradle
             ~/gradle
           key: ${{ steps.cache.outputs.cache-primary-key }}
 
+      - name: Check Generated Resources Are Committed
+        run: |
+          git add --intent-to-add src/generated
+          if ! git diff --quiet -- src/generated; then
+            echo "::error::src/generated is out of date. Run the runData task and commit the result."
+            git diff --stat -- src/generated
+            exit 1
+          fi
+
       - name: Build
         run: ./gradlew build
 
       - name: Capture Build Artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: brewersdelight
           path: build/libs/
