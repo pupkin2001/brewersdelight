@@ -23,11 +23,13 @@ import net.minecraft.world.level.material.Fluids;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.Optional;
+
 public class CattailBlock extends DoublePlantBlock implements SimpleWaterloggedBlock, BonemealableBlock
 {
 	public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
 	
-	private static final int SPREAD_ATTEMPTS = 32;
+	private static final int SPREAD_ATTEMPTS = 32, SPREAD_RADIUS = 2, SPREAD_HEIGHT = 1;
 	
 	public CattailBlock(Properties props)
 	{
@@ -37,23 +39,66 @@ public class CattailBlock extends DoublePlantBlock implements SimpleWaterloggedB
 		                                              .setValue(WATERLOGGED, false));
 	}
 	
-	// Shared with CattailBonemealHandler
-	public static void trySpreadNearby(ServerLevel level, RandomSource random, BlockPos origin)
+	// What cattails can be planted on, shared with CattailBonemealHandler
+	public static boolean isSoil(BlockState state)
 	{
+		return state.is(BlockTags.DIRT) || state.is(Blocks.SAND)
+				|| state.is(Blocks.CLAY) || state.is(Blocks.GRAVEL) || state.is(Blocks.MUD)
+				|| state.getBlock() instanceof FarmBlock;
+	}
+	
+	private static BlockState spreadState()
+	{
+		return BrewersBlocks.CATTAIL.get().defaultBlockState()
+		                                  .setValue(HALF, DoubleBlockHalf.LOWER)
+		                                  .setValue(WATERLOGGED, true);
+	}
+	
+	/**
+	 * Water a cattail can grow in. Full water block or seagrass. Shared with CattailBonemealHandler.
+	 */
+	public static boolean isOpenWater(BlockState state)
+	{
+		return state.is(Blocks.WATER) && state.getFluidState().isSource() || state.is(Blocks.SEAGRASS);
+	}
+	
+	private static boolean canSpreadTo(LevelReader level, BlockPos pos)
+	{
+		return isOpenWater(level.getBlockState(pos))
+				&& level.getBlockState(pos.above()).getBlock() == Blocks.AIR
+				&& spreadState().canSurvive(level, pos);
+	}
+	
+	private static Optional<BlockPos> findSpreadSpot(LevelReader level, BlockPos origin)
+	{
+		return BlockPos.findClosestMatch(origin, SPREAD_RADIUS, SPREAD_HEIGHT, pos -> canSpreadTo(level, pos)).map(BlockPos::immutable);
+	}
+	
+	/**
+	 * Shared with CattailBonemealHandler.
+	 *
+	 * @return Whether any cattail was placed.
+	 */
+	public static boolean trySpreadNearby(ServerLevel level, RandomSource random, BlockPos origin)
+	{
+		boolean placed = false;
 		BlockPos.MutableBlockPos mutable = new BlockPos.MutableBlockPos();
 		for (int i = 0; i < SPREAD_ATTEMPTS; i++) {
-			mutable.set(origin).move(random.nextInt(5) - 2, random.nextInt(3) - 1, random.nextInt(5) - 2);
+			mutable.set(origin).move(random.nextInt(SPREAD_RADIUS * 2 + 1) - SPREAD_RADIUS,
+			                         random.nextInt(SPREAD_HEIGHT * 2 + 1) - SPREAD_HEIGHT,
+			                         random.nextInt(SPREAD_RADIUS * 2 + 1) - SPREAD_RADIUS);
 			
-			if (level.getBlockState(mutable).getBlock() == Blocks.WATER
-					&& level.getBlockState(mutable.above()).getBlock() == Blocks.AIR) {
-				BlockState newState = BrewersBlocks.CATTAIL.get().defaultBlockState()
-				                                           .setValue(HALF, DoubleBlockHalf.LOWER)
-				                                           .setValue(WATERLOGGED, true);
-				if (newState.canSurvive(level, mutable)) {
-					DoublePlantBlock.placeAt(level, newState, mutable, 2);
-				}
+			if (canSpreadTo(level, mutable)) {
+				DoublePlantBlock.placeAt(level, spreadState(), mutable, 2);
+				placed = true;
 			}
 		}
+		if (placed) return true;
+		
+		// The random attempts can miss when there are only a few spots
+		Optional<BlockPos> spot = findSpreadSpot(level, origin);
+		spot.ifPresent(pos -> DoublePlantBlock.placeAt(level, spreadState(), pos, 2));
+		return spot.isPresent();
 	}
 	
 	@Override
@@ -67,8 +112,7 @@ public class CattailBlock extends DoublePlantBlock implements SimpleWaterloggedB
 	@Override
 	protected boolean mayPlaceOn(BlockState state, @NotNull BlockGetter level, @NotNull BlockPos pos)
 	{
-		return state.is(BlockTags.DIRT) || state.is(Blocks.SAND)
-				|| state.is(Blocks.CLAY) || state.is(Blocks.GRAVEL) || state.is(Blocks.MUD);
+		return isSoil(state);
 	}
 	
 	@Override
@@ -82,6 +126,14 @@ public class CattailBlock extends DoublePlantBlock implements SimpleWaterloggedB
 		return here.getType() == Fluids.WATER && above.getType() != Fluids.WATER;
 	}
 	
+	// The tall grass properties make it replaceable, which would delete the cattail (and its drop)
+	// whenever a block is placed into it
+	@Override
+	public boolean canBeReplaced(@NotNull BlockState state, @NotNull BlockPlaceContext context)
+	{
+		return false;
+	}
+
 	@Override
 	public @NotNull FluidState getFluidState(BlockState state)
 	{
@@ -98,12 +150,11 @@ public class CattailBlock extends DoublePlantBlock implements SimpleWaterloggedB
 		return state.setValue(WATERLOGGED, water);
 	}
 	
-	// DoublePlantBlock.setPlacedBy places the UPPER half but doesn't set waterlogged.
-	// Re-derive it from the upper position's fluid (in air → false).
+	// DoublePlantBlock.setPlacedBy waterlogs the upper half in any water. Only source water should do that,
+	// as flowing water would turn into a source, and the lower half can't survive under it.
 	@Override
 	public void setPlacedBy(Level level, @NotNull BlockPos pos, @NotNull BlockState state, @NotNull LivingEntity placer, @NotNull ItemStack stack)
 	{
-		if (level.isClientSide) return;
 		BlockPos above = pos.above();
 		boolean water = level.getFluidState(above).getType() == Fluids.WATER;
 		level.setBlock(above, this.defaultBlockState()
@@ -124,7 +175,7 @@ public class CattailBlock extends DoublePlantBlock implements SimpleWaterloggedB
 	@Override
 	public boolean isValidBonemealTarget(@NotNull LevelReader level, @NotNull BlockPos pos, @NotNull BlockState state, boolean isClient)
 	{
-		return true;
+		return findSpreadSpot(level, lowerPos(pos, state)).isPresent();
 	}
 	
 	@Override
@@ -136,7 +187,11 @@ public class CattailBlock extends DoublePlantBlock implements SimpleWaterloggedB
 	@Override
 	public void performBonemeal(@NotNull ServerLevel level, @NotNull RandomSource random, @NotNull BlockPos pos, @NotNull BlockState state)
 	{
-		BlockPos lowerPos = state.getValue(HALF) == DoubleBlockHalf.UPPER ? pos.below() : pos;
-		trySpreadNearby(level, random, lowerPos);
+		trySpreadNearby(level, random, lowerPos(pos, state));
+	}
+	
+	private static BlockPos lowerPos(BlockPos pos, BlockState state)
+	{
+		return state.getValue(HALF) == DoubleBlockHalf.UPPER ? pos.below() : pos;
 	}
 }

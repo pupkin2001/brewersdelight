@@ -1,7 +1,7 @@
 {
   "type": "brewinandchewin:fermenting",
   "basefluid": {
-    "count": 750,
+    "count": 1000,
     "fluid": "brewersdelight:cider"
   },
   "experience": 1.0,
@@ -22,7 +22,7 @@
   ],
   "recipe_book_tab": "drinks",
   "result": {
-    "count": 500,
+    "count": 1000,
     "fluid": "brewersdelight:brandy"
   },
   "temperature": 4

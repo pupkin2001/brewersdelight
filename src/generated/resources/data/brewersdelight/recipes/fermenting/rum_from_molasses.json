@@ -4,6 +4,15 @@
     "count": 1000,
     "fluid": "minecraft:water"
   },
+  "conditions": [
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "forge:molasses"
+      }
+    }
+  ],
   "experience": 0.5,
   "fermentingtime": 9600,
   "ingredients": [

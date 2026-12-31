@@ -1,26 +1,34 @@
 {
   "type": "brewinandchewin:fermenting",
   "basefluid": {
-    "count": 500,
+    "count": 1000,
     "fluid": "brewinandchewin:beer"
   },
+  "conditions": [
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "forge:crops/cinnamon"
+      }
+    },
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "brewersdelight:ginger"
+      }
+    }
+  ],
   "experience": 2.0,
   "fermentingtime": 19200,
   "ingredients": [
     {
       "tag": "forge:crops/cinnamon"
     },
-    [
-      {
-        "tag": "forge:crops/ginger"
-      },
-      {
-        "tag": "forge:vegetables/ginger"
-      },
-      {
-        "tag": "forge:gingers"
-      }
-    ]
+    {
+      "tag": "brewersdelight:ginger"
+    }
   ],
   "recipe_book_tab": "drinks",
   "result": {

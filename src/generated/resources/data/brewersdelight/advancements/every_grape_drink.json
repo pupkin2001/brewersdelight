@@ -1,0 +1,95 @@
+{
+  "parent": "brewersdelight:every_drink",
+  "conditions": [
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "brewersdelight:grapes"
+      }
+    }
+  ],
+  "criteria": {
+    "cahors": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "brewersdelight:cahors"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "cognac": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "brewersdelight:cognac"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "vermouth_glow_berries": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "brewersdelight:vermouth_glow_berries"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "vermouth_mushroom": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "brewersdelight:vermouth_mushroom"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "advancements.brewersdelight.every_grape_drink.description"
+    },
+    "frame": "goal",
+    "hidden": false,
+    "icon": {
+      "item": "brewersdelight:cahors"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancements.brewersdelight.every_grape_drink.title"
+    }
+  },
+  "requirements": [
+    [
+      "vermouth_glow_berries"
+    ],
+    [
+      "vermouth_mushroom"
+    ],
+    [
+      "cahors"
+    ],
+    [
+      "cognac"
+    ]
+  ],
+  "rewards": {
+    "experience": 100
+  },
+  "sends_telemetry_event": true
+}

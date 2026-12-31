@@ -1,34 +1,27 @@
 {
   "type": "brewinandchewin:fermenting",
   "basefluid": {
-    "count": 250,
+    "count": 1000,
     "fluid": "brewersdelight:wine"
   },
+  "conditions": [
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "brewersdelight:grapes"
+      }
+    }
+  ],
   "experience": 1.0,
   "fermentingtime": 9600,
   "ingredients": [
-    [
-      {
-        "tag": "forge:fruits/grape"
-      },
-      {
-        "tag": "forge:crops/grape"
-      },
-      {
-        "tag": "forge:grapes"
-      }
-    ],
-    [
-      {
-        "tag": "forge:fruits/grape"
-      },
-      {
-        "tag": "forge:crops/grape"
-      },
-      {
-        "tag": "forge:grapes"
-      }
-    ],
+    {
+      "tag": "brewersdelight:grapes"
+    },
+    {
+      "tag": "brewersdelight:grapes"
+    },
     {
       "item": "minecraft:sugar"
     },
@@ -38,7 +31,7 @@
   ],
   "recipe_book_tab": "drinks",
   "result": {
-    "count": 500,
+    "count": 1000,
     "fluid": "brewersdelight:cahors"
   },
   "temperature": 3

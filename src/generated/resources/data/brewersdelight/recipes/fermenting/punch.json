@@ -7,66 +7,15 @@
   "experience": 0.5,
   "fermentingtime": 4800,
   "ingredients": [
-    [
-      {
-        "tag": "forge:fruits"
-      },
-      {
-        "item": "minecraft:apple"
-      },
-      {
-        "item": "minecraft:golden_apple"
-      },
-      {
-        "item": "minecraft:enchanted_golden_apple"
-      },
-      {
-        "item": "minecraft:chorus_fruit"
-      },
-      {
-        "item": "minecraft:melon_slice"
-      }
-    ],
-    [
-      {
-        "tag": "forge:fruits"
-      },
-      {
-        "item": "minecraft:apple"
-      },
-      {
-        "item": "minecraft:golden_apple"
-      },
-      {
-        "item": "minecraft:enchanted_golden_apple"
-      },
-      {
-        "item": "minecraft:chorus_fruit"
-      },
-      {
-        "item": "minecraft:melon_slice"
-      }
-    ],
-    [
-      {
-        "tag": "forge:fruits"
-      },
-      {
-        "item": "minecraft:apple"
-      },
-      {
-        "item": "minecraft:golden_apple"
-      },
-      {
-        "item": "minecraft:enchanted_golden_apple"
-      },
-      {
-        "item": "minecraft:chorus_fruit"
-      },
-      {
-        "item": "minecraft:melon_slice"
-      }
-    ],
+    {
+      "tag": "brewersdelight:fruits"
+    },
+    {
+      "tag": "brewersdelight:fruits"
+    },
+    {
+      "tag": "brewersdelight:fruits"
+    },
     {
       "item": "minecraft:sugar"
     }

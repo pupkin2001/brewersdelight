@@ -4,6 +4,15 @@
     "count": 1000,
     "fluid": "minecraft:water"
   },
+  "conditions": [
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "forge:crops/corn"
+      }
+    }
+  ],
   "experience": 1.0,
   "fermentingtime": 19200,
   "ingredients": [
@@ -17,7 +26,7 @@
       "tag": "forge:crops/corn"
     },
     {
-      "tag": "forge:crops/corn"
+      "item": "minecraft:charcoal"
     }
   ],
   "recipe_book_tab": "drinks",

@@ -1,38 +1,37 @@
 {
   "type": "brewinandchewin:fermenting",
   "basefluid": {
-    "count": 500,
+    "count": 1000,
     "fluid": "brewersdelight:wine"
   },
+  "conditions": [
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "brewersdelight:grapes"
+      }
+    }
+  ],
   "experience": 1.0,
   "fermentingtime": 19200,
   "ingredients": [
-    [
-      {
-        "tag": "forge:fruits/grape"
-      },
-      {
-        "tag": "forge:crops/grape"
-      },
-      {
-        "tag": "forge:grapes"
-      }
-    ],
-    [
-      {
-        "tag": "forge:fruits/grape"
-      },
-      {
-        "tag": "forge:crops/grape"
-      },
-      {
-        "tag": "forge:grapes"
-      }
-    ]
+    {
+      "tag": "brewersdelight:grapes"
+    },
+    {
+      "tag": "brewersdelight:grapes"
+    },
+    {
+      "tag": "brewersdelight:grapes"
+    },
+    {
+      "item": "minecraft:charcoal"
+    }
   ],
   "recipe_book_tab": "drinks",
   "result": {
-    "count": 500,
+    "count": 1000,
     "fluid": "brewersdelight:cognac"
   },
   "temperature": 4

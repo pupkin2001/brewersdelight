@@ -1,7 +1,7 @@
 {
   "type": "brewinandchewin:fermenting",
   "basefluid": {
-    "count": 500,
+    "count": 1000,
     "fluid": "brewersdelight:melon_juice"
   },
   "experience": 0.5,
@@ -9,11 +9,14 @@
   "ingredients": [
     {
       "tag": "forge:grain/wheat"
+    },
+    {
+      "tag": "forge:grain/wheat"
     }
   ],
   "recipe_book_tab": "drinks",
   "result": {
-    "count": 750,
+    "count": 1000,
     "fluid": "brewersdelight:melon_schnapps"
   },
   "temperature": 3

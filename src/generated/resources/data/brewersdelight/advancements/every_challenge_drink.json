@@ -101,7 +101,7 @@
   "display": {
     "announce_to_chat": true,
     "description": {
-      "translate": "advancements.every_challenge_drink.description"
+      "translate": "advancements.brewersdelight.every_challenge_drink.description"
     },
     "frame": "goal",
     "hidden": false,
@@ -110,7 +110,7 @@
     },
     "show_toast": true,
     "title": {
-      "translate": "advancements.every_challenge_drink.title"
+      "translate": "advancements.brewersdelight.every_challenge_drink.title"
     }
   },
   "requirements": [

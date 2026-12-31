@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "b": {
+      "tag": "forge:barrels/wooden"
+    },
+    "h": {
+      "item": "minecraft:honeycomb"
+    },
+    "i": {
+      "tag": "forge:ingots/iron"
+    }
+  },
+  "pattern": [
+    "ihi",
+    "ibi"
+  ],
+  "result": {
+    "item": "brewinandchewin:keg"
+  },
+  "show_notification": true
+}

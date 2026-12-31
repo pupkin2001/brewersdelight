@@ -8,8 +8,6 @@ import net.minecraftforge.registries.DeferredRegister;
 import pupkin.brewersdelight.BrewersDelight;
 import pupkin.brewersdelight.item.BrewersItems;
 
-import java.util.List;
-
 public class BDItemModelProvider extends ItemModelProvider
 {
 	public BDItemModelProvider(PackOutput output, ExistingFileHelper existingFileHelper)
@@ -20,13 +18,7 @@ public class BDItemModelProvider extends ItemModelProvider
 	@Override
 	protected void registerModels()
 	{
-		List<DeferredRegister<Item>> registries = List.of(
-				BrewersItems.DRINKS,
-				BrewersItems.VINTAGE_DRINKS,
-				BrewersItems.CHALLENGE_DRINKS
-		                                                 );
-		
-		registries.forEach(this::processRegistry);
+		BrewersItems.DRINK_REGISTRIES.forEach(this::processRegistry);
 	}
 	
 	private void processRegistry(DeferredRegister<Item> registry)

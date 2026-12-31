@@ -1,9 +1,18 @@
 {
   "type": "brewinandchewin:fermenting",
   "basefluid": {
-    "count": 500,
+    "count": 1000,
     "fluid": "brewinandchewin:mead"
   },
+  "conditions": [
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "forge:crops/cinnamon"
+      }
+    }
+  ],
   "experience": 0.5,
   "fermentingtime": 4800,
   "ingredients": [
@@ -11,12 +20,18 @@
       "tag": "forge:crops/cinnamon"
     },
     {
+      "tag": "forge:crops/cinnamon"
+    },
+    {
+      "item": "minecraft:honey_bottle"
+    },
+    {
       "item": "minecraft:honey_bottle"
     }
   ],
   "recipe_book_tab": "drinks",
   "result": {
-    "count": 500,
+    "count": 1000,
     "fluid": "brewersdelight:toddy"
   },
   "temperature": 4

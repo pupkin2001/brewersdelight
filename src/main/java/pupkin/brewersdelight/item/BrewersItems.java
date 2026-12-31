@@ -16,6 +16,8 @@ import pupkin.brewersdelight.misc.BrewersProperties;
 import umpaz.brewinandchewin.common.item.BoozeItem;
 import umpaz.brewinandchewin.common.registry.BnCItems;
 
+import java.util.List;
+
 import static pupkin.brewersdelight.block.BrewersBlocks.CATTAIL;
 import static pupkin.brewersdelight.block.BrewersBlocks.SNOW_FUNGUS;
 
@@ -27,6 +29,8 @@ public class BrewersItems
 			DRINKS = DeferredRegister.create(ForgeRegistries.ITEMS, BrewersDelight.MOD_ID),
 			VINTAGE_DRINKS = DeferredRegister.create(ForgeRegistries.ITEMS, BrewersDelight.MOD_ID),
 			CHALLENGE_DRINKS = DeferredRegister.create(ForgeRegistries.ITEMS, BrewersDelight.MOD_ID);
+	
+	public static final List<DeferredRegister<Item>> DRINK_REGISTRIES = List.of(DRINKS, VINTAGE_DRINKS, CHALLENGE_DRINKS);
 	
 	public static final RegistryObject<Item>
 			CATTAIL_ITEM = ITEMS.register("cattail", () -> new BlockItem(CATTAIL.get(), new Item.Properties())),
