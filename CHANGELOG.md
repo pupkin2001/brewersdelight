@@ -20,6 +20,12 @@ numbers.*
 
 ---
 
+## [v0.9.1.0] - Unreleased
+
+### Added
+
+- Serene Seasons compatibility
+
 ## [v0.9.0.0] - 2026-12-31
 
 ### Added
