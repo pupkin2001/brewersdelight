@@ -1,4 +1,13 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "brewersdelight:barley"
+      }
+    }
+  ],
   "type": "brewinandchewin:fermenting",
   "base_fluid": {
     "amount": 1000,
@@ -9,30 +18,15 @@
   "experience": 1.0,
   "fermenting_time": 19200,
   "ingredients": [
-    [
-      {
-        "tag": "c:crops/barley"
-      },
-      {
-        "tag": "c:grain/barley"
-      }
-    ],
-    [
-      {
-        "tag": "c:crops/barley"
-      },
-      {
-        "tag": "c:grain/barley"
-      }
-    ],
-    [
-      {
-        "tag": "c:crops/barley"
-      },
-      {
-        "tag": "c:grain/barley"
-      }
-    ],
+    {
+      "tag": "brewersdelight:barley"
+    },
+    {
+      "tag": "brewersdelight:barley"
+    },
+    {
+      "tag": "brewersdelight:barley"
+    },
     []
   ],
   "result": {

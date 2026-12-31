@@ -30,7 +30,7 @@ public class BrewersFluids
 	// Bases / fillers
 	BRAGA = alcohol("braga", new Color(180, 140, 90, 209)),
 			GROG = alcohol("grog", new Color(205, 132, 66, 200)),
-			PUNCH = alcohol("punch", new Color(220, 60, 70, 230)),
+			PUNCH = alcohol("punch", new Color(255, 179, 201, 230)),
 			TODDY = alcohol("toddy", new Color(208, 150, 64, 220)),
 			WINE = alcohol("wine", new Color(114, 47, 55, 190)),
 	//      RED_WINE = alcohol("red_wine", new Color(153, 0, 18, 190)), // TODO
@@ -40,34 +40,34 @@ public class BrewersFluids
 	COMPOTE = alcohol("compote", new Color(190, 49, 66, 194)),
 			GLUHWEIN = alcohol("gluhwein", new Color(150, 45, 38, 210)),
 			KVASS = alcohol("kvass", new Color(139, 69, 19, 255)),
-			MELON_SCHNAPPS = alcohol("melon_schnapps", new Color(199, 89, 73, 149)),
+			MELON_SCHNAPPS = alcohol("melon_schnapps", new Color(199, 89, 73, 200)),
 	
 	// Cheap convenience (potion-clones)
 	BRANDY = alcohol("brandy", new Color(181, 107, 42, 207)),
-			CIDER = alcohol("cider", new Color(245, 213, 107, 161)),
-			CORN_WHISKY = alcohol("corn_whisky", new Color(216, 138, 11, 120)), // corn
-			ELDERFLOWER = alcohol("elderflower", new Color(255, 236, 139, 61)),
-			GIN = alcohol("gin", new Color(235, 240, 209, 140)),
+			CIDER = alcohol("cider", new Color(245, 213, 107, 200)),
+			CORN_WHISKY = alcohol("corn_whisky", new Color(216, 138, 11, 200)), // corn
+			ELDERFLOWER = alcohol("elderflower", new Color(255, 236, 139, 200)),
+			GIN = alcohol("gin", new Color(235, 240, 209, 200)),
 			VERMOUTH_GLOW_BERRIES = alcohol("vermouth_glow_berries", new Color(223, 206, 169, 227)),
 			VERMOUTH_MUSHROOM = alcohol("vermouth_mushroom", new Color(195, 233, 177, 227)),
 	
 	// Tradeoff (strong buff + cost)
 	ABSINTHE = alcohol("absinthe", new Color(124, 252, 0, 255)),
-			MOONSHINE = alcohol("moonshine", new Color(240, 232, 210, 130)), // corn
-			TEQUILA = alcohol("tequila", new Color(230, 214, 160, 181)),
+			MOONSHINE = alcohol("moonshine", new Color(171, 138, 52, 200)), // corn
+			TEQUILA = alcohol("tequila", new Color(230, 214, 160, 200)),
 	
 	// Clean buff (no-potion effect + Nourishment)
 	BITTER = alcohol("bitter", new Color(139, 0, 0, 255)),
-			BOURBON = alcohol("bourbon", new Color(150, 74, 22, 218)), // corn
+			BOURBON = alcohol("bourbon", new Color(240, 183, 122, 218)), // corn
 			CAHORS = alcohol("cahors", new Color(90, 30, 30, 252)), // grape
-			COGNAC = alcohol("cognac", new Color(212, 161, 60, 140)), // grape
-			LIQUEUR = alcohol("liqueur", new Color(196, 43, 26, 214)),
+			COGNAC = alcohol("cognac", new Color(212, 161, 60, 200)), // grape
+			LIQUEUR = alcohol("liqueur", new Color(255, 216, 97, 214)),
 			RUM = alcohol("rum", new Color(160, 92, 32, 255)),
 			SAKE = alcohol("sake", new Color(191, 188, 171, 255)),
 			WHISKY = alcohol("whisky", new Color(185, 116, 40, 212)),
 	
 	// Cocktails
-	OLD_FASHIONED = alcohol("old_fashioned", new Color(179, 89, 42, 143)),
+	OLD_FASHIONED = alcohol("old_fashioned", new Color(179, 89, 42, 200)),
 	
 	// Vintage
 	SBITEN = alcohol("sbiten", new Color(179, 71, 26, 199)),
@@ -77,7 +77,7 @@ public class BrewersFluids
 	// Challenge
 	FLAXEN_CHEESE_STOUT = alcohol("flaxen_cheese_stout", new Color(241, 194, 50, 255)),
 			SCARLET_CHEESE_STOUT = alcohol("scarlet_cheese_stout", new Color(153, 0, 0, 255)),
-			FROSTSTONE_CHEESE_STOUT = alcohol("froststone_cheese_stout", new Color(200, 230, 245, 230)), // TODO; placeholder color
+			FROSTSTONE_CHEESE_STOUT = alcohol("froststone_cheese_stout", new Color(93, 123, 136, 255)),
 			FLYING_DUTCHMAN = alcohol("flying_dutchman", new Color(147, 196, 125, 218)),
 			GUT_WRECKER = alcohol("gut_wrecker", new Color(56, 118, 29, 255));
 	

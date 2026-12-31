@@ -1,0 +1,30 @@
+{
+  "remove": [
+    {
+      "id": "#c:seeds/barley",
+      "required": false
+    },
+    {
+      "id": "#c:seeds/corn",
+      "required": false
+    },
+    {
+      "id": "#c:seeds/oat",
+      "required": false
+    },
+    {
+      "id": "#c:seeds/rice",
+      "required": false
+    }
+  ],
+  "values": [
+    {
+      "id": "#c:crops/grain",
+      "required": false
+    },
+    {
+      "id": "#c:grain",
+      "required": false
+    }
+  ]
+}

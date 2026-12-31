@@ -1,7 +1,7 @@
 {
   "type": "brewinandchewin:fermenting",
   "base_fluid": {
-    "amount": 500,
+    "amount": 1000,
     "ingredient": {
       "tag": "#brewinandchewin:beer"
     }
@@ -9,10 +9,10 @@
   "experience": 2.0,
   "ingredients": [
     {
-      "item": "brewinandchewin:scarlet_cheese_wedge"
+      "item": "brewinandchewin:scarlet_cheese_wheel"
     },
     {
-      "item": "brewinandchewin:scarlet_cheese_wedge"
+      "item": "brewinandchewin:scarlet_cheese_wheel"
     },
     {
       "item": "minecraft:nether_wart"
@@ -22,7 +22,7 @@
     }
   ],
   "result": {
-    "amount": 250,
+    "amount": 1000,
     "id": "brewersdelight:scarlet_cheese_stout"
   },
   "temperature": 5

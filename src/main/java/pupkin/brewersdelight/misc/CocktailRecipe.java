@@ -18,7 +18,7 @@ public class CocktailRecipe extends ShapelessRecipe
 		super(group, category, result, ingredients);
 	}
 	
-	private CocktailRecipe(ShapelessRecipe recipe)
+	public CocktailRecipe(ShapelessRecipe recipe)
 	{
 		this(recipe.getGroup(), recipe.category(), recipe.getResultItem(RegistryAccess.EMPTY), recipe.getIngredients());
 	}

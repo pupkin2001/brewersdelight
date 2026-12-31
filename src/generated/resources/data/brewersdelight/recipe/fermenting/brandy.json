@@ -1,7 +1,7 @@
 {
   "type": "brewinandchewin:fermenting",
   "base_fluid": {
-    "amount": 750,
+    "amount": 1000,
     "ingredient": {
       "id": "brewersdelight:cider"
     }
@@ -23,7 +23,7 @@
     }
   ],
   "result": {
-    "amount": 500,
+    "amount": 1000,
     "id": "brewersdelight:brandy"
   },
   "temperature": 4

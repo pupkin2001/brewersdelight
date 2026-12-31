@@ -1,4 +1,13 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "brewersdelight:grapes"
+      }
+    }
+  ],
   "type": "brewinandchewin:fermenting",
   "base_fluid": {
     "amount": 1000,
@@ -8,50 +17,18 @@
   },
   "experience": 0.5,
   "ingredients": [
-    [
-      {
-        "tag": "c:fruits/grape"
-      },
-      {
-        "tag": "c:crops/grape"
-      },
-      {
-        "tag": "c:grapes"
-      }
-    ],
-    [
-      {
-        "tag": "c:fruits/grape"
-      },
-      {
-        "tag": "c:crops/grape"
-      },
-      {
-        "tag": "c:grapes"
-      }
-    ],
-    [
-      {
-        "tag": "c:fruits/grape"
-      },
-      {
-        "tag": "c:crops/grape"
-      },
-      {
-        "tag": "c:grapes"
-      }
-    ],
-    [
-      {
-        "tag": "c:fruits/grape"
-      },
-      {
-        "tag": "c:crops/grape"
-      },
-      {
-        "tag": "c:grapes"
-      }
-    ]
+    {
+      "tag": "brewersdelight:grapes"
+    },
+    {
+      "tag": "brewersdelight:grapes"
+    },
+    {
+      "tag": "brewersdelight:grapes"
+    },
+    {
+      "tag": "brewersdelight:grapes"
+    }
   ],
   "result": {
     "amount": 1000,

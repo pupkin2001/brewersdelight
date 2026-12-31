@@ -1,0 +1,10 @@
+{
+  "values": {
+    "brewersdelight:cattail": {
+      "chance": 0.65
+    },
+    "brewersdelight:snow_fungus": {
+      "chance": 0.65
+    }
+  }
+}

@@ -38,7 +38,7 @@ $RECYCLE.BIN/
 # Minecraft client/server files
 run/
 # Files from Forge MDK
-test/
+/test/
 forge*changelog.txt
 # Datagen
 **/run-data
@@ -53,7 +53,7 @@ forge*changelog.txt
 # Typically, .project file would be tracked if it contains build/dependency configurations
 .project
 eclipse
-bin
+/bin/
 tmp
 *.launch
 *.tmp
@@ -65,8 +65,8 @@ local.properties
 ## Intellij Idea
 .idea/*
 !.idea/icon.svg
-classes
-out
+/classes/
+/out/
 *.ipr
 *.iws
 *.iml
@@ -80,7 +80,7 @@ out
 !.vscode/*.code-snippets
 
 ## Libraries
-libs
+/libs/
 
 ## Local History for Visual Studio Code
 .history/

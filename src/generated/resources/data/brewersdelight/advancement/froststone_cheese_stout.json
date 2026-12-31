@@ -1,0 +1,37 @@
+{
+  "parent": "brewersdelight:any_challenge_drink",
+  "criteria": {
+    "requirement": {
+      "conditions": {
+        "items": [
+          {
+            "items": "brewersdelight:froststone_cheese_stout"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.brewersdelight.froststone_cheese_stout.description"
+    },
+    "frame": "challenge",
+    "icon": {
+      "count": 1,
+      "id": "brewersdelight:froststone_cheese_stout"
+    },
+    "title": {
+      "translate": "advancements.brewersdelight.froststone_cheese_stout.title"
+    }
+  },
+  "requirements": [
+    [
+      "requirement"
+    ]
+  ],
+  "rewards": {
+    "experience": 25
+  },
+  "sends_telemetry_event": true
+}

@@ -1,0 +1,37 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:raisins"
+      }
+    }
+  ],
+  "type": "brewinandchewin:fermenting",
+  "base_fluid": {
+    "amount": 1000,
+    "ingredient": {
+      "tag": "#c:water"
+    }
+  },
+  "experience": 1.0,
+  "ingredients": [
+    {
+      "tag": "brewersdelight:vzvar_fruits"
+    },
+    {
+      "tag": "brewersdelight:vzvar_fruits"
+    },
+    {
+      "tag": "c:raisins"
+    },
+    {
+      "item": "minecraft:honey_bottle"
+    }
+  ],
+  "result": {
+    "amount": 1000,
+    "id": "brewersdelight:vzvar"
+  }
+}

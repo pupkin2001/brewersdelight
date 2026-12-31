@@ -7,8 +7,6 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 import pupkin.brewersdelight.BrewersDelight;
 import pupkin.brewersdelight.item.BrewersItems;
 
-import java.util.List;
-
 public class BDItemModelProvider extends ItemModelProvider
 {
 	public BDItemModelProvider(PackOutput output, ExistingFileHelper existingFileHelper)
@@ -19,13 +17,7 @@ public class BDItemModelProvider extends ItemModelProvider
 	@Override
 	protected void registerModels()
 	{
-		List<DeferredRegister.Items> registries = List.of(
-				BrewersItems.DRINKS,
-				BrewersItems.VINTAGE_DRINKS,
-				BrewersItems.CHALLENGE_DRINKS
-		                                                 );
-		
-		registries.forEach(this::processRegistry);
+		BrewersItems.DRINK_REGISTRIES.forEach(this::processRegistry);
 	}
 	
 	private void processRegistry(DeferredRegister.Items registry)
@@ -38,6 +30,11 @@ public class BDItemModelProvider extends ItemModelProvider
 				withExistingParent(itemName, "farmersdelight:item/mug")
 						.texture("layer0", modLoc("item/drink/glass/" + baseName));
 			} else {
+				// TankardSpriteSource makes this texture from textures/drink
+				if (!existingFileHelper.exists(modLoc("drink/" + itemName), TEXTURE)) {
+					throw new IllegalStateException("Drink texture textures/drink/" + itemName + ".png does not exist");
+				}
+				existingFileHelper.trackGenerated(modLoc("item/drink/" + itemName), TEXTURE);
 				withExistingParent(itemName, "farmersdelight:item/mug")
 						.texture("layer0", modLoc("item/drink/" + itemName));
 			}

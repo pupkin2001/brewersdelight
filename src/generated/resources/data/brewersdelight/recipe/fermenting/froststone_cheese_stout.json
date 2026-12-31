@@ -1,7 +1,7 @@
 {
   "type": "brewinandchewin:fermenting",
   "base_fluid": {
-    "amount": 250,
+    "amount": 1000,
     "ingredient": {
       "tag": "#c:water"
     }
@@ -10,10 +10,10 @@
   "fermenting_time": 19200,
   "ingredients": [
     {
-      "item": "brewersdelight:froststone_cheese_wedge"
+      "item": "brewersdelight:froststone_cheese_wheel"
     },
     {
-      "item": "brewersdelight:froststone_cheese_wedge"
+      "item": "brewersdelight:froststone_cheese_wheel"
     },
     {
       "item": "minecraft:charcoal"
@@ -23,7 +23,7 @@
     }
   ],
   "result": {
-    "amount": 250,
+    "amount": 1000,
     "id": "brewersdelight:froststone_cheese_stout"
   },
   "temperature": 1

@@ -1,7 +1,16 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:crops/corn"
+      }
+    }
+  ],
   "type": "brewinandchewin:fermenting",
   "base_fluid": {
-    "amount": 500,
+    "amount": 1000,
     "ingredient": {
       "id": "brewersdelight:braga"
     }
@@ -23,7 +32,7 @@
     }
   ],
   "result": {
-    "amount": 750,
+    "amount": 1000,
     "id": "brewersdelight:moonshine"
   }
 }

@@ -1,0 +1,37 @@
+{
+  "parent": "brewersdelight:any_challenge_drink",
+  "criteria": {
+    "requirement": {
+      "conditions": {
+        "items": [
+          {
+            "items": "brewersdelight:flying_dutchman"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.brewersdelight.flying_dutchman.description"
+    },
+    "frame": "challenge",
+    "icon": {
+      "count": 1,
+      "id": "brewersdelight:flying_dutchman"
+    },
+    "title": {
+      "translate": "advancements.brewersdelight.flying_dutchman.title"
+    }
+  },
+  "requirements": [
+    [
+      "requirement"
+    ]
+  ],
+  "rewards": {
+    "experience": 25
+  },
+  "sends_telemetry_event": true
+}

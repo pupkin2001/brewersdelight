@@ -1,10 +1,5 @@
 {
-  "biomes": [
-    "minecraft:river",
-    "minecraft:frozen_river",
-    "minecraft:swamp",
-    "minecraft:mangrove_swamp"
-  ],
+  "biomes": "#brewersdelight:has_cattails",
   "features": "brewersdelight:cattail_patch",
   "step": "vegetal_decoration",
   "type": "neoforge:add_features"
