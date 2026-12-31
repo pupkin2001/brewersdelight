@@ -1,30 +1,44 @@
 {
   "type": "brewinandchewin:fermenting",
   "basefluid": {
-    "count": 500,
+    "count": 1000,
     "fluid": "brewersdelight:liqueur"
   },
+  "conditions": [
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "brewersdelight:ginger"
+      }
+    },
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "forge:raisins"
+      }
+    }
+  ],
   "experience": 1.0,
   "fermentingtime": 9600,
   "ingredients": [
-    [
-      {
-        "tag": "forge:crops/ginger"
-      },
-      {
-        "tag": "forge:vegetables/ginger"
-      },
-      {
-        "tag": "forge:gingers"
-      }
-    ],
+    {
+      "tag": "brewersdelight:ginger"
+    },
+    {
+      "tag": "brewersdelight:ginger"
+    },
+    {
+      "tag": "forge:raisins"
+    },
     {
       "tag": "forge:raisins"
     }
   ],
   "recipe_book_tab": "drinks",
   "result": {
-    "count": 500,
+    "count": 1000,
     "fluid": "brewersdelight:bitter"
   },
   "temperature": 3

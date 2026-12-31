@@ -1,0 +1,41 @@
+{
+  "parent": "brewersdelight:any_challenge_drink",
+  "criteria": {
+    "requirement": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "brewersdelight:scarlet_cheese_stout"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "advancements.brewersdelight.scarlet_cheese_stout.description"
+    },
+    "frame": "challenge",
+    "hidden": false,
+    "icon": {
+      "item": "brewersdelight:scarlet_cheese_stout"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancements.brewersdelight.scarlet_cheese_stout.title"
+    }
+  },
+  "requirements": [
+    [
+      "requirement"
+    ]
+  ],
+  "rewards": {
+    "experience": 25
+  },
+  "sends_telemetry_event": true
+}

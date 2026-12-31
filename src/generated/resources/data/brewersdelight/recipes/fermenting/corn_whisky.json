@@ -4,6 +4,15 @@
     "count": 1000,
     "fluid": "minecraft:water"
   },
+  "conditions": [
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "forge:crops/corn"
+      }
+    }
+  ],
   "experience": 0.5,
   "fermentingtime": 4800,
   "ingredients": [

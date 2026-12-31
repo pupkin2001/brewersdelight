@@ -1,0 +1,27 @@
+{
+  "remove": [
+    "minecraft:golden_apple",
+    "minecraft:enchanted_golden_apple",
+    "minecraft:chorus_fruit",
+    {
+      "id": "#forge:nuts",
+      "required": false
+    },
+    {
+      "id": "#forge:bellpeppers",
+      "required": false
+    },
+    {
+      "id": "#forge:olives",
+      "required": false
+    }
+  ],
+  "values": [
+    "minecraft:apple",
+    "minecraft:melon_slice",
+    {
+      "id": "#forge:fruits",
+      "required": false
+    }
+  ]
+}

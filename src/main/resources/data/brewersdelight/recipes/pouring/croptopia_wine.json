@@ -6,7 +6,7 @@
       "type": "forge:mod_loaded"
     }
   ],
-  "filling": true,
+  "filling": false,
   "fluid": "brewersdelight:wine",
   "output": {
     "item": "croptopia:wine"

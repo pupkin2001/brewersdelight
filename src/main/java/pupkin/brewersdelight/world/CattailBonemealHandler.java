@@ -1,15 +1,14 @@
 package pupkin.brewersdelight.world;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Holder;
+import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.tags.BlockTags;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.level.biome.Biome;
-import net.minecraft.world.level.biome.Biomes;
+import net.minecraft.world.item.BoneMealItem;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.BonemealableBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraftforge.common.Tags;
 import net.minecraftforge.event.entity.player.BonemealEvent;
 import net.minecraftforge.eventbus.api.Event;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -17,34 +16,40 @@ import net.minecraftforge.fml.common.Mod;
 import pupkin.brewersdelight.BrewersDelight;
 import pupkin.brewersdelight.block.CattailBlock;
 
+/**
+ * Bone mealing ground or seagrass in one block deep water in swamps sometimes grows a cattail.
+ */
 @Mod.EventBusSubscriber(modid = BrewersDelight.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public class CattailBonemealHandler
 {
-	
-	private static final int GROUND_BONEMEAL_CHANCE = 8; // 1-in-8 per use
-	
+	public static final int GROUND_BONEMEAL_CHANCE = 8;
+
 	@SubscribeEvent
 	public static void onBonemeal(BonemealEvent event)
 	{
-		Level level = event.getLevel();
-		if (level.isClientSide()) return;
-		
-		BlockState ground = event.getBlock();
-		boolean validGround = ground.is(BlockTags.DIRT) || ground.is(Blocks.SAND)
-				|| ground.is(Blocks.CLAY) || ground.is(Blocks.GRAVEL) || ground.is(Blocks.MUD);
-		if (!validGround) return;
-		
+		if (!(event.getLevel() instanceof ServerLevel level)) return;
 		BlockPos pos = event.getPos();
-		if (level.getBlockState(pos.above()).getBlock() != Blocks.WATER) return;
-		if (level.getBlockState(pos.above(2)).getBlock() != Blocks.AIR) return;
-		
-		Holder<Biome> biome = level.getBiome(pos);
-		if (!biome.is(Biomes.SWAMP) && !biome.is(Biomes.MANGROVE_SWAMP)) return;
-		
+		BlockPos water1 = event.getBlock().is(Blocks.SEAGRASS) ? pos : pos.above();
+		boolean pool = CattailBlock.isSoil(level.getBlockState(water1.below()))
+				&& CattailBlock.isOpenWater(level.getBlockState(water1))
+				&& level.getBlockState(water1.above()).is(Blocks.AIR);
+		BlockPos water = pool ? water1 : null;
+		if (water == null || !level.getBiome(water.below()).is(Tags.Biomes.IS_SWAMP)) return;
+
 		RandomSource random = level.getRandom();
-		if (random.nextInt(GROUND_BONEMEAL_CHANCE) != 0) return;
-		
-		CattailBlock.trySpreadNearby((ServerLevel) level, random, pos.above());
+		if (random.nextInt(GROUND_BONEMEAL_CHANCE) == 0 && CattailBlock.trySpreadNearby(level, random, water)) {
+			event.setResult(Event.Result.ALLOW);
+			return;
+		}
+
+		BlockState state = event.getBlock();
+		if (state.getBlock() instanceof BonemealableBlock block && block.isValidBonemealTarget(level, event.getPos(), state, false)) return;
+
 		event.setResult(Event.Result.ALLOW);
+		
+		BlockPos ground = water.below();
+		if (level.getBlockState(water).is(Blocks.WATER) && level.getBlockState(ground).isFaceSturdy(level, ground, Direction.UP)) {
+			BoneMealItem.growWaterPlant(event.getStack().copy(), level, water, Direction.UP);
+		}
 	}
 }

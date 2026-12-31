@@ -4,33 +4,27 @@
     "count": 1000,
     "fluid": "minecraft:water"
   },
+  "conditions": [
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "brewersdelight:barley"
+      }
+    }
+  ],
   "experience": 1.0,
   "fermentingtime": 19200,
   "ingredients": [
-    [
-      {
-        "tag": "forge:crops/barley"
-      },
-      {
-        "tag": "forge:grain/barley"
-      }
-    ],
-    [
-      {
-        "tag": "forge:crops/barley"
-      },
-      {
-        "tag": "forge:grain/barley"
-      }
-    ],
-    [
-      {
-        "tag": "forge:crops/barley"
-      },
-      {
-        "tag": "forge:grain/barley"
-      }
-    ]
+    {
+      "tag": "brewersdelight:barley"
+    },
+    {
+      "tag": "brewersdelight:barley"
+    },
+    {
+      "tag": "brewersdelight:barley"
+    }
   ],
   "recipe_book_tab": "drinks",
   "result": {

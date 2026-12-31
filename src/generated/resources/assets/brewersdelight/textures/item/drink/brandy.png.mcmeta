@@ -1,0 +1,5 @@
+{
+  "forge": {
+    "loader": "brewersdelight:tankard"
+  }
+}

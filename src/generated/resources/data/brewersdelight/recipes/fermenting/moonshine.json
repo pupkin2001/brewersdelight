@@ -1,9 +1,18 @@
 {
   "type": "brewinandchewin:fermenting",
   "basefluid": {
-    "count": 500,
+    "count": 1000,
     "fluid": "brewersdelight:braga"
   },
+  "conditions": [
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "forge:crops/corn"
+      }
+    }
+  ],
   "experience": 1.0,
   "fermentingtime": 4800,
   "ingredients": [
@@ -22,7 +31,7 @@
   ],
   "recipe_book_tab": "drinks",
   "result": {
-    "count": 750,
+    "count": 1000,
     "fluid": "brewersdelight:moonshine"
   },
   "temperature": 3

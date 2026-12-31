@@ -1,16 +1,22 @@
 package pupkin.brewersdelight.datagen;
 
-import net.minecraft.advancements.Advancement;
-import net.minecraft.advancements.AdvancementRewards;
-import net.minecraft.advancements.FrameType;
+import com.google.gson.JsonArray;
+import com.google.gson.JsonObject;
+import net.minecraft.advancements.*;
 import net.minecraft.advancements.critereon.InventoryChangeTrigger;
 import net.minecraft.advancements.critereon.ItemPredicate;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.data.CachedOutput;
+import net.minecraft.data.DataProvider;
 import net.minecraft.data.PackOutput;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.ItemLike;
+import net.minecraftforge.common.crafting.CraftingHelper;
+import net.minecraftforge.common.crafting.conditions.ICondition;
+import net.minecraftforge.common.crafting.conditions.IConditionBuilder;
 import net.minecraftforge.common.data.ExistingFileHelper;
 import net.minecraftforge.common.data.ForgeAdvancementProvider;
 import net.minecraftforge.registries.DeferredRegister;
@@ -18,34 +24,112 @@ import net.minecraftforge.registries.RegistryObject;
 import org.jetbrains.annotations.NotNull;
 import pupkin.brewersdelight.BrewersDelight;
 import pupkin.brewersdelight.item.BrewersItems;
+import pupkin.brewersdelight.tag.BrewersTags;
 import umpaz.brewinandchewin.common.item.BoozeItem;
 import umpaz.brewinandchewin.common.registry.BnCItems;
+import umpaz.brewinandchewin.common.tag.BnCTags;
 
-import java.util.ArrayList;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 import java.util.concurrent.CompletableFuture;
 import java.util.function.Consumer;
+import java.util.function.Predicate;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
-public class BDAdvancementProvider extends ForgeAdvancementProvider
+/**
+ * Works like {@link ForgeAdvancementProvider}, except that advancements can carry load conditions, which that provider cannot write. Advancements for drinks that need ingredients
+ * from
+ * other mods use them to only load when a mod adds those ingredients.
+ */
+public class BDAdvancementProvider implements DataProvider
 {
+	private final PackOutput.PathProvider pathProvider;
+	private final CompletableFuture<HolderLookup.Provider> registries;
+	private final ExistingFileHelper existingFileHelper;
+
 	public BDAdvancementProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider, ExistingFileHelper existingFileHelper)
 	{
-		super(output, lookupProvider, existingFileHelper, List.of(new BDAdvancementGenerator()));
+		this.pathProvider = output.createPathProvider(PackOutput.Target.DATA_PACK, "advancements");
+		this.registries = lookupProvider;
+		this.existingFileHelper = existingFileHelper;
 	}
-	
-	public static class BDAdvancementGenerator implements ForgeAdvancementProvider.AdvancementGenerator
+
+	@Override
+	public @NotNull CompletableFuture<?> run(@NotNull CachedOutput output)
 	{
+		return registries.thenCompose(lookup -> {
+			Set<ResourceLocation> ids = new HashSet<>();
+			List<CompletableFuture<?>> futures = new ArrayList<>();
+			new BDAdvancementGenerator().generate(lookup, (advancement, conditions) -> {
+				if (!ids.add(advancement.getId())) {
+					throw new IllegalStateException("Duplicate advancement " + advancement.getId());
+				}
+				JsonObject json = advancement.deconstruct().serializeToJson();
+				if (!conditions.isEmpty()) {
+					JsonArray conditionsJson = new JsonArray();
+					conditions.forEach(condition -> conditionsJson.add(CraftingHelper.serialize(condition)));
+					json.add("conditions", conditionsJson);
+				}
+				futures.add(DataProvider.saveStable(output, json, pathProvider.json(advancement.getId())));
+			}, existingFileHelper);
+			return CompletableFuture.allOf(futures.toArray(CompletableFuture[]::new));
+		});
+	}
+
+	@Override
+	public @NotNull String getName()
+	{
+		return "Advancements";
+	}
+
+	@FunctionalInterface
+	public interface AdvancementSaver
+	{
+		/**
+		 * @param conditions Conditions that all have to pass for the advancement to load. Empty to always load it.
+		 */
+		void save(Advancement advancement, List<ICondition> conditions);
+	}
+
+	public static class BDAdvancementGenerator implements IConditionBuilder
+	{
+		/**
+		 * Drinks who's every recipe needs an ingredient that neither this mod nor its required dependencies add. "Every drink" leaves them out, and each group gets its own
+		 * advancement that only loads when the tags of those ingredients have items.
+		 */
+		private static final List<RegistryObject<Item>>
+				GRAPE_DRINKS = List.of(BrewersItems.VERMOUTH_GLOW, BrewersItems.VERMOUTH_MUSHROOM, BrewersItems.CAHORS, BrewersItems.COGNAC),
+				CORN_DRINKS = List.of(BrewersItems.CORN_WHISKY, BrewersItems.MOONSHINE, BrewersItems.BOURBON),
+				SPICED_DRINKS = List.of(BrewersItems.TODDY, BrewersItems.BITTER, BrewersItems.OLD_FASHIONED);
+		
+		/**
+		 * Brewin' and Chewin' drinks whose only recipe needs a mod that is not a dependency of either mod (kombucha needs Farmer's Respite). Leaving them in "every drink" would
+		 * make it impossible.
+		 */
+		private static final Set<String> BNC_DRINKS_NEEDING_OTHER_MODS = Set.of("kombucha");
+
 		private static ResourceLocation getNameId(String id)
 		{
 			return ResourceLocation.fromNamespaceAndPath(BrewersDelight.MOD_ID, id);
 		}
-		
+
+		private static Set<String> idsOf(Collection<RegistryObject<Item>> drinks)
+		{
+			return drinks.stream().map(drink -> drink.getId().getPath()).collect(Collectors.toSet());
+		}
+
+		/**
+		 * @return A condition that passes when the item tag has an item.
+		 */
+		private ICondition hasItems(TagKey<Item> tag)
+		{
+			return not(tagEmpty(tag));
+		}
+
 		/**
 		 * A helper function that generates an advancement.
 		 *
-		 * @param consumer           The consumer to save the advancement.
+		 * @param saver              The saver to save the advancement.
 		 * @param existingFileHelper The file helper.
 		 * @param advancementId      The advancement’s id.
 		 * @param parent             The parent advancement. This advancement is a root advancement if null.
@@ -55,9 +139,10 @@ public class BDAdvancementProvider extends ForgeAdvancementProvider
 		 * @param background         Background for use in this advancement. Only used if parent is null.
 		 * @param frame              The frame type for this advancement.
 		 * @param rewards            Rewards for completing this advancement.
+		 * @param conditions         Conditions that all have to pass for the advancement to load.
 		 * @return The built advancement.
 		 */
-		private Advancement generateAdvancement(Consumer<Advancement> consumer,
+		private Advancement generateAdvancement(AdvancementSaver saver,
 		                                        ExistingFileHelper existingFileHelper,
 		                                        ResourceLocation advancementId,
 		                                        Advancement parent,
@@ -66,7 +151,8 @@ public class BDAdvancementProvider extends ForgeAdvancementProvider
 		                                        Consumer<Advancement.Builder> criteriaAdder,
 		                                        ResourceLocation background,
 		                                        FrameType frame,
-		                                        AdvancementRewards rewards)
+		                                        AdvancementRewards rewards,
+		                                        ICondition... conditions)
 		{
 			BrewersDelight.LOGGER.info("Generating advancement with id: {}", advancementId);
 			Advancement.Builder builder = Advancement.Builder.advancement();
@@ -74,63 +160,100 @@ public class BDAdvancementProvider extends ForgeAdvancementProvider
 				builder.parent(parent);
 			}
 			builder.display(icon,
-			                Component.translatable("advancements." + name + ".title"),
-			                Component.translatable("advancements." + name + ".description"),
+			                Component.translatable("advancements." + BrewersDelight.MOD_ID + "." + name + ".title"),
+			                Component.translatable("advancements." + BrewersDelight.MOD_ID + "." + name + ".description"),
 			                parent == null ? background : null,
-			                frame, true, true, false);
+			                // root only opens the tab
+			                frame, parent != null, parent != null, false);
 			criteriaAdder.accept(builder);
 			builder.rewards(rewards);
 			BrewersDelight.LOGGER.info("Saving advancement with id: {}", advancementId);
-			builder.save(consumer, advancementId, existingFileHelper);
-			return builder.build(advancementId);
+			return builder.save(advancement -> saver.save(advancement, List.of(conditions)), advancementId, existingFileHelper);
 		}
 		
-		@Override
-		public void generate(HolderLookup.@NotNull Provider registries, @NotNull Consumer<Advancement> consumer, @NotNull ExistingFileHelper existingFileHelper)
+		/**
+		 * Generates an advancement for brewing every drink of a group that needs ingredients from other mods.
+		 */
+		private void generateDrinkGroupAdvancement(AdvancementSaver saver,
+		                                           ExistingFileHelper existingFileHelper,
+		                                           Advancement parent,
+		                                           String name,
+		                                           RegistryObject<Item> icon,
+		                                           List<RegistryObject<Item>> drinks,
+		                                           ICondition... conditions)
+		{
+			Set<String> drinkIds = idsOf(drinks);
+			generateAdvancement(
+					saver,
+					existingFileHelper,
+					getNameId(name),
+					parent,
+					icon.get(),
+					name,
+					builder -> List.of(BrewersItems.DRINKS, BrewersItems.VINTAGE_DRINKS)
+					               .forEach(reg -> addCriteriaFromRegistry(reg, builder, null, "", drinkIds::contains)),
+					null,
+					FrameType.GOAL,
+					AdvancementRewards.Builder.experience(100).build(),
+					conditions
+			                   );
+		}
+
+		public void generate(HolderLookup.@NotNull Provider registries, @NotNull AdvancementSaver saver, @NotNull ExistingFileHelper existingFileHelper)
 		{
 			// root
 			Advancement root = generateAdvancement(
-					consumer,
+					saver,
 					existingFileHelper,
 					getNameId("root"),
 					null,
 					BrewersItems.BRAGA.get(),
 					"root",
 					builder -> {
-						List<String> criteria = new ArrayList<>();
-						addCriteriaFromRegistry(BnCItems.ITEMS, builder, criteria, "bc_");
-						
-						List.of(BrewersItems.DRINKS).forEach(reg -> addCriteriaFromRegistry(reg, builder, criteria));
-						List.of(BrewersItems.CHALLENGE_DRINKS).forEach(reg -> addCriteriaFromRegistry(reg, builder, criteria));
-						List.of(BrewersItems.VINTAGE_DRINKS).forEach(reg -> addCriteriaFromRegistry(reg, builder, criteria));
-						builder.requirements(new String[][] { criteria.toArray(new String[0]) });
+						builder.addCriterion("fermented_drink", hasItem(BnCTags.FERMENTED_DRINKS));
+						BDItemTagProvider.COOKED_DRINKS.forEach(drink -> addCriterion(builder, drink, ""));
+						builder.requirements(RequirementsStrategy.OR);
 					},
 					ResourceLocation.withDefaultNamespace("textures/block/oak_planks.png"),
 					FrameType.TASK,
-					AdvancementRewards.Builder.experience(100).build()
+					AdvancementRewards.EMPTY
 			                                      );
 			
-			// every_drink
+			// every_drink only contains drinks not covered by other "every" advancements
+			Set<String> inOtherAdvancements = Stream.of(GRAPE_DRINKS, CORN_DRINKS, SPICED_DRINKS, BrewersItems.VINTAGE_DRINKS.getEntries())
+			                                        .flatMap(drinks -> idsOf(drinks).stream())
+			                                        .collect(Collectors.toSet());
+			// for every_challenge_drink
+			Set<String> bncChallengeDrinks = idsOf(BDItemTagProvider.BNC_CHALLENGE_DRINKS);
 			Advancement everyDrink = generateAdvancement(
-					consumer,
+					saver,
 					existingFileHelper,
 					getNameId("every_drink"),
 					root,
 					BrewersItems.WHISKY.get(),
 					"every_drink",
 					builder -> {
-						addCriteriaFromRegistry(BnCItems.ITEMS, builder, null, "bc_");
-						List.of(BrewersItems.DRINKS).forEach(reg -> addCriteriaFromRegistry(reg, builder, null));
-						List.of(BrewersItems.VINTAGE_DRINKS).forEach(reg -> addCriteriaFromRegistry(reg, builder, null));
+						addCriteriaFromRegistry(BnCItems.ITEMS, builder, null, "bc_",
+						                        id -> !BNC_DRINKS_NEEDING_OTHER_MODS.contains(id) && !bncChallengeDrinks.contains(id));
+						List.of(BrewersItems.DRINKS, BrewersItems.VINTAGE_DRINKS)
+						    .forEach(reg -> addCriteriaFromRegistry(reg, builder, null, "", id -> !inOtherAdvancements.contains(id)));
 					},
 					null,
 					FrameType.GOAL,
 					AdvancementRewards.Builder.experience(100).build()
 			                                            );
 			
+			// every_grape_drink, every_corn_drink, every_spiced_drink
+			generateDrinkGroupAdvancement(saver, existingFileHelper, everyDrink, "every_grape_drink", BrewersItems.CAHORS, GRAPE_DRINKS,
+			                              hasItems(BrewersTags.GRAPES));
+			generateDrinkGroupAdvancement(saver, existingFileHelper, everyDrink, "every_corn_drink", BrewersItems.CORN_WHISKY, CORN_DRINKS,
+			                              hasItems(BrewersTags.CORN));
+			generateDrinkGroupAdvancement(saver, existingFileHelper, everyDrink, "every_spiced_drink", BrewersItems.OLD_FASHIONED, SPICED_DRINKS,
+			                              hasItems(BrewersTags.CINNAMON), hasItems(BrewersTags.GINGER), hasItems(BrewersTags.RAISINS));
+
 			// any_vintage_drink
 			Advancement anyVintageDrink = generateAdvancement(
-					consumer,
+					saver,
 					existingFileHelper,
 					getNameId("any_vintage_drink"),
 					root,
@@ -145,10 +268,10 @@ public class BDAdvancementProvider extends ForgeAdvancementProvider
 					FrameType.CHALLENGE,
 					AdvancementRewards.Builder.experience(100).build()
 			                                                 );
-			
-			// every_vintage_drink
+
+			// every_vintage_drink, only loads when vzvar can be brewed
 			generateAdvancement(
-					consumer,
+					saver,
 					existingFileHelper,
 					getNameId("every_vintage_drink"),
 					anyVintageDrink,
@@ -159,40 +282,51 @@ public class BDAdvancementProvider extends ForgeAdvancementProvider
 					},
 					null,
 					FrameType.GOAL,
-					AdvancementRewards.Builder.experience(100).build()
+					AdvancementRewards.Builder.experience(100).build(),
+					hasItems(BrewersTags.RAISINS)
 			                   );
-			
+
 			// any_challenge_drink
 			Advancement anyChallengeDrink = generateAdvancement(
-					consumer,
+					saver,
 					existingFileHelper,
 					getNameId("any_challenge_drink"),
 					root,
 					BrewersItems.FLAXEN_CHEESE_STOUT.get(),
 					"any_challenge_drink",
 					builder -> {
-						List<String> criteria = new ArrayList<>();
-						addCriteriaFromRegistry(BnCItems.ITEMS, builder, criteria, "bc_");
-						List.of(BrewersItems.CHALLENGE_DRINKS).forEach(reg -> addCriteriaFromRegistry(reg, builder, criteria));
-						builder.requirements(new String[][] { criteria.toArray(new String[0]) });
+						builder.addCriterion("challenge_drink", hasItem(BrewersTags.CHALLENGE_DRINKS));
+						builder.requirements(RequirementsStrategy.OR);
 					},
 					null,
 					FrameType.CHALLENGE,
 					AdvancementRewards.Builder.experience(100).build()
 			                                                   );
 			
+			// One for each challenge drink
+			BrewersItems.CHALLENGE_DRINKS.getEntries().forEach(drink -> generateAdvancement(
+					saver,
+					existingFileHelper,
+					drink.getId(),
+					anyChallengeDrink,
+					drink.get(),
+					drink.getId().getPath(),
+					builder -> builder.addCriterion("requirement", InventoryChangeTrigger.TriggerInstance.hasItems(drink.get())),
+					null,
+					FrameType.CHALLENGE,
+					AdvancementRewards.Builder.experience(25).build()
+			                                                                               ));
+
 			// every_challenge_drink
 			generateAdvancement(
-					consumer,
+					saver,
 					existingFileHelper,
 					getNameId("every_challenge_drink"),
 					anyChallengeDrink,
 					BrewersItems.GUT_WRECKER.get(),
 					"every_challenge_drink",
 					builder -> {
-						addCriterion(builder, BnCItems.DREAD_NOG, "bc_");
-						addCriterion(builder, BnCItems.STEEL_TOE_STOUT, "bc_");
-						addCriterion(builder, BnCItems.WITHERING_DROSS, "bc_");
+						BDItemTagProvider.BNC_CHALLENGE_DRINKS.forEach(drink -> addCriterion(builder, drink, "bc_"));
 						addCriteriaFromRegistry(BrewersItems.CHALLENGE_DRINKS, builder, null);
 					},
 					null,
@@ -200,18 +334,32 @@ public class BDAdvancementProvider extends ForgeAdvancementProvider
 					AdvancementRewards.Builder.experience(100).build()
 			                   );
 		}
+
+		private static CriterionTriggerInstance hasItem(TagKey<Item> tag)
+		{
+			return InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(tag).build());
+		}
 		
 		private void addCriteriaFromRegistry(DeferredRegister<Item> registry, Advancement.Builder builder, List<String> criteriaList)
 		{
 			addCriteriaFromRegistry(registry, builder, criteriaList, "");
 		}
-		
+
 		private void addCriteriaFromRegistry(DeferredRegister<Item> registry, Advancement.Builder builder,
 		                                     List<String> criteriaList, String prefix)
 		{
+			addCriteriaFromRegistry(registry, builder, criteriaList, prefix, id -> true);
+		}
+		
+		/**
+		 * @param includeId Which drinks to add, by item id path without the "_glass" suffix.
+		 */
+		private void addCriteriaFromRegistry(DeferredRegister<Item> registry, Advancement.Builder builder,
+		                                     List<String> criteriaList, String prefix, Predicate<String> includeId)
+		{
 			// Merge "<name>" and "<name>_glass" into one criterion
 			Map<String, List<ItemLike>> byBaseName = new LinkedHashMap<>();
-			
+
 			registry.getEntries().forEach(entry -> {
 				Item item = entry.get();
 				if (!(item instanceof BoozeItem)) {
@@ -224,9 +372,11 @@ public class BDAdvancementProvider extends ForgeAdvancementProvider
 				String base = path.endsWith("_glass")
 						? path.substring(0, path.length() - "_glass".length())
 						: path;
-				byBaseName.computeIfAbsent(base, k -> new ArrayList<>()).add(item);
+				if (includeId.test(base)) {
+					byBaseName.computeIfAbsent(base, k -> new ArrayList<>()).add(item);
+				}
 			});
-			
+
 			byBaseName.forEach((base, variants) -> {
 				String key = prefix + base;
 				BrewersDelight.LOGGER.debug("Adding criterion : {} matching {} variant(s)", key, variants.size());
@@ -238,15 +388,7 @@ public class BDAdvancementProvider extends ForgeAdvancementProvider
 				}
 			});
 		}
-		
-		private void addCriterion(Advancement.Builder builder, RegistryObject<Item> item)
-		{
-			assert item.getId() != null;
-			String key = item.getId().getPath();
-			BrewersDelight.LOGGER.debug("Adding criterion for item : {} with id : {} to advancement builder : {}", item, key, builder);
-			builder.addCriterion(key, InventoryChangeTrigger.TriggerInstance.hasItems(item.get().asItem()));
-		}
-		
+
 		private void addCriterion(Advancement.Builder builder, RegistryObject<Item> item, String prefix)
 		{
 			assert item.getId() != null;

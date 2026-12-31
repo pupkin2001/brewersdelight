@@ -4,53 +4,30 @@
     "count": 1000,
     "fluid": "minecraft:water"
   },
+  "conditions": [
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "brewersdelight:grapes"
+      }
+    }
+  ],
   "experience": 0.5,
   "fermentingtime": 9600,
   "ingredients": [
-    [
-      {
-        "tag": "forge:fruits/grape"
-      },
-      {
-        "tag": "forge:crops/grape"
-      },
-      {
-        "tag": "forge:grapes"
-      }
-    ],
-    [
-      {
-        "tag": "forge:fruits/grape"
-      },
-      {
-        "tag": "forge:crops/grape"
-      },
-      {
-        "tag": "forge:grapes"
-      }
-    ],
-    [
-      {
-        "tag": "forge:fruits/grape"
-      },
-      {
-        "tag": "forge:crops/grape"
-      },
-      {
-        "tag": "forge:grapes"
-      }
-    ],
-    [
-      {
-        "tag": "forge:fruits/grape"
-      },
-      {
-        "tag": "forge:crops/grape"
-      },
-      {
-        "tag": "forge:grapes"
-      }
-    ]
+    {
+      "tag": "brewersdelight:grapes"
+    },
+    {
+      "tag": "brewersdelight:grapes"
+    },
+    {
+      "tag": "brewersdelight:grapes"
+    },
+    {
+      "tag": "brewersdelight:grapes"
+    }
   ],
   "recipe_book_tab": "drinks",
   "result": {

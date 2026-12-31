@@ -37,18 +37,6 @@
       },
       "trigger": "minecraft:inventory_changed"
     },
-    "bc_dread_nog": {
-      "conditions": {
-        "items": [
-          {
-            "items": [
-              "brewinandchewin:dread_nog"
-            ]
-          }
-        ]
-      },
-      "trigger": "minecraft:inventory_changed"
-    },
     "bc_egg_grog": {
       "conditions": {
         "items": [
@@ -67,18 +55,6 @@
           {
             "items": [
               "brewinandchewin:glittering_grenadine"
-            ]
-          }
-        ]
-      },
-      "trigger": "minecraft:inventory_changed"
-    },
-    "bc_kombucha": {
-      "conditions": {
-        "items": [
-          {
-            "items": [
-              "brewinandchewin:kombucha"
             ]
           }
         ]
@@ -157,18 +133,6 @@
       },
       "trigger": "minecraft:inventory_changed"
     },
-    "bc_steel_toe_stout": {
-      "conditions": {
-        "items": [
-          {
-            "items": [
-              "brewinandchewin:steel_toe_stout"
-            ]
-          }
-        ]
-      },
-      "trigger": "minecraft:inventory_changed"
-    },
     "bc_strongroot_ale": {
       "conditions": {
         "items": [
@@ -187,42 +151,6 @@
           {
             "items": [
               "brewinandchewin:vodka"
-            ]
-          }
-        ]
-      },
-      "trigger": "minecraft:inventory_changed"
-    },
-    "bc_withering_dross": {
-      "conditions": {
-        "items": [
-          {
-            "items": [
-              "brewinandchewin:withering_dross"
-            ]
-          }
-        ]
-      },
-      "trigger": "minecraft:inventory_changed"
-    },
-    "bitter": {
-      "conditions": {
-        "items": [
-          {
-            "items": [
-              "brewersdelight:bitter"
-            ]
-          }
-        ]
-      },
-      "trigger": "minecraft:inventory_changed"
-    },
-    "bourbon": {
-      "conditions": {
-        "items": [
-          {
-            "items": [
-              "brewersdelight:bourbon"
             ]
           }
         ]
@@ -253,18 +181,6 @@
       },
       "trigger": "minecraft:inventory_changed"
     },
-    "cahors": {
-      "conditions": {
-        "items": [
-          {
-            "items": [
-              "brewersdelight:cahors"
-            ]
-          }
-        ]
-      },
-      "trigger": "minecraft:inventory_changed"
-    },
     "cider": {
       "conditions": {
         "items": [
@@ -277,36 +193,12 @@
       },
       "trigger": "minecraft:inventory_changed"
     },
-    "cognac": {
-      "conditions": {
-        "items": [
-          {
-            "items": [
-              "brewersdelight:cognac"
-            ]
-          }
-        ]
-      },
-      "trigger": "minecraft:inventory_changed"
-    },
     "compote": {
       "conditions": {
         "items": [
           {
             "items": [
               "brewersdelight:compote"
-            ]
-          }
-        ]
-      },
-      "trigger": "minecraft:inventory_changed"
-    },
-    "corn_whisky": {
-      "conditions": {
-        "items": [
-          {
-            "items": [
-              "brewersdelight:corn_whisky"
             ]
           }
         ]
@@ -397,30 +289,6 @@
       },
       "trigger": "minecraft:inventory_changed"
     },
-    "moonshine": {
-      "conditions": {
-        "items": [
-          {
-            "items": [
-              "brewersdelight:moonshine"
-            ]
-          }
-        ]
-      },
-      "trigger": "minecraft:inventory_changed"
-    },
-    "old_fashioned": {
-      "conditions": {
-        "items": [
-          {
-            "items": [
-              "brewersdelight:old_fashioned"
-            ]
-          }
-        ]
-      },
-      "trigger": "minecraft:inventory_changed"
-    },
     "punch": {
       "conditions": {
         "items": [
@@ -457,84 +325,12 @@
       },
       "trigger": "minecraft:inventory_changed"
     },
-    "sbiten": {
-      "conditions": {
-        "items": [
-          {
-            "items": [
-              "brewersdelight:sbiten"
-            ]
-          }
-        ]
-      },
-      "trigger": "minecraft:inventory_changed"
-    },
-    "syta": {
-      "conditions": {
-        "items": [
-          {
-            "items": [
-              "brewersdelight:syta"
-            ]
-          }
-        ]
-      },
-      "trigger": "minecraft:inventory_changed"
-    },
     "tequila": {
       "conditions": {
         "items": [
           {
             "items": [
               "brewersdelight:tequila"
-            ]
-          }
-        ]
-      },
-      "trigger": "minecraft:inventory_changed"
-    },
-    "toddy": {
-      "conditions": {
-        "items": [
-          {
-            "items": [
-              "brewersdelight:toddy"
-            ]
-          }
-        ]
-      },
-      "trigger": "minecraft:inventory_changed"
-    },
-    "vermouth_glow_berries": {
-      "conditions": {
-        "items": [
-          {
-            "items": [
-              "brewersdelight:vermouth_glow_berries"
-            ]
-          }
-        ]
-      },
-      "trigger": "minecraft:inventory_changed"
-    },
-    "vermouth_mushroom": {
-      "conditions": {
-        "items": [
-          {
-            "items": [
-              "brewersdelight:vermouth_mushroom"
-            ]
-          }
-        ]
-      },
-      "trigger": "minecraft:inventory_changed"
-    },
-    "vzvar": {
-      "conditions": {
-        "items": [
-          {
-            "items": [
-              "brewersdelight:vzvar"
             ]
           }
         ]
@@ -557,7 +353,7 @@
   "display": {
     "announce_to_chat": true,
     "description": {
-      "translate": "advancements.every_drink.description"
+      "translate": "advancements.brewersdelight.every_drink.description"
     },
     "frame": "goal",
     "hidden": false,
@@ -566,7 +362,7 @@
     },
     "show_toast": true,
     "title": {
-      "translate": "advancements.every_drink.title"
+      "translate": "advancements.brewersdelight.every_drink.title"
     }
   },
   "requirements": [
@@ -607,18 +403,6 @@
       "bc_strongroot_ale"
     ],
     [
-      "bc_steel_toe_stout"
-    ],
-    [
-      "bc_dread_nog"
-    ],
-    [
-      "bc_withering_dross"
-    ],
-    [
-      "bc_kombucha"
-    ],
-    [
       "braga"
     ],
     [
@@ -626,9 +410,6 @@
     ],
     [
       "punch"
-    ],
-    [
-      "toddy"
     ],
     [
       "compote"
@@ -649,40 +430,16 @@
       "cider"
     ],
     [
-      "corn_whisky"
-    ],
-    [
       "elderflower"
     ],
     [
       "gin"
     ],
     [
-      "vermouth_glow_berries"
-    ],
-    [
-      "vermouth_mushroom"
-    ],
-    [
       "absinthe"
     ],
     [
-      "moonshine"
-    ],
-    [
       "tequila"
-    ],
-    [
-      "bitter"
-    ],
-    [
-      "bourbon"
-    ],
-    [
-      "cahors"
-    ],
-    [
-      "cognac"
     ],
     [
       "liqueur"
@@ -695,18 +452,6 @@
     ],
     [
       "whisky"
-    ],
-    [
-      "old_fashioned"
-    ],
-    [
-      "sbiten"
-    ],
-    [
-      "syta"
-    ],
-    [
-      "vzvar"
     ]
   ],
   "rewards": {

@@ -32,7 +32,7 @@ if not exist "%SourceFile%" (
 )
 
 :: Space-separated list of target languages
-set "TargetList=zh_cn.json ru_ru.json rpr.json"
+set "TargetList=zh_cn.json ru_ru.json rpr.json kk_kz.json"
 set "FailCount=0"
 
 for %%t in (%TargetList%) do (

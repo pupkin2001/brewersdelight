@@ -1,5 +1,14 @@
 {
   "parent": "brewersdelight:any_vintage_drink",
+  "conditions": [
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "forge:raisins"
+      }
+    }
+  ],
   "criteria": {
     "sbiten": {
       "conditions": {
@@ -41,7 +50,7 @@
   "display": {
     "announce_to_chat": true,
     "description": {
-      "translate": "advancements.every_vintage_drink.description"
+      "translate": "advancements.brewersdelight.every_vintage_drink.description"
     },
     "frame": "goal",
     "hidden": false,
@@ -50,7 +59,7 @@
     },
     "show_toast": true,
     "title": {
-      "translate": "advancements.every_vintage_drink.title"
+      "translate": "advancements.brewersdelight.every_vintage_drink.title"
     }
   },
   "requirements": [

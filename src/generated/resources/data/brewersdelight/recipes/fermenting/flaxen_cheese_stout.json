@@ -1,17 +1,17 @@
 {
   "type": "brewinandchewin:fermenting",
   "basefluid": {
-    "count": 250,
+    "count": 1000,
     "fluid": "brewinandchewin:vodka"
   },
   "experience": 2.0,
   "fermentingtime": 9600,
   "ingredients": [
     {
-      "item": "brewinandchewin:flaxen_cheese_wedge"
+      "item": "brewinandchewin:flaxen_cheese_wheel"
     },
     {
-      "item": "brewinandchewin:flaxen_cheese_wedge"
+      "item": "brewinandchewin:flaxen_cheese_wheel"
     },
     {
       "tag": "forge:grain"
@@ -22,7 +22,7 @@
   ],
   "recipe_book_tab": "drinks",
   "result": {
-    "count": 250,
+    "count": 1000,
     "fluid": "brewersdelight:flaxen_cheese_stout"
   },
   "temperature": 4

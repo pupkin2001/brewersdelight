@@ -20,8 +20,12 @@ displayName = "${mod_displayName}"
 displayURL = "${mod_url}"
 # A file name (in the root of the mod JAR) containing a logo for display
 logoFile = "assets/brewersdelight/textures/logo.png"
+# Keeps the pixel art sharp
+logoBlur = false
 # A text field displayed in the mod UI
 authors = "${mod_authors}"
+# Credits and acknowledgements, displayed in the mod UI
+credits = "${mod_credits}"
 # Display Test controls the display for your mod in the server connection screen
 # MATCH_VERSION means that your mod will cause a red X if the versions on client and server differ. This is the default behaviour and should be what you choose if you have server and client elements to your mod.
 # IGNORE_SERVER_VERSION means that your mod will not cause a red X if it's present on the server but not on the client. This is what you should use if you're a server only mod.
@@ -31,7 +35,7 @@ authors = "${mod_authors}"
 displayTest = "MATCH_VERSION"
 
 # The description text for the mod (multi line!)
-description = '''${mod_description}\n\n${mod_credits}'''
+description = '''${mod_description}'''
 
 [[dependencies.${ mod_id }]]
 modId = "forge"
@@ -76,7 +80,7 @@ ordering = "AFTER"
 side = "BOTH"
 
 [[dependencies.${ mod_id }]]
-modId = "cropotopia"
+modId = "croptopia"
 mandatory = false
 versionRange = "${croptopia_version_range}"
 ordering = "AFTER"
