@@ -37,6 +37,24 @@ Brewer's Delight only supports Forge and NeoForge. Support for Fabric or Quilt i
   </tr>
 </table>
 
+### Building from source
+
+`stable` branch contains every currently supported Minecraft version, using [Stonecutter](https://stonecutter.kikugie.dev/).
+`src/` is shared, with `//?` and `//~` comments where versions differ. `versions/<version>/` has dependency versions, generated data and resources unique to each version.
+
+- `./gradlew build` builds every version into `versions/<version>/build/libs/`
+- `./gradlew runData` generates data for every version
+- `./gradlew :1.20.1:runClient` runs `runClient` task for `1.20.1` version
+
+Gradle runs on Java 25.
+
+### Contributing
+
+- `./gradlew "Set active project to 1.20.1"` rewrites `src/` for another version
+- `./gradlew "Reset active project"` restores `src/` to the default version, run it before committing
+
+Shared resources use 1.21 folder names, `build.gradle` moves them for 1.20.1.
+
 ### Legal
 
 Licensed under the [MIT License](LICENSE.md).
