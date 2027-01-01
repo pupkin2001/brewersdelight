@@ -1,0 +1,39 @@
+{
+  "parent": "brewersdelight:root",
+  "criteria": {
+    "challenge_drink": {
+      "conditions": {
+        "items": [
+          {
+            "tag": "brewersdelight:challenge_drinks"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "advancements.brewersdelight.any_challenge_drink.description"
+    },
+    "frame": "challenge",
+    "hidden": false,
+    "icon": {
+      "item": "brewersdelight:flaxen_cheese_stout"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancements.brewersdelight.any_challenge_drink.title"
+    }
+  },
+  "requirements": [
+    [
+      "challenge_drink"
+    ]
+  ],
+  "rewards": {
+    "experience": 100
+  },
+  "sends_telemetry_event": true
+}

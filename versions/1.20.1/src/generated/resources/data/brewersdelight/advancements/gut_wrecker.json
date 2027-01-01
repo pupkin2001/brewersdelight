@@ -1,0 +1,41 @@
+{
+  "parent": "brewersdelight:any_challenge_drink",
+  "criteria": {
+    "requirement": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "brewersdelight:gut_wrecker"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "advancements.brewersdelight.gut_wrecker.description"
+    },
+    "frame": "challenge",
+    "hidden": false,
+    "icon": {
+      "item": "brewersdelight:gut_wrecker"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancements.brewersdelight.gut_wrecker.title"
+    }
+  },
+  "requirements": [
+    [
+      "requirement"
+    ]
+  ],
+  "rewards": {
+    "experience": 25
+  },
+  "sends_telemetry_event": true
+}

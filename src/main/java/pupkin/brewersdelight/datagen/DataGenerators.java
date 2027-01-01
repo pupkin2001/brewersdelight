@@ -11,6 +11,7 @@ import pupkin.brewersdelight.BrewersDelight;
 
 import java.util.concurrent.CompletableFuture;
 
+//~ if <1.21 'MOD_ID' -> 'MOD_ID, bus = EventBusSubscriber.Bus.MOD'
 @EventBusSubscriber(modid = BrewersDelight.MOD_ID)
 public class DataGenerators
 {
@@ -25,8 +26,11 @@ public class DataGenerators
 		BDBlockTagProvider blockTags = new BDBlockTagProvider(packOutput, lookupProvider, existingFileHelper);
 		generator.addProvider(event.includeServer(), blockTags);
 		generator.addProvider(event.includeClient(), new BDItemModelProvider(packOutput, existingFileHelper));
+		//? if <1.21
+		//generator.addProvider(event.includeClient(), new BDTextureMetadataProvider(packOutput));
 		generator.addProvider(event.includeServer(), new BDItemTagProvider(packOutput, lookupProvider, blockTags.contentsGetter(), existingFileHelper));
 		generator.addProvider(event.includeServer(), new BDAdvancementProvider(packOutput, lookupProvider, existingFileHelper));
+		//~ if <1.21 '(packOutput, lookupProvider)' -> '(packOutput)'
 		generator.addProvider(event.includeServer(), new BDRecipeProvider(packOutput, lookupProvider));
 		generator.addProvider(event.includeServer(), new BDFluidDisplayProvider(packOutput));
 	}

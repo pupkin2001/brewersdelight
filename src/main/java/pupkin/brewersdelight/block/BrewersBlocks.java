@@ -4,8 +4,11 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.neoforged.bus.api.IEventBus;
+//~ if <1.21 'neoforged.neoforge.registries.DeferredBlock' -> 'minecraftforge.registries.RegistryObject'
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredRegister;
+//? if <1.21
+//import net.minecraftforge.registries.ForgeRegistries;
 import pupkin.brewersdelight.BrewersDelight;
 import pupkin.brewersdelight.item.BrewersItems;
 import umpaz.brewinandchewin.common.block.CheeseWheelBlock;

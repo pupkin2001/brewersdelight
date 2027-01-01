@@ -1,0 +1,16 @@
+{
+  "values": [
+    {
+      "id": "#forge:crops/ginger",
+      "required": false
+    },
+    {
+      "id": "#forge:vegetables/ginger",
+      "required": false
+    },
+    {
+      "id": "#forge:gingers",
+      "required": false
+    }
+  ]
+}

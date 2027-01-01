@@ -1,0 +1,58 @@
+plugins {
+	id 'dev.kikugie.stonecutter'
+	// Applied per version in build.gradle, both come from the same artifact
+	id 'net.neoforged.moddev' version '2.0.151' apply false
+	id 'net.neoforged.moddev.legacyforge' version '2.0.151' apply false
+}
+
+// The version src/ is currently written in. Change it with the "Set active project to ..." tasks, not by hand.
+stonecutter.active '1.21.1'
+
+tasks.named('wrapper', Wrapper).configure {
+	distributionType = Wrapper.DistributionType.BIN
+}
+
+stonecutter.parameters {
+	// Renames between Forge 1.20.1 and NeoForge 1.21.1 that hold everywhere, applied to all Java files.
+	// Each one is reversed for the other version, so both sides have to be unambiguous.
+	// Anything that is not a plain rename uses //? conditions in the file itself.
+	replacements.string(current.parsed.matches('>=1.21')) {
+		include '**/*.java'
+		
+		// Packages
+		replace 'net.minecraftforge.api.distmarker.', 'net.neoforged.api.distmarker.'
+		replace 'net.minecraftforge.eventbus.api.', 'net.neoforged.bus.api.'
+		replace 'net.minecraftforge.fml.common.Mod;', 'net.neoforged.fml.common.Mod;'
+		replace 'net.minecraftforge.fml.common.Mod.EventBusSubscriber;', 'net.neoforged.fml.common.EventBusSubscriber;'
+		replace 'net.minecraftforge.client.', 'net.neoforged.neoforge.client.'
+		replace 'net.minecraftforge.common.Tags;', 'net.neoforged.neoforge.common.Tags;'
+		replace 'net.minecraftforge.common.crafting.conditions.', 'net.neoforged.neoforge.common.conditions.'
+		replace 'net.minecraftforge.common.data.', 'net.neoforged.neoforge.common.data.'
+		replace 'net.minecraftforge.data.event.', 'net.neoforged.neoforge.data.event.'
+		replace 'net.minecraftforge.event.', 'net.neoforged.neoforge.event.'
+		replace 'net.minecraftforge.fluids.', 'net.neoforged.neoforge.fluids.'
+		replace 'net.minecraftforge.registries.DeferredRegister;', 'net.neoforged.neoforge.registries.DeferredRegister;'
+		
+		// Registries
+		replace 'DeferredRegister<Block>', 'DeferredRegister.Blocks'
+		replace 'DeferredRegister<Item>', 'DeferredRegister.Items'
+		replace 'DeferredRegister.create(ForgeRegistries.BLOCKS, ', 'DeferredRegister.createBlocks('
+		replace 'DeferredRegister.create(ForgeRegistries.ITEMS, ', 'DeferredRegister.createItems('
+		replace 'RegistryObject<Block>', 'DeferredBlock<Block>'
+		replace 'RegistryObject<Item>', 'DeferredItem<Item>'
+		replace 'RegistryObject<CreativeModeTab>', 'DeferredHolder<CreativeModeTab, CreativeModeTab>'
+		replace 'RegistryObject<FluidType>', 'DeferredHolder<FluidType, FluidType>'
+		replace 'RegistryObject<FlowingFluid>', 'DeferredHolder<Fluid, FlowingFluid>'
+		
+		replace 'Properties.copy(', 'Properties.ofFullCopy('
+		replace 'ForgeFlowingFluid', 'BaseFlowingFluid'
+	}
+	
+	// Brewin' and Chewin' items are registry objects on 1.20.1 and plain items on 1.21.1.
+	// Effects are used by value on 1.20.1 and by holder on 1.21.1.
+	replacements.regex(current.parsed.matches('>=1.21')) {
+		include '**/*.java'
+		replace '\\b(BnCItems|BnCEffects|ModEffects)\\.([A-Z_]+)\\.get\\(\\)', '$1.$2',
+				'\\b(BnCItems|BnCEffects|ModEffects)\\.([A-Z_]++)(?!\\.get\\(\\))', '$1.$2.get()'
+	}
+}

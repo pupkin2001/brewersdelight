@@ -1,6 +1,8 @@
 package pupkin.brewersdelight.datagen;
 
 import net.minecraft.data.PackOutput;
+//? if <1.21
+//import net.minecraft.world.item.Item;
 import net.neoforged.neoforge.client.model.generators.ItemModelProvider;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -30,7 +32,7 @@ public class BDItemModelProvider extends ItemModelProvider
 				withExistingParent(itemName, "farmersdelight:item/mug")
 						.texture("layer0", modLoc("item/drink/glass/" + baseName));
 			} else {
-				// TankardSpriteSource makes this texture from textures/drink
+				// textures/drink only has the liquid, it is drawn over a tankard when the game loads. See TankardTextures
 				if (!existingFileHelper.exists(modLoc("drink/" + itemName), TEXTURE)) {
 					throw new IllegalStateException("Drink texture textures/drink/" + itemName + ".png does not exist");
 				}

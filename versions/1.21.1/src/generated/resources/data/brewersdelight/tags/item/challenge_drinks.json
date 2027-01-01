@@ -1,0 +1,21 @@
+{
+  "values": [
+    {
+      "id": "brewinandchewin:dread_nog",
+      "required": false
+    },
+    {
+      "id": "brewinandchewin:steel_toe_stout",
+      "required": false
+    },
+    {
+      "id": "brewinandchewin:withering_dross",
+      "required": false
+    },
+    "brewersdelight:flaxen_cheese_stout",
+    "brewersdelight:scarlet_cheese_stout",
+    "brewersdelight:froststone_cheese_stout",
+    "brewersdelight:flying_dutchman",
+    "brewersdelight:gut_wrecker"
+  ]
+}

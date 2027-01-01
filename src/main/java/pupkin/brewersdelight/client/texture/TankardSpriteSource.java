@@ -1,3 +1,4 @@
+//? if >=1.21 {
 package pupkin.brewersdelight.client.texture;
 
 import com.mojang.blaze3d.platform.NativeImage;
@@ -111,3 +112,4 @@ public record TankardSpriteSource(String directory, String prefix, ResourceLocat
 		return TYPE;
 	}
 }
+//?}

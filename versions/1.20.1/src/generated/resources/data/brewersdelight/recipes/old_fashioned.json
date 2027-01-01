@@ -1,0 +1,40 @@
+{
+  "type": "brewersdelight:cocktail",
+  "category": "misc",
+  "conditions": [
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "brewersdelight:ginger"
+      }
+    },
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "forge:raisins"
+      }
+    }
+  ],
+  "ingredients": [
+    [
+      {
+        "item": "brewersdelight:bourbon"
+      },
+      {
+        "item": "brewersdelight:whisky"
+      }
+    ],
+    {
+      "item": "minecraft:sugar"
+    },
+    {
+      "item": "brewersdelight:bitter"
+    }
+  ],
+  "result": {
+    "count": 2,
+    "item": "brewersdelight:old_fashioned"
+  }
+}

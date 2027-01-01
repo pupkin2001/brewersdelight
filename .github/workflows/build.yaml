@@ -6,12 +6,13 @@ on:
       - 'v*'
     branches:
       - '1.*.x'
+      - 'stable'
 
 jobs:
   build:
     name: Build
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
 
     steps:
       - name: Checkout Repository
@@ -20,11 +21,16 @@ jobs:
       - name: Validate Gradle Wrapper
         uses: gradle/actions/wrapper-validation@v6
 
-      - name: Setup JDK 21
+      # Gradle runs on 25 (last JDK listed becomes the global default),
+      # Minecraft 1.20.1 is built with 17 and 1.21.1 with 21
+      - name: Setup JDKs
         uses: actions/setup-java@v6
         with:
           distribution: 'temurin'
-          java-version: '21'
+          java-version: |
+            17
+            21
+            25
 
       - name: Restore Gradle Cache
         id: cache
@@ -33,16 +39,16 @@ jobs:
           path: |
             ~/.gradle
             ~/gradle
-          key: ${{ runner.os }}-gradle-1.21.1-${{ hashFiles('build.gradle', 'gradle/wrapper/gradle-wrapper.properties', 'gradle.properties') }}
+          key: ${{ runner.os }}-gradle-stable-${{ hashFiles('*.gradle', 'gradle/wrapper/gradle-wrapper.properties', 'gradle.properties', 'versions/*/gradle.properties') }}
           restore-keys: |
-            ${{ runner.os }}-gradle-1.21.1-
+            ${{ runner.os }}-gradle-stable-
 
       - name: Grant Permissions to Gradlew
         run: chmod +x ./gradlew
 
       - name: Generate Resources
         run: |
-          rm -rf src/generated/resources
+          rm -rf versions/*/src/generated/resources
           ./gradlew runData
 
       - name: Save Gradle Cache
@@ -54,12 +60,12 @@ jobs:
             ~/gradle
           key: ${{ steps.cache.outputs.cache-primary-key }}
 
-      - name: Check Generated Resources Are Committed
+      - name: Check Generated Resources are Committed
         run: |
-          git add --intent-to-add src/generated
-          if ! git diff --quiet -- src/generated; then
-            echo "::error::src/generated is out of date. Run the runData task and commit the result."
-            git diff --stat -- src/generated
+          git add --intent-to-add versions/*/src/generated
+          if ! git diff --quiet -- versions/*/src/generated; then
+            echo "::error::Generated resources are out of date. Run the runData task and commit the result."
+            git diff --stat -- versions/*/src/generated
             exit 1
           fi
 
@@ -70,6 +76,6 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: brewersdelight
-          path: build/libs/
+          path: versions/*/build/libs/
           if-no-files-found: error
           retention-days: 28

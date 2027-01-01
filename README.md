@@ -16,7 +16,7 @@ Brewer's Delight only supports Forge and NeoForge. Support for Fabric or Quilt i
   <tr>
     <td>1.21.1</td>
     <td>v0.8.0 and later</td>
-    <td rowspan="2">Use the original Brewin' and Chewin' mod, version 4.5.0 or later. Releases are available on <a href="https://www.curseforge.com/minecraft/mc-mods/brewin-and-chewin">CurseForge</a> or can be built from the source code in the <a href="https://github.com/Monad-Modding/BrewinAndChewin">GitHub repository</a>.</td>
+    <td rowspan="2">Use the original Brewin' and Chewin' mod, version 4.5.0 or later. Releases are available on <a href="https://modrinth.com/mod/brewin-and-chewin">Modrinth</a> and <a href="https://www.curseforge.com/minecraft/mc-mods/brewin-and-chewin">CurseForge</a> or can be built from the source code in the <a href="https://github.com/Monad-Modding/BrewinAndChewin">GitHub repository</a>.</td>
   </tr>
   <tr>
     <td rowspan="2">1.20.1</td>
@@ -29,14 +29,31 @@ Brewer's Delight only supports Forge and NeoForge. Support for Fabric or Quilt i
   <tr>
     <td>1.19.2</td>
     <td>Unsupported</td>
-    <td></td>
+    <td rowspan="2">Use the original Brewin' and Chewin' mod. Releases are available on <a href="https://modrinth.com/mod/brewin-and-chewin">Modrinth</a> and <a href="https://www.curseforge.com/minecraft/mc-mods/brewin-and-chewin">CurseForge</a> or can be built from the source code in the <a href="https://github.com/Umpaz/BrewinAndChewin">GitHub repository</a>.</td>
   </tr>
   <tr>
     <td>1.18.2</td>
     <td>v0.5.1 and earlier</td>
-    <td>Use the original Brewin' and Chewin' mod. Releases are available on <a href="https://www.curseforge.com/minecraft/mc-mods/brewin-and-chewin">CurseForge</a> or can be built from the source code in the <a href="https://github.com/Umpaz/BrewinAndChewin">GitHub repository</a>.</td>
   </tr>
 </table>
+
+### Building from source
+
+`stable` branch contains every currently supported Minecraft version, using [Stonecutter](https://stonecutter.kikugie.dev/).
+`src/` is shared, with `//?` and `//~` comments where versions differ. `versions/<version>/` has dependency versions, generated data and resources unique to each version.
+
+- `./gradlew build` builds every version into `versions/<version>/build/libs/`
+- `./gradlew runData` generates data for every version
+- `./gradlew :1.20.1:runClient` runs `runClient` task for `1.20.1` version
+
+Gradle runs on Java 25.
+
+### Contributing
+
+- `./gradlew "Set active project to 1.20.1"` rewrites `src/` for another version
+- `./gradlew "Reset active project"` restores `src/` to the default version, run it before committing
+
+Shared resources use 1.21 folder names, `build.gradle` moves them for 1.20.1.
 
 ### Legal
 
