@@ -2,14 +2,14 @@
 
 Versions follow the format **`v<Major>.<Minor>.<Feature>.<Patch>`**, with optional pre-release tags.
 
-*Note: Releases before v0.8.1.1 use **`v<Major>.<Minor>.<Patch>`**, merging Feature and Patch numbers. Early releases were published as **`v<Major>.<Minor>`**. The pre-release order below was introduced in v0.7.0-b1, and v0.7.0-pre was renamed to v0.7.0-a1 to fit it.*
+*Note: Releases before v0.8.1.1 use **`v<Major>.<Minor>.<Patch>`**, merging Feature and Patch numbers. Early releases ending in `.0` (v0.1.0 to v0.6.0) were published as **`v<Major>.<Minor>`**. The pre-release order below was introduced in v0.7.0-b1, and v0.7.0-pre was renamed to v0.7.0-a1 to fit it.*
 
 | Segment     | Incremented for                                                         |
 |:------------|:------------------------------------------------------------------------|
 | **Major**   | Complete rewrites                                                       |
 | **Minor**   | New Minecraft version support, large features, or save-breaking changes |
 | **Feature** | Added or reworked features that keep compatibility                      |
-| **Patch**   | Small bug fixes and optimizations                                       |
+| **Patch**   | Small bug fixes and optimisations                                       |
 
 **Pre-release order** (earliest → stable):
 `-a#` alpha → `-b#` beta → `-rc#` release candidate → stable
@@ -19,9 +19,9 @@ Versions follow the format **`v<Major>.<Minor>.<Feature>.<Patch>`**, with option
 
 ### Minecraft version compatibility
 
-The changelog version identifies the **mod** version only. Which Minecraft versions a release supports is stated in that release's entry `Target` section.
+The changelog version identifies the **mod** version only. Which Minecraft versions a release supports is stated in the `Target` line of that release's entry.
 
-Release JAR filenames include the Minecraft version they target, e.g. `BrewersDelight-1.20.1-0.5.1.jar`.
+Release jar file names include the Minecraft version they target, e.g. `BrewersDelight-1.20.1-0.5.1.jar`.
 
 ---
 
@@ -41,17 +41,17 @@ Release JAR filenames include the Minecraft version they target, e.g. `BrewersDe
 
 ### Fixed
 
-- **(1.20.1 only)** Incorrect Gut Wrecker translation in 简体中文 (zh_cn) locale
 - **(1.21.1 only)** (Regression) Froststone cheese stout looking like flaxen cheese stout
+- **(1.21.1 only)** (Regression) Unused champagne texture being included in the jar
+- **(1.20.1 only)** Incorrect Gut Wrecker translation in 简体中文 (zh_cn) locale
 
 ### Technical
 
 - Both Minecraft versions are built from one branch with Stonecutter
 - Gradle runs on Java 25
-- **(1.21.1 only)** (Regression) Removed the unused champagne texture
 - **(1.20.1 only)** The mod jar includes the license, and Brewin' and Chewin' and Farmer's Delight licenses for the material used from them
 - **(1.20.1 only)** Data generators are no longer included in the jar
-- **(1.20.1 only)** Jar file name no longer ends with the Forge version, and the manifest has the mod version in place of it
+- **(1.20.1 only)** Jar file name no longer ends with the Forge version as it did in v0.9.0.0, and the manifest has the mod version in place of it
 
 ## [v0.9.0.0] — 2026-12-31
 
@@ -69,29 +69,26 @@ Release JAR filenames include the Minecraft version they target, e.g. `BrewersDe
 ### Changed
 
 - Bourbon takes charcoal in place of one corn
-- Cognac takes charcoal
 - "Master Brewer" advancement no longer requires kombucha, drinks from grapes and corn, spiced, vintage and challenge drinks
 - "Any vintage drink" advancement renamed to "Old Ways"
 - "Every vintage drink" advancement renamed to "History on Tap"
+- Item, fluid, tag and advancement names in English (en_us) locale changed to Title Case (Corn Whisky, Melon Schnapps, Old Fashioned, Challenge Drinks, Master Brewer)
 - Recipes that need ingredients or drinks made from ingredients from other mods only load when a loaded mod adds them
 - Cattails also generate in swamp and river biomes added by other mods
-- Froststone cheese fermentation temperature to chilly (was warm)
+- Froststone cheese fermenting temperature warm → chilly
 - Compote and punch recipes no longer take nuts, bell peppers or olives
 - Punch and **(1.21.1 only)** compote recipes no longer take golden apples or chorus fruit
-- **(1.21.1 only)** Compote, punch and flaxen cheese stout fermenting recipes no longer take fruit or grain seeds
 - Croptopia rum and wine can no longer be poured back into a keg
-- "On the Brew Wave" advancement no longer gives experience, shows toast and chat message
+- "On the Brew Wave" advancement no longer gives experience or shows a toast and chat message
 - Clear drinks (cider, cognac, corn whisky, elderflower, gin, melon schnapps, moonshine, Old Fashioned and tequila) are less transparent in the keg
 - Bourbon, froststone cheese stout, liqueur, moonshine and punch fluid colours match their textures
 - Compote and glühwein are no longer tagged as fermented drinks
-- **(1.21.1 only)** Flying Dutchman, gin and Gut Wrecker textures slightly changed
-- **(1.21.1 only)** Mod description says that the mod is an add-on for Brewin' and Chewin' and requires Farmer's Delight
 - Every fermenting recipe turns 1000 mB into 1000 mB (Brewin' and Chewin' parity):
   - Bitter (Liqueur 500 mB, ginger + raisins → Liqueur 1000 mB, ginger ×2 + raisins ×2; output 500 mB → 1000 mB)
   - Brandy (Cider 750 mB → 1000 mB; output 500 mB → 1000 mB)
   - Cahors (Wine 250 mB → 1000 mB; output 500 mB → 1000 mB)
   - Cider (Water 500 mB → 1000 mB; output 500 mB → 1000 mB)
-  - Cognac (Wine 500 mB, grape ×2 → Wine 1000 mB, grape ×3, charcoal; output 500 mB → 1000 mB)
+  - Cognac (Wine 500 mB, grape ×2 → Wine 1000 mB, grape ×3 + charcoal; output 500 mB → 1000 mB)
   - Flaxen Cheese Stout (Vodka 250 mB, cheese wedge ×2 → Vodka 1000 mB, cheese wheel ×2; output 250 mB → 1000 mB)
   - Flying Dutchman (output 500 mB → 1000 mB)
   - Froststone Cheese Stout (Water 250 mB, cheese wedge ×2 → Water 1000 mB, cheese wheel ×2; output 250 mB → 1000 mB)
@@ -120,7 +117,7 @@ Release JAR filenames include the Minecraft version they target, e.g. `BrewersDe
   - Compote (Nourishment 5:00 → 0:45)
   - Corn Whisky (Strength 3:00 + 80% Hunger 2:00 → Strength 0:45 + Hunger 1:30)
   - Elderflower (Jump Boost II 2:00 + 30% Luck 3:00 + 50% Speed 2:00 → Jump Boost II 0:45 + Luck 1:00)
-  - Flying Dutchman (Dolphin's Grace + Bad Omen → + Mining Fatigue II + Slowness II, all 10:00)
+  - Flying Dutchman (Dolphin's Grace + Bad Omen → Dolphin's Grace + Bad Omen + Mining Fatigue II + Slowness II, all 10:00)
   - Gin (Speed 3:00 + 80% Night Vision 2:00 → Speed 1:30 + Night Vision 0:30)
   - Glühwein (Fire Resistance 3:00 + Nourishment 3:00 → Fire Resistance 1:00 + Nourishment 0:45)
   - Gut Wrecker (Health Boost II 10:00 + Nausea III 3:00 + 50% Slowness 5:00 → Health Boost II + Weakness + Slowness + Hunger II, all 10:00, + Nausea 0:15; saturation modifier 2.0 → 0.2)
@@ -138,6 +135,9 @@ Release JAR filenames include the Minecraft version they target, e.g. `BrewersDe
   - Vermouth, mushroom (Health Boost 5:00 + 30% Poison 1:00 + Nourishment 5:00 → Health Boost 2:00 + 30% Poison 0:05 + Nourishment 1:00)
   - Vzvar (Nourishment 5:00 + Saturation → Nourishment 1:00 + Saturation)
   - Whisky (Resistance 3:00 + Nourishment 3:00 → Resistance 0:30 + Nourishment 1:00)
+- **(1.21.1 only)** Compote, punch and flaxen cheese stout recipes no longer take fruit or grain seeds
+- **(1.21.1 only)** Flying Dutchman, gin and Gut Wrecker textures slightly changed
+- **(1.21.1 only)** Mod description says that the mod is an add-on for Brewin' and Chewin' and requires Farmer's Delight
 
 ### Fixed
 
@@ -151,8 +151,7 @@ Release JAR filenames include the Minecraft version they target, e.g. `BrewersDe
 - Snow fungus having the outline and shadow of a full block
 - Brewin' and Chewin's "Acquired Taste" advancement being granted for compote and glühwein
 - Mod logo being blurry in the mod list
-- Froststone cheese wedge restores as much as the other cheese wedges (nutrition 2 → 4)
-- Item, fluid, tag and advancement names in English (en_us) locale changed to Title Case (Corn Whisky, Melon Schnapps, Old Fashioned, Challenge Drinks, Master Brewer)
+- Froststone cheese wedge restoring less than the other cheese wedges (nutrition 2 → 4)
 - "Old Fashioned" fluid being referred to as "Old fashion" in English (en_us) locale
 - Mistakes in Русский (ru_ru) locale:
   - Brewer's Delight tab name not matching Farmer's Delight tab name
@@ -161,7 +160,7 @@ Release JAR filenames include the Minecraft version they target, e.g. `BrewersDe
   - Elderflower being named after the whole plant
   - "On the Brew Wave" advancement asking for beer specifically
   - Corn whisky using the wrong grammatical gender
-  - Challenge drink names being in title case
+  - Challenge drink names being in Title Case
   - "Master Brewer" advancement title missing a hyphen
   - Punctuation mistakes in "Was the Sea Calling?" and "A Waste of Good Milk" advancement descriptions
 - Mistakes in Русскій дореформенный (rpr) locale:
@@ -220,7 +219,7 @@ Release JAR filenames include the Minecraft version they target, e.g. `BrewersDe
 - Froststone cheese stout missing fermenting recipe
 - (Regression) Sake item using glass variant texture
 - **(1.21.1 only)** Froststone cheese dupe (cutting board turns one froststone cheese wheel into 8 wedges, and 4 wedges craft back into a wheel)
-- **(1.21.1 only)** (Regression) Cattail can be planted on flooded farmland once again (caused by NeoForge behaviour change)
+- **(1.21.1 only)** (Regression) Cattail not being plantable on flooded farmland (caused by NeoForge behaviour change)
 - **(1.20.1 only)** Froststone cheese cutting recipe not loading
 - **(1.20.1 only)** Glühwein from apples recipe using empty `forge:fruits/apples` tag
 - **(1.20.1 only)** Punch and compote being unobtainable without Croptopia
@@ -228,7 +227,7 @@ Release JAR filenames include the Minecraft version they target, e.g. `BrewersDe
 
 ### Technical
 
-- Recipe ID `brewersdelight:frostsone_cheese_wheel_from_wedges` → `brewersdelight:froststone_cheese_wheel_from_wedges`
+- Recipe id `brewersdelight:frostsone_cheese_wheel_from_wedges` → `brewersdelight:froststone_cheese_wheel_from_wedges`
 - New recipe type `brewersdelight:cocktail`
 
 ## [v0.8.1.1] — 2026-10-22
@@ -238,8 +237,8 @@ Release JAR filenames include the Minecraft version they target, e.g. `BrewersDe
 ### Fixed
 
 - Game crashing without Croptopia installed
-- Froststone cheese liquid display pointing at a missing item
-- `#forge:cattail` tag failing to load unless every listed mod was installed
+- Froststone cheese fluid display pointing at a missing item
+- `forge:cattail` tag failing to load unless every listed mod was installed
 - Croptopia wine and rum pouring recipes logging errors without Croptopia installed
 
 ## [v0.8.1] — 2026-10-17
@@ -262,7 +261,7 @@ Release JAR filenames include the Minecraft version they target, e.g. `BrewersDe
 - Snow fungus
 - Froststone cheese
 - Froststone Cheese Stout
-- **(1.21.1 only)** Snow fungus now also generates in the three windswept biomes
+- **(1.21.1 only)** Snow fungus also generates in the three windswept biomes
 - **(1.21.1 only)** Elderflower can also be fermented with chorus flowers and spore blossoms
 - **(1.21.1 only)** Gut Wrecker can also be fermented with pufferfish
 
@@ -297,7 +296,7 @@ Release JAR filenames include the Minecraft version they target, e.g. `BrewersDe
 
 ### Fixed
 
-- Melon slices being added to `#brewersdelight:melons` instead of `#forge:melons` tag
+- Melon slices being added to `brewersdelight:melons` instead of `forge:melons` tag
 
 ## [v0.7.0] — 2026-07-03
 
@@ -305,55 +304,56 @@ Release JAR filenames include the Minecraft version they target, e.g. `BrewersDe
 
 ### Added
 
-- Vanilla melon slices to `#brewersdelight:melons` tag
+- Vanilla melon slices to `brewersdelight:melons` tag
 - Drinks:
   - Absinthe
   - Bitter
-  - Grog
   - Glühwein
+  - Grog
   - Punch
   - Toddy
   - Vermouth mushroom variant
 - Recipes:
   - Whisky from barley
   - Sbiten from cinnamon
+- Recipe book unlocks for fermenting recipes, except vzvar
 
 ### Changed
 
 - Renamed martini to vermouth
 - Renamed champagne to elderflower
-- Tipsy/intoxication on every beverage scaled down (tipsy 2400–38400 to 1800–4800 ticks, intoxication 1800–28800 to 1500–4200 ticks)
-- Nourishment effect added to many alcoholic buff drinks to offset Intoxication
+- Tipsy/intoxication duration on every drink scaled down (tipsy 2:00–32:00 → 1:30–4:00, intoxication 1:30–24:00 → 1:15–3:30), tipsy strength now I–IV depending on the drink
+- Nourishment effect added to many alcoholic buff drinks to offset intoxication
 - Comfort removed from glow berry vermouth
 - Comfort replaced with Nourishment
-- Most fluids recoloured to closer resemble real-life counterparts
-- Most drink item textures updated to match average colour to new liquid colours
+- Some fluids recoloured to closer resemble real-life counterparts
+- Most drink item textures updated to match average colour to new fluid colours
 - Effects (excluding tipsy, intoxication):
-  - Braga (Strength + Slowness → none; nutrition 6→4)
-  - Kvass (Haste → Nourishment)
+  - Bourbon (Fire Resistance + Regeneration → Resistance + Fire Resistance + Nourishment)
+  - Braga (Strength + Slowness → none; nutrition 6 → 4)
+  - Brandy (Regeneration + Fire Resistance → Speed II + Jump Boost)
+  - Cahors (Absorption II + Instant Health + Weakness → Absorption + Luck + Nourishment)
+  - Cider (Regeneration II → Regeneration)
+  - Cognac (Resistance II + Regeneration + Saturation + Slowness → Resistance + Saturation + Nourishment)
   - Compote (Instant Health + Absorption → Nourishment)
   - Corn whisky (Strength II + Hunger → Strength + Hunger)
-  - Syta (Comfort + Regeneration + Speed → Nourishment)
-  - Vzvar (Comfort + Regeneration + Absorption + Saturation → Nourishment + Saturation)
-  - Melon schnapps (Strength + Hunger → Saturation + Nourishment; +nutrition 3)
-  - Whisky (Resistance + Fire Resistance + Weakness → Resistance + Nourishment)
-  - Bourbon (Fire Resistance + Regeneration → Resistance + Fire Resistance + Nourishment)
-  - Cognac (Resistance II + Regeneration + Saturation + Slowness → Resistance + Saturation + Nourishment)
-  - Sake (Absorption + Saturation → Absorption + Nourishment)
-  - Cahors (Absorption II + Instant Health + Weakness → Absorption + Luck + Nourishment)
-  - Sbiten (Haste II + Fire Resistance + Health Boost → Haste II + Fire Resistance + Nourishment)
+  - Flaxen Cheese Stout (Nausea VI 7:00 → Nausea 1:30, Blindness 3:30 → 1:00)
+  - Gut Wrecker (Nausea 5:00 → 3:00)
+  - Kvass (Haste → Nourishment)
   - Liqueur (Regeneration II + Health Boost → Sweet Heart + Regeneration + Nourishment)
-  - Rum (Strength II + Water Breathing + Nausea → Raging + Nourishment)
-  - Cider (Regeneration II → Regeneration)
-  - Brandy (Regeneration + Fire Resistance → Speed II + Jump Boost)
-  - Tequila (Speed II + Jump Boost II + Instant Damage → + Weakness)
+  - Melon schnapps (Strength + Hunger → Saturation + Nourishment; +nutrition 3)
   - Moonshine (Health Boost II + Night Vision → Night Vision + Speed)
+  - Old fashioned (Strength + Regeneration II + Luck → Resistance + Strength + Nourishment)
+  - Rum (Strength II + Water Breathing + Nausea → Raging + Nourishment)
+  - Sake (Absorption + Saturation → Absorption + Nourishment)
+  - Sbiten (Haste II + Fire Resistance + Health Boost → Haste II + Fire Resistance + Nourishment)
+  - Scarlet Cheese Stout (Nausea VI 7:00 → Nausea 1:30, Blindness 3:30 → 1:00)
+  - Syta (Comfort + Regeneration + Speed → Nourishment)
+  - Tequila (Speed II + Jump Boost II + Instant Damage → Speed II + Jump Boost II + Instant Damage + Weakness)
   - Vermouth, glow berries (Comfort → Glowing + Night Vision)
   - Vermouth, mushroom (Comfort → Health Boost + brief Poison + Nourishment)
-  - Old fashioned (Strength + Regeneration II + Luck → Resistance + Strength + Nourishment)
-  - Flaxen Cheese Stout (Nausea 8400t → 1800t, Blindness 4200t → 1200t)
-  - Scarlet Cheese Stout (Nausea 8400t → 1800t, Blindness 4200t → 1200t)
-  - Gut Wrecker (Nausea 6000t → 3600t)
+  - Vzvar (Comfort + Regeneration + Absorption + Saturation → Nourishment + Saturation)
+  - Whisky (Resistance + Fire Resistance + Weakness → Resistance + Nourishment)
 - Recipes:
   - Bourbon (Water 1000 mB, 8 min, normal temp, `forge:seeds/corn` ×2 + apple ×2 → Water 1000 mB, 16 min, warm temp, `forge:crops/corn` ×4)
   - Brandy (Water 1000 mB, 8 min, normal temp → Cider 750 mB, 16 min, warm temp; output 1000 mB → 500 mB)
@@ -363,10 +363,10 @@ Release JAR filenames include the Minecraft version they target, e.g. `BrewersDe
   - Corn whisky (8 min, `forge:vegetables/corn` ×4 → 4 min, `forge:crops/corn` ×4)
   - Elderflower (grape ×2 + flowers ×2, normal temp → flowers ×2 + sugar ×2, chilly temp)
   - Gut Wrecker (Milk 500 mB → 250 mB; output 1000 mB → 500 mB)
-  - Melon schnapps, melon juice (250 mB, 8 min → 500 mB → 500 mB, 4 min → 750 mB)
-  - Melon schnapps, water (8 min → 4 min)
-  - Moonshine (Braga 250 mB, 8 min, `forge:vegetables/corn` ×2 + sugar ×2 → 500 mB → Braga 500 mB, 4 min, `forge:crops/corn` ×2 + sugar ×2 → 750 mB)
-  - Old fashioned (Vodka + Bourbon + Tequila + Whisky → 4 → Bourbon or Whisky + Sugar + Bitter → 2)
+  - Melon schnapps from melon juice (Melon juice 250 mB, 8 min → Melon juice 500 mB, 4 min; output 500 mB → 750 mB)
+  - Melon schnapps from water (8 min → 4 min)
+  - Moonshine (Braga 250 mB, 8 min, `forge:vegetables/corn` ×2 + sugar ×2 → Braga 500 mB, 4 min, `forge:crops/corn` ×2 + sugar ×2; output 500 mB → 750 mB)
+  - Old fashioned (vodka + bourbon + tequila + whisky → bourbon or whisky + sugar + bitter; output ×4 → ×2)
   - Rum (sugar cane ×3 → ×4)
   - Rum from molasses (Croptopia molasses ×3, normal temp → `forge:molasses` tag ×3, warm temp)
   - Sake (normal temp → chilly temp)
@@ -375,7 +375,7 @@ Release JAR filenames include the Minecraft version they target, e.g. `BrewersDe
   - Tequila (Vodka 500 mB, cactus ×2 + fruit → Water 500 mB, cactus ×4)
   - Vermouth, glow berries (Wine 250 mB → 500 mB)
   - Vermouth, mushroom (Wine 250 mB → 500 mB)
-  - Vzvar, beer route (output 750 mB → 500 mB)
+  - Vzvar from beer (output 750 mB → 500 mB)
   - Whisky (8 min, normal temp → 16 min, warm temp)
 
 ### Fixed
@@ -401,8 +401,8 @@ Release JAR filenames include the Minecraft version they target, e.g. `BrewersDe
 - `brewersdelight:toddy` item id, fluid id and translation key added
 - `brewersdelight:vermouth_mushroom` item id, fluid id and translation key added
 - `brewersdelight:champagne` item id, fluid id and translation key renamed to `brewersdelight:elderflower`
-- `brewersdelight:old_fashion` item id, fluid id and translation key renamed to `brewersdelight:old_fashioned`
 - `brewersdelight:martini` item id, fluid id and translation key renamed to `brewersdelight:vermouth_glow_berries`
+- `brewersdelight:old_fashion` item id, fluid id and translation key renamed to `brewersdelight:old_fashioned`
 - `brewersdelight:braga_glass` item id removed
 - `brewersdelight:brandy_glass` item id removed
 - `brewersdelight:gin_glass` item id removed
@@ -429,7 +429,7 @@ Release JAR filenames include the Minecraft version they target, e.g. `BrewersDe
 - Melon schnapps from melon juice recipe
 - Melon juice, red wine and white wine fluids
 - Drinks now give intoxication effect where applicable
-- Translation strings for melon juice and three wine liquids for Русскій дореформенный (rpr) locale
+- Translation strings for melon juice and three wine fluids for Русскій дореформенный (rpr) locale
 - Advancements for obtaining challenge drinks:
   - Flying Dutchman
   - Gut Wrecker
@@ -451,16 +451,21 @@ Release JAR filenames include the Minecraft version they target, e.g. `BrewersDe
 
 ### Changed
 
-- Replaced every instance of 'beverage' with more appropriate 'drink'
+- Replaced every instance of "beverage" with more appropriate "drink"
 - Русскій дореформенный (rpr) locale mostly rewritten to remove hypercorrection and provide better overall styling for its time period
 - Brandy tankard texture to add more colour variety, similar to its glass variant
 - Increased fermenting temperatures:
-  - Flaxen Cheese Stout (NORMAL → WARM)
-  - Scarlet Cheese Stout (WARM → HOT)
-  - Gut Wrecker (NORMAL → WARM)
-- Recipe costs:
+  - Flaxen Cheese Stout (normal → warm)
+  - Gut Wrecker (normal → warm)
+  - Scarlet Cheese Stout (warm → hot)
+- Recipes:
+  - Cider (Water 1000 mB, 8 min → Water 500 mB, 16 min; output 1000 mB → 500 mB)
   - Compote (apple ×3 → apple ×4 + sugar)
+  - Melon schnapps from water (Water 1000 mB → 500 mB; output 1000 mB → 500 mB)
   - Scarlet Cheese Stout (Water → Beer)
+  - Vzvar from beer (Beer 500 mB → 250 mB; output 1000 mB → 750 mB)
+  - Vzvar from water (Water 1000 mB → 750 mB)
+- Tipsy strength I–VI → I, except both cheese stouts (II) and Gut Wrecker (V), duration 1:00–20:00 → 2:00–32:00; syta and vzvar no longer give it
 - Effects of all drinks except cider and the challenge drinks (excluding tipsy, intoxication):
   - Bourbon (Fire Resistance → Fire Resistance + Regeneration)
   - Braga (Strength + Speed → Strength + Slowness; +nutrition 6)
@@ -468,7 +473,7 @@ Release JAR filenames include the Minecraft version they target, e.g. `BrewersDe
   - Cahors (Invisibility + Regeneration III → Absorption II + Instant Health + Weakness)
   - Champagne (Jump Boost II → Jump Boost II + Luck + Speed)
   - Cognac (Resistance III → Resistance II + Regeneration + Saturation + Slowness)
-  - Compote (Instant Health + Absorption 3600t → Instant Health + 50% Absorption 2400t; +nutrition 4)
+  - Compote (Instant Health + Absorption 3:00 → Instant Health + 50% Absorption 2:00; +nutrition 4)
   - Corn whisky (Levitation II → Strength II + Hunger)
   - Gin (Speed II → Speed + Night Vision)
   - Kvass (Instant Health → Haste)
@@ -478,7 +483,7 @@ Release JAR filenames include the Minecraft version they target, e.g. `BrewersDe
   - Moonshine (Health Boost III → Health Boost II + Night Vision)
   - Old fashion (Strength II + Fire Resistance + Resistance II + Speed II → Strength + Regeneration II + Luck)
   - Sake (Absorption II → Absorption + Saturation)
-  - Sbiten (Haste II → Haste II + Fire Resistance + Health Boost; nutrition 6→4)
+  - Sbiten (Haste II → Haste II + Fire Resistance + Health Boost; nutrition 6 → 4)
   - Syta (Comfort → Comfort + Regeneration + Speed; +nutrition 2)
   - Tequila (Resistance II + Speed II → Speed II + Jump Boost II + Instant Damage)
   - Vzvar (Comfort + Regeneration → Comfort + Regeneration + Absorption + Saturation; +nutrition 5)
@@ -488,14 +493,18 @@ Release JAR filenames include the Minecraft version they target, e.g. `BrewersDe
 
 - Game crashing due to missing registry entries when Forge decides to load Brewin' and Chewin' or Farmer's Delight after Brewer's Delight
 - Pouring recipes not displaying output item icons
-- Missing translation string for wine liquid
+- Missing translation string for wine fluid
 - Drinks never being able to refill kegs
-- Vzvar from beer fermenting recipes not loading
+- Vzvar from beer fermenting recipe not loading
 - Vzvar from beer recipe using incorrect ingredients (bread ×4 → fruit + raisins + honey bottle)
 - Incorrect fluid colours (Hex colour code ordering RGBA → ARGB)
 - Drinks without fermenting recipes missing pouring recipe
 - Flying Dutchman recipe requiring items with non-existent `forge:fruits/apple` tag instead of apples
 - (Regression) Drinks not giving tipsy effect
+
+### Removed
+
+- Unfinished drinks from v0.7.0-a1, except rum
 
 ### Technical
 
@@ -518,17 +527,30 @@ Release JAR filenames include the Minecraft version they target, e.g. `BrewersDe
 - Русский (ru_ru) translation for all tags
 - Croptopia wine support
 - Wine fermenting recipe
+- 33 unfinished drinks
 
 ### Changed
 
-- Most fermenting temperatures WARM → NORMAL
-- Sbiten fermenting temperature HOT → WARM
-- Flying Dutchman fermenting temperature FRIGID → CHILLY
-- Martini and syta effect changed from satisfaction to comfort
+- Most fermenting temperatures warm → normal
+- Sbiten fermenting temperature hot → warm
+- Flying Dutchman fermenting temperature frigid → chilly
+- Martini effect changed from satisfaction II to comfort II, syta effect from satisfaction to comfort
+- Fermenting times 10 min → 8 min (sbiten 20 min → 16 min, vzvar from beer 10 min → 4 min)
+- Recipes (one drink is 250 mB):
+  - Flying Dutchman (output ×4 → 500 mB)
+  - Gin (Vodka ×1 → 1000 mB; output ×2 → 1000 mB)
+  - Gut Wrecker (Water 1000 mB → Milk 500 mB)
+  - Kvass (wheat + wheat bread + honeycomb → wheat ×2 + honeycomb)
+  - Liqueur (honey bottle ×1 → Honey 500 mB; output ×4 → 750 mB)
+  - Sbiten (Beer ×1 → 500 mB; output ×2 → 1000 mB)
+  - Scarlet Cheese Stout (Vodka ×1 → Water 250 mB)
+  - Syta (Water 1000 mB → 500 mB)
+  - Tequila (Vodka ×1 → 500 mB; output ×2 → 1000 mB)
 
 ### Removed
 
 - `brewersdelight:beverages` item tag in favour of Brewin' and Chewin' "Fermented Drinks" tag
+- Tipsy level tooltips, as Brewin' and Chewin' v3.0 shows tipsy like any other effect
 
 ## [v0.6.2] — 2025-03-28
 
@@ -537,8 +559,9 @@ Release JAR filenames include the Minecraft version they target, e.g. `BrewersDe
 ### Added
 
 - Full datagen coverage for advancements with non-specific criteria.
-- Tipsy VII-X effect tooltips.
-- Tipsy I-III effect tooltip translations for Русский (ru_ru) and Русскій дореформенный (rpr) locales.
+- `brewersdelight:challenge_beverages` and `brewersdelight:vintage_beverages` item tags.
+- Tipsy VII–X effect tooltips.
+- Tipsy I–III effect tooltip translations for Русский (ru_ru) and Русскій дореформенный (rpr) locales.
 - 简体中文 (zh_cn) localisation.
 
 ### Changed
@@ -581,7 +604,7 @@ Release JAR filenames include the Minecraft version they target, e.g. `BrewersDe
 - Advancement "Every vintage beverage".
 - Datagen for models.
 - Recipe for turning barrels into kegs.
-- Display of tipsy effect levels above III on hover.
+- Display of tipsy effect levels IV–VI on hover.
 
 ### Changed
 
@@ -589,6 +612,7 @@ Release JAR filenames include the Minecraft version they target, e.g. `BrewersDe
   - Kvass now increases duration of tipsy effect if it is already applied (spam healing with it while under effects of other beverages now has consequences).
   - Level and duration of speed effect given by braga reduced to level I and 2 minutes (because it was a cheap speed II potion).
   - Duration of strength effect given by braga reduced to 1 minute (because it was a cheap strength potion).
+  - Potency and duration of tipsy effect given by braga increased to level II and 3 minutes.
   - Level of speed given by gin reduced to II.
   - Duration of strength given by melon schnapps reduced to 1 minute (overshadowed strength potions).
   - Duration of blindness given by melon schnapps reduced to 30 seconds ("blind rage" it gave is useless).
@@ -602,7 +626,7 @@ Release JAR filenames include the Minecraft version they target, e.g. `BrewersDe
   - Duration of tipsy effect given by flaxen cheese stout increased to 12 minutes.
   - Duration of tipsy effect given by scarlet cheese stout increased to 14 minutes.
   - Duration of strength given by whisky reduced to 1 minute.
-  - Changed effect given by martini to satisfaction.
+  - Changed effect given by martini to satisfaction II.
   - Rounded duration of tipsy effect for some beverages to preset values.
 - Amount of experience given by flaxen cheese stout advancement reduced from 50 to 25.
 - Amount of experience given by scarlet cheese stout advancement reduced from 50 to 25.
@@ -618,6 +642,10 @@ Release JAR filenames include the Minecraft version they target, e.g. `BrewersDe
 ### Changed
 
 - Advancements "On the Brew Wave" and "Master brewer" now also count Brewin' and Chewin' beverages; Dread Nog, Steel Toe Stout and Withering Dross count as challenge beverages.
+
+### Removed
+
+- Minecraft 1.18.2 support.
 
 ## [v0.5.1] — 2024-11-02
 
@@ -711,9 +739,12 @@ Release JAR filenames include the Minecraft version they target, e.g. `BrewersDe
 
 **Target:** Minecraft 1.18.2
 
+### Added
+
+- Logo in readme.
+
 ### Changed
 
-- Added logo to readme.
 - Replaced placeholder texture in logo.
 - Textures:
   - Brandy.
