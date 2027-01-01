@@ -1,5 +1,6 @@
 package pupkin.brewersdelight.block;
 
+//? if >=1.21
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -29,7 +30,9 @@ import java.util.Optional;
 public class CattailBlock extends DoublePlantBlock implements SimpleWaterloggedBlock, BonemealableBlock
 {
 	public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
+	//? if >=1.21
 	public static final MapCodec<CattailBlock> CODEC = simpleCodec(CattailBlock::new);
+	
 	private static final int SPREAD_ATTEMPTS = 32, SPREAD_RADIUS = 2, SPREAD_HEIGHT = 1;
 	
 	public CattailBlock(Properties props)
@@ -107,11 +110,13 @@ public class CattailBlock extends DoublePlantBlock implements SimpleWaterloggedB
 		return state.getValue(HALF) == DoubleBlockHalf.UPPER ? pos.below() : pos;
 	}
 	
+	//? if >=1.21 {
 	@Override
 	public @NotNull MapCodec<CattailBlock> codec()
 	{
 		return CODEC;
 	}
+	//?}
 	
 	@Override
 	protected void createBlockStateDefinition(StateDefinition.@NotNull Builder<Block, BlockState> builder)
@@ -138,8 +143,10 @@ public class CattailBlock extends DoublePlantBlock implements SimpleWaterloggedB
 		return here.getType() == Fluids.WATER && above.getType() != Fluids.WATER;
 	}
 	
+	// The tall grass properties make it replaceable, which would delete the cattail (and its drop)
+	// whenever a block is placed into it
 	@Override
-	protected boolean canBeReplaced(@NotNull BlockState state, @NotNull BlockPlaceContext context)
+	public boolean canBeReplaced(@NotNull BlockState state, @NotNull BlockPlaceContext context)
 	{
 		return false;
 	}
@@ -183,6 +190,7 @@ public class CattailBlock extends DoublePlantBlock implements SimpleWaterloggedB
 	}
 	
 	@Override
+	//~ if <1.21 'state)' -> 'state, boolean isClient)'
 	public boolean isValidBonemealTarget(@NotNull LevelReader level, @NotNull BlockPos pos, @NotNull BlockState state)
 	{
 		return findSpreadSpot(level, lowerPos(pos, state)).isPresent();
@@ -200,10 +208,12 @@ public class CattailBlock extends DoublePlantBlock implements SimpleWaterloggedB
 		trySpreadNearby(level, random, lowerPos(pos, state));
 	}
 	
+	//? if >=1.21 {
 	// Shows the particles around the cattail, where it spreads
 	@Override
 	public @NotNull Type getType()
 	{
 		return Type.NEIGHBOR_SPREADER;
 	}
+	//?}
 }

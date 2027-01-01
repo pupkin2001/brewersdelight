@@ -6,6 +6,7 @@ import net.minecraft.world.food.FoodProperties;
 import umpaz.brewinandchewin.common.registry.BnCEffects;
 import vectorwing.farmersdelight.common.registry.ModEffects;
 
+//~ if <1.21 'alwaysEdible()' -> 'alwaysEat()', 'saturationModifier(' -> 'saturationMod(' as _
 public class BrewersProperties
 {
 	public static final int

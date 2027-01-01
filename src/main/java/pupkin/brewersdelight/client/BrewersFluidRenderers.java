@@ -1,3 +1,4 @@
+//? if >=1.21 {
 package pupkin.brewersdelight.client;
 
 import net.minecraft.resources.ResourceLocation;
@@ -55,3 +56,4 @@ public class BrewersFluidRenderers
 		};
 	}
 }
+//?}

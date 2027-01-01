@@ -13,6 +13,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
+//~ if <1.21 'neoforged.neoforge.registries.DeferredItem' -> 'minecraftforge.registries.RegistryObject'
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import org.jetbrains.annotations.NotNull;
@@ -59,6 +60,7 @@ public class BDItemTagProvider extends ItemTagsProvider
 		
 		drinkRegistries.forEach(registry -> registry.getEntries().forEach(item -> {
 			if (item.get() instanceof BoozeItem) {
+				//~ if <1.21 'BnCTags.Items.' -> 'BnCTags.'
 				tag(COOKED_DRINKS.contains(item) ? ORIGINS_IGNORE_DIET : BnCTags.Items.FERMENTED_DRINKS).add(item.get());
 			}
 		}));
@@ -67,9 +69,12 @@ public class BDItemTagProvider extends ItemTagsProvider
 		bncChallengeDrinks().forEach(drink -> tag(BrewersTags.CHALLENGE_DRINKS).addOptional(BuiltInRegistries.ITEM.getKey(drink)));
 		addBoozeItems(BrewersItems.CHALLENGE_DRINKS, BrewersTags.CHALLENGE_DRINKS);
 		
+		//? if >=1.21 {
 		tag(BnCTags.Items.FOOD_CHEESE_WEDGE).add(BrewersItems.FROSTSTONE_CHEESE_WEDGE.get());
 		tag(BnCTags.Items.CHEESE_WHEELS_RIPE).add(BrewersItems.FROSTSTONE_CHEESE_WHEEL.get());
 		tag(BnCTags.Items.CHEESE_WHEELS_UNRIPE).add(BrewersItems.UNRIPE_FROSTSTONE_CHEESE_WHEEL.get());
+		//?} else
+		//tag(BnCTags.CHEESE_WEDGES).add(BrewersItems.FROSTSTONE_CHEESE_WEDGE.get());
 		
 		addIngredientTags();
 	}
@@ -78,17 +83,26 @@ public class BDItemTagProvider extends ItemTagsProvider
 	{
 		tag(BrewersTags.APPLES).add(Items.APPLE);
 		addOptionalTags(BrewersTags.APPLES, "fruits/apple");
+		//? if >=1.21 {
 		addOptionalTags(BrewersTags.FRUITS, "foods/fruit", "fruits");
+		//?} else {
+		/*tag(BrewersTags.FRUITS).add(Items.APPLE, Items.MELON_SLICE);
+		addOptionalTags(BrewersTags.FRUITS, "fruits");
+		*///?}
 		// Other mods fruit tags are too broad for drink recipes
 		for (Item item : List.of(Items.GOLDEN_APPLE, Items.ENCHANTED_GOLDEN_APPLE, Items.CHORUS_FRUIT)) {
 			tag(BrewersTags.FRUITS).getInternalBuilder().remove(TagEntry.element(BuiltInRegistries.ITEM.getKey(item)));
 		}
-		removeOptionalTags(BrewersTags.FRUITS, "nuts", "bellpeppers", "olives", "seeds/honeydew");
+		removeOptionalTags(BrewersTags.FRUITS, "nuts", "bellpeppers", "olives");
+		//? if >=1.21
+		removeOptionalTags(BrewersTags.FRUITS, "seeds/honeydew");
 		tag(BrewersTags.VZVAR_FRUITS).addTag(BrewersTags.APPLES);
 		addOptionalTags(BrewersTags.VZVAR_FRUITS, "fruits/cherry", "crops/cherry", "cherries");
+		//? if >=1.21 {
 		addOptionalTags(BrewersTags.GRAIN, "crops/grain", "grain");
 		// Not all seeds, as Farmer's Delight rice also counts as seeds
 		removeOptionalTags(BrewersTags.GRAIN, "seeds/barley", "seeds/corn", "seeds/oat", "seeds/rice");
+		//?}
 		addOptionalTags(BrewersTags.BARLEY, "crops/barley", "grain/barley");
 		addOptionalTags(BrewersTags.GINGER, "crops/ginger", "vegetables/ginger", "gingers");
 		addOptionalTags(BrewersTags.GRAPES, "fruits/grape", "crops/grape", "grapes");
@@ -97,7 +111,7 @@ public class BDItemTagProvider extends ItemTagsProvider
 	private void removeOptionalTags(TagKey<Item> tagKey, String... commonTags)
 	{
 		for (String commonTag : commonTags) {
-			tag(tagKey).getInternalBuilder().remove(TagEntry.optionalTag(ResourceLocation.fromNamespaceAndPath("c", commonTag)));
+			tag(tagKey).getInternalBuilder().remove(TagEntry.optionalTag(ResourceLocation.fromNamespaceAndPath(BrewersTags.COMMON_NAMESPACE, commonTag)));
 		}
 	}
 	
@@ -105,7 +119,7 @@ public class BDItemTagProvider extends ItemTagsProvider
 	private void addOptionalTags(TagKey<Item> tagKey, String... commonTags)
 	{
 		for (String commonTag : commonTags) {
-			tag(tagKey).addOptionalTag(ResourceLocation.fromNamespaceAndPath("c", commonTag));
+			tag(tagKey).addOptionalTag(ResourceLocation.fromNamespaceAndPath(BrewersTags.COMMON_NAMESPACE, commonTag));
 		}
 	}
 	

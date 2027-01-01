@@ -1,0 +1,16 @@
+{
+  "amount": 250,
+  "conditions": [
+    {
+      "modid": "croptopia",
+      "type": "forge:mod_loaded"
+    }
+  ],
+  "filling": false,
+  "fluid": "brewersdelight:rum",
+  "output": {
+    "item": "croptopia:rum"
+  },
+  "strict": false,
+  "type": "brewinandchewin:keg_pouring"
+}

@@ -1,0 +1,17 @@
+{
+  "ingredients": [
+    {
+      "item": "brewersdelight:froststone_cheese_wheel"
+    }
+  ],
+  "result": [
+    {
+      "count": 4,
+      "item": "brewersdelight:froststone_cheese_wedge"
+    }
+  ],
+  "tool": {
+    "tag": "forge:tools/knives"
+  },
+  "type": "farmersdelight:cutting"
+}

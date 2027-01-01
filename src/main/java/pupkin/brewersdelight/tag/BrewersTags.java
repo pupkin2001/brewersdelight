@@ -9,6 +9,10 @@ import pupkin.brewersdelight.BrewersDelight;
 
 public class BrewersTags
 {
+	// The namespace of tags shared between mods
+	//~ if <1.21 '"c"' -> '"forge"'
+	public static final String COMMON_NAMESPACE = "c";
+	
 	public static final TagKey<Item>
 			VINTAGE_DRINKS = modItemTag("vintage_drinks"),
 			CHALLENGE_DRINKS = modItemTag("challenge_drinks"),
@@ -34,6 +38,6 @@ public class BrewersTags
 	
 	private static @NotNull TagKey<Item> commonItemTag(String path)
 	{
-		return ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", path));
+		return ItemTags.create(ResourceLocation.fromNamespaceAndPath(COMMON_NAMESPACE, path));
 	}
 }

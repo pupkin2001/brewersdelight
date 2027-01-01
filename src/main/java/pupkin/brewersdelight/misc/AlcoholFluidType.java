@@ -1,3 +1,4 @@
+//? if >=1.21 {
 package pupkin.brewersdelight.misc;
 
 import net.minecraft.sounds.SoundEvents;
@@ -24,3 +25,4 @@ public class AlcoholFluidType extends FluidType
 		return tintColor;
 	}
 }
+//?}

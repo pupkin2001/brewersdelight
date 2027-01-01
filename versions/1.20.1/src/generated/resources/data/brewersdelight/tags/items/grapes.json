@@ -1,0 +1,16 @@
+{
+  "values": [
+    {
+      "id": "#forge:fruits/grape",
+      "required": false
+    },
+    {
+      "id": "#forge:crops/grape",
+      "required": false
+    },
+    {
+      "id": "#forge:grapes",
+      "required": false
+    }
+  ]
+}

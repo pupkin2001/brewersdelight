@@ -5,8 +5,11 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.neoforged.bus.api.IEventBus;
+//~ if <1.21 'neoforged.neoforge.registries.DeferredItem' -> 'minecraftforge.registries.RegistryObject'
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
+//? if <1.21
+//import net.minecraftforge.registries.ForgeRegistries;
 import org.jetbrains.annotations.NotNull;
 import pupkin.brewersdelight.BrewersDelight;
 import pupkin.brewersdelight.block.BrewersBlocks;
@@ -20,6 +23,8 @@ import java.util.List;
 import static pupkin.brewersdelight.block.BrewersBlocks.CATTAIL;
 import static pupkin.brewersdelight.block.BrewersBlocks.SNOW_FUNGUS;
 
+// Brewin' and Chewin' takes the fluid itself on 1.20
+//~ if <1.21 '.source()::get' -> '.source().get()' as _
 @SuppressWarnings("unused")
 public class BrewersItems
 {
@@ -114,7 +119,7 @@ public class BrewersItems
 		DeferredItem<Item> DrinkItem;
 		if (hasTankardVariant) {
 			
-			// The .source() gets the DeferredHolder<Fluid, FlowingFluid> from the record, resolved lazily by BoozeItem.
+			// The .source() gets the fluid's registry holder from the record.
 			DrinkItem = registry.register(name, () -> new BoozeItem(fluid.source()::get, foodItem(food, BnCItems.TANKARD)));
 			
 			if (hasGlassVariant) {

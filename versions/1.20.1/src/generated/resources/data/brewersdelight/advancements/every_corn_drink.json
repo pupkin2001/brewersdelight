@@ -1,0 +1,80 @@
+{
+  "parent": "brewersdelight:every_drink",
+  "conditions": [
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "forge:crops/corn"
+      }
+    }
+  ],
+  "criteria": {
+    "bourbon": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "brewersdelight:bourbon"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "corn_whisky": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "brewersdelight:corn_whisky"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "moonshine": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "brewersdelight:moonshine"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "advancements.brewersdelight.every_corn_drink.description"
+    },
+    "frame": "goal",
+    "hidden": false,
+    "icon": {
+      "item": "brewersdelight:corn_whisky"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancements.brewersdelight.every_corn_drink.title"
+    }
+  },
+  "requirements": [
+    [
+      "corn_whisky"
+    ],
+    [
+      "moonshine"
+    ],
+    [
+      "bourbon"
+    ]
+  ],
+  "rewards": {
+    "experience": 100
+  },
+  "sends_telemetry_event": true
+}

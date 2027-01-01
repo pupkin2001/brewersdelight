@@ -1,0 +1,17 @@
+{
+  "values": [
+    "#brewersdelight:apples",
+    {
+      "id": "#forge:fruits/cherry",
+      "required": false
+    },
+    {
+      "id": "#forge:crops/cherry",
+      "required": false
+    },
+    {
+      "id": "#forge:cherries",
+      "required": false
+    }
+  ]
+}

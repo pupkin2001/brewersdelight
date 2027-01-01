@@ -1,9 +1,29 @@
 pluginManagement {
-    repositories {
-        gradlePluginPortal()
-    }
+	repositories {
+		maven {
+			name = "KikuGie Releases"
+			url = uri("https://maven.kikugie.dev/releases")
+		}
+		gradlePluginPortal()
+		mavenCentral()
+	}
 }
 
+
 plugins {
-    id 'org.gradle.toolchains.foojay-resolver-convention' version '1.0.0'
+	id 'org.gradle.toolchains.foojay-resolver-convention' version '1.0.0'
+	id 'dev.kikugie.stonecutter' version '0.10.2'
+}
+
+rootProject.name = 'brewersdelight'
+
+stonecutter {
+	kotlinController = false
+	centralScript = 'build.gradle'
+	
+	create(getRootProject()) {
+		versions '1.20.1', '1.21.1'
+		// The version src/ is written in when committed. "Reset active project" switches back to it.
+		vcsVersion = '1.21.1'
+	}
 }

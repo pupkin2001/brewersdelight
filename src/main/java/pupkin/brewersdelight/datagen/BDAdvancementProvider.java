@@ -15,10 +15,8 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.level.ItemLike;
 import net.neoforged.neoforge.common.conditions.ICondition;
 import net.neoforged.neoforge.common.conditions.IConditionBuilder;
-import net.neoforged.neoforge.common.conditions.WithConditions;
-import net.neoforged.neoforge.common.data.AdvancementProvider;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
-import net.neoforged.neoforge.registries.DeferredHolder;
+//~ if <1.21 'neoforged.neoforge.registries.DeferredItem' -> 'minecraftforge.registries.RegistryObject'
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import org.jetbrains.annotations.NotNull;
@@ -27,18 +25,29 @@ import pupkin.brewersdelight.item.BrewersItems;
 import pupkin.brewersdelight.tag.BrewersTags;
 import umpaz.brewinandchewin.common.item.BoozeItem;
 import umpaz.brewinandchewin.common.tag.BnCTags;
+//? if >=1.21 {
+import net.neoforged.neoforge.common.conditions.WithConditions;
+//?} else {
+/*import com.google.gson.JsonArray;
+import com.google.gson.JsonObject;
+import net.minecraftforge.common.crafting.CraftingHelper;
+*///?}
 
 import java.util.*;
 import java.util.concurrent.CompletableFuture;
 import java.util.function.Consumer;
 import java.util.function.Predicate;
+import java.util.function.Supplier;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 /**
- * Works like {@link AdvancementProvider}, except that advancements can carry load conditions, which that provider cannot write. Advancements for drinks that need ingredients from
+ * Works like the mod loader's advancement provider, except that advancements can carry load conditions, which that provider cannot write. Advancements for drinks that need ingredients from
  * other mods use them to only load when a mod adds those ingredients.
  */
+//~ if <1.21 'AdvancementHolder advancement' -> 'Advancement advancement', 'AdvancementHolder parent' -> 'Advancement parent' as _
+//~ if <1.21 'AdvancementHolder generateAdvancement' -> 'Advancement generateAdvancement', 'advancement.id()' -> 'advancement.getId()' as _
+//~ if <1.21 'AdvancementType' -> 'FrameType', 'Criterion<?>' -> 'CriterionTriggerInstance' as _
 public class BDAdvancementProvider implements DataProvider
 {
 	private final PackOutput.PathProvider pathProvider;
@@ -47,6 +56,7 @@ public class BDAdvancementProvider implements DataProvider
 	
 	public BDAdvancementProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider, ExistingFileHelper existingFileHelper)
 	{
+		//~ if <1.21 '"advancement"' -> '"advancements"'
 		this.pathProvider = output.createPathProvider(PackOutput.Target.DATA_PACK, "advancement");
 		this.registries = lookupProvider;
 		this.existingFileHelper = existingFileHelper;
@@ -62,10 +72,20 @@ public class BDAdvancementProvider implements DataProvider
 				if (!ids.add(advancement.id())) {
 					throw new IllegalStateException("Duplicate advancement " + advancement.id());
 				}
+				//? if >=1.21 {
 				// Without conditions, the conditional codec writes the plain advancement
 				futures.add(DataProvider.saveStable(output, lookup, Advancement.CONDITIONAL_CODEC,
 				                                    Optional.of(new WithConditions<>(conditions, advancement.value())),
 				                                    pathProvider.json(advancement.id())));
+				//?} else {
+				/*JsonObject json = advancement.deconstruct().serializeToJson();
+				if (!conditions.isEmpty()) {
+					JsonArray conditionsJson = new JsonArray();
+					conditions.forEach(condition -> conditionsJson.add(CraftingHelper.serialize(condition)));
+					json.add("conditions", conditionsJson);
+				}
+				futures.add(DataProvider.saveStable(output, json, pathProvider.json(advancement.id())));
+				*///?}
 			}, existingFileHelper);
 			return CompletableFuture.allOf(futures.toArray(CompletableFuture[]::new));
 		});
@@ -108,12 +128,12 @@ public class BDAdvancementProvider implements DataProvider
 			return ResourceLocation.fromNamespaceAndPath(BrewersDelight.MOD_ID, id);
 		}
 		
-		private static Set<String> idsOf(Collection<? extends DeferredHolder<Item, ? extends Item>> drinks)
+		private static Set<String> idsOf(Collection<? extends Supplier<? extends Item>> drinks)
 		{
-			return drinks.stream().map(drink -> drink.getId().getPath()).collect(Collectors.toSet());
+			return drinks.stream().map(drink -> BuiltInRegistries.ITEM.getKey(drink.get()).getPath()).collect(Collectors.toSet());
 		}
 		
-		// Brewin' and Chewin' registers its items directly now, so there is no DeferredRegister to walk
+		// Not from Brewin' and Chewin's DeferredRegister, as it no longer has one on 1.21
 		private static List<Item> bncDrinks()
 		{
 			return BuiltInRegistries.ITEM.stream()
@@ -210,7 +230,7 @@ public class BDAdvancementProvider implements DataProvider
 		public void generate(HolderLookup.@NotNull Provider registries, @NotNull AdvancementSaver saver, @NotNull ExistingFileHelper existingFileHelper)
 		{
 			// root
-			AdvancementHolder root = generateAdvancement(
+			var root = generateAdvancement(
 					saver,
 					existingFileHelper,
 					getNameId("root"),
@@ -218,8 +238,10 @@ public class BDAdvancementProvider implements DataProvider
 					BrewersItems.BRAGA.get(),
 					"root",
 					builder -> {
+						//~ if <1.21 'BnCTags.Items.' -> 'BnCTags.'
 						builder.addCriterion("fermented_drink", hasItem(BnCTags.Items.FERMENTED_DRINKS));
 						BDItemTagProvider.COOKED_DRINKS.forEach(drink -> addCriterion(builder, drink.get(), ""));
+						//~ if <1.21 'AdvancementRequirements.Strategy' -> 'RequirementsStrategy'
 						builder.requirements(AdvancementRequirements.Strategy.OR);
 					},
 					ResourceLocation.withDefaultNamespace("textures/block/oak_planks.png"),
@@ -235,7 +257,7 @@ public class BDAdvancementProvider implements DataProvider
 			Set<String> bncChallengeDrinks = BDItemTagProvider.bncChallengeDrinks().stream()
 			                                                  .map(drink -> BuiltInRegistries.ITEM.getKey(drink).getPath())
 			                                                  .collect(Collectors.toSet());
-			AdvancementHolder everyDrink = generateAdvancement(
+			var everyDrink = generateAdvancement(
 					saver,
 					existingFileHelper,
 					getNameId("every_drink"),
@@ -261,7 +283,7 @@ public class BDAdvancementProvider implements DataProvider
 			                              hasItems(BrewersTags.CINNAMON), hasItems(BrewersTags.GINGER), hasItems(BrewersTags.RAISINS));
 			
 			// any_vintage_drink
-			AdvancementHolder anyVintageDrink = generateAdvancement(
+			var anyVintageDrink = generateAdvancement(
 					saver,
 					existingFileHelper,
 					getNameId("any_vintage_drink"),
@@ -271,6 +293,7 @@ public class BDAdvancementProvider implements DataProvider
 					builder -> {
 						List<String> criteria = new ArrayList<>();
 						addCriteriaFromRegistry(BrewersItems.VINTAGE_DRINKS, builder, criteria);
+						//~ if <1.21 'AdvancementRequirements.anyOf(criteria)' -> 'new String[][] { criteria.toArray(new String[0]) }'
 						builder.requirements(AdvancementRequirements.anyOf(criteria));
 					},
 					null,
@@ -296,7 +319,7 @@ public class BDAdvancementProvider implements DataProvider
 			                   );
 			
 			// any_challenge_drink
-			AdvancementHolder anyChallengeDrink = generateAdvancement(
+			var anyChallengeDrink = generateAdvancement(
 					saver,
 					existingFileHelper,
 					getNameId("any_challenge_drink"),
@@ -311,6 +334,7 @@ public class BDAdvancementProvider implements DataProvider
 					AdvancementRewards.Builder.experience(100).build()
 			                                                         );
 			
+			// One for each challenge drink
 			BrewersItems.CHALLENGE_DRINKS.getEntries().forEach(drink -> generateAdvancement(
 					saver,
 					existingFileHelper,
@@ -350,7 +374,7 @@ public class BDAdvancementProvider implements DataProvider
 		private void addCriteriaFromRegistry(DeferredRegister.Items registry, Advancement.Builder builder, List<String> criteriaList,
 		                                     Predicate<String> includeId)
 		{
-			addCriteria(registry.getEntries().stream().<Item>map(DeferredHolder::get).toList(), builder, criteriaList, "", includeId);
+			addCriteria(registry.getEntries().stream().<Item>map(Supplier::get).toList(), builder, criteriaList, "", includeId);
 		}
 		
 		/**

@@ -1,0 +1,27 @@
+{
+  "type": "farmersdelight:cooking",
+  "cookingtime": 200,
+  "experience": 1.0,
+  "ingredients": [
+    {
+      "tag": "brewersdelight:fruits"
+    },
+    {
+      "tag": "brewersdelight:fruits"
+    },
+    {
+      "tag": "brewersdelight:fruits"
+    },
+    {
+      "tag": "brewersdelight:fruits"
+    },
+    {
+      "item": "minecraft:sugar"
+    }
+  ],
+  "recipe_book_tab": "drinks",
+  "result": {
+    "count": 4,
+    "item": "brewersdelight:compote"
+  }
+}

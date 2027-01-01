@@ -9,6 +9,7 @@ import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 import pupkin.brewersdelight.BrewersDelight;
 import pupkin.brewersdelight.block.BrewersBlocks;
 
+//~ if <1.21 'MOD_ID' -> 'MOD_ID, bus = EventBusSubscriber.Bus.MOD'
 @EventBusSubscriber(modid = BrewersDelight.MOD_ID, value = Dist.CLIENT)
 public class BrewersColorHandlers
 {

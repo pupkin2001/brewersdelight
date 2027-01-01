@@ -1,0 +1,62 @@
+{
+  "criteria": {
+    "compote": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "brewersdelight:compote"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "fermented_drink": {
+      "conditions": {
+        "items": [
+          {
+            "tag": "brewinandchewin:fermented_drinks"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "gluhwein": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "brewersdelight:gluhwein"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "background": "minecraft:textures/block/oak_planks.png",
+    "description": {
+      "translate": "advancements.brewersdelight.root.description"
+    },
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+      "item": "brewersdelight:braga"
+    },
+    "show_toast": false,
+    "title": {
+      "translate": "advancements.brewersdelight.root.title"
+    }
+  },
+  "requirements": [
+    [
+      "fermented_drink",
+      "compote",
+      "gluhwein"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

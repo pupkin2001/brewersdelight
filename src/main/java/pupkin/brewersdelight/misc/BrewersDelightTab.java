@@ -4,6 +4,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
+//~ if <1.21 'neoforged.neoforge.registries.DeferredHolder' -> 'minecraftforge.registries.RegistryObject'
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import pupkin.brewersdelight.BrewersDelight;

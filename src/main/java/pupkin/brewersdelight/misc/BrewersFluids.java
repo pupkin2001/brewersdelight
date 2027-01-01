@@ -7,15 +7,20 @@ import net.minecraft.world.level.material.Fluid;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.fluids.BaseFlowingFluid;
 import net.neoforged.neoforge.fluids.FluidType;
+//~ if <1.21 'neoforged.neoforge.registries.DeferredHolder' -> 'minecraftforge.registries.RegistryObject'
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
+//~ if <1.21 'neoforged.neoforge.registries.NeoForgeRegistries' -> 'minecraftforge.registries.ForgeRegistries'
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 import pupkin.brewersdelight.BrewersDelight;
+//? if <1.21
+//import umpaz.brewinandchewin.common.fluid.AlcoholFluidType;
 
 import java.awt.*;
 
 public class BrewersFluids
 {
+	//~ if <1.21 'NeoForgeRegistries' -> 'ForgeRegistries'
 	public static final DeferredRegister<FluidType> FLUID_TYPES = DeferredRegister.create(NeoForgeRegistries.Keys.FLUID_TYPES, BrewersDelight.MOD_ID);
 	public static final DeferredRegister<Fluid> FLUIDS = DeferredRegister.create(Registries.FLUID, BrewersDelight.MOD_ID);
 	

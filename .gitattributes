@@ -2,9 +2,9 @@
 * text=auto
 
 # Disable autocrlf on generated files, they always generate with LF
-src/generated/**/.cache/* text eol=lf
-src/generated/**/*.json text eol=lf
-src/generated/**/*.mcmeta text eol=lf
+versions/*/src/generated/**/.cache/* text eol=lf
+versions/*/src/generated/**/*.json text eol=lf
+versions/*/src/generated/**/*.mcmeta text eol=lf
 
 # Shell scripts must keep LF, Windows scripts CRLF
 gradlew text eol=lf

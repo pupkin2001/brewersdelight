@@ -1,6 +1,7 @@
 package pupkin.brewersdelight.block;
 
 import com.mojang.datafixers.util.Pair;
+//? if >=1.21
 import com.mojang.serialization.MapCodec;
 import net.minecraft.Util;
 import net.minecraft.core.BlockPos;
@@ -29,6 +30,7 @@ import java.util.Map;
 public class SnowFungusBlock extends Block implements BonemealableBlock
 {
 	public static final DirectionProperty FACING = BlockStateProperties.FACING;
+	//? if >=1.21
 	public static final MapCodec<SnowFungusBlock> CODEC = simpleCodec(SnowFungusBlock::new);
 	
 	private static final int SPREAD_RADIUS = 2, SPREAD_HEIGHT = 1;
@@ -48,11 +50,13 @@ public class SnowFungusBlock extends Block implements BonemealableBlock
 		                                              .setValue(FACING, Direction.UP));
 	}
 	
+	//? if >=1.21 {
 	@Override
 	public @NotNull MapCodec<SnowFungusBlock> codec()
 	{
 		return CODEC;
 	}
+	//?}
 	
 	@Override
 	protected void createBlockStateDefinition(StateDefinition.@NotNull Builder<Block, BlockState> builder)
@@ -62,14 +66,14 @@ public class SnowFungusBlock extends Block implements BonemealableBlock
 	}
 	
 	@Override
-	protected @NotNull VoxelShape getShape(@NotNull BlockState state, @NotNull BlockGetter level, @NotNull BlockPos pos, @NotNull CollisionContext context)
+	public @NotNull VoxelShape getShape(@NotNull BlockState state, @NotNull BlockGetter level, @NotNull BlockPos pos, @NotNull CollisionContext context)
 	{
 		return SHAPES.get(state.getValue(FACING));
 	}
 	
 	// The mushroom properties make it tick randomly, but it has nothing to do
 	@Override
-	protected boolean isRandomlyTicking(@NotNull BlockState state)
+	public boolean isRandomlyTicking(@NotNull BlockState state)
 	{
 		return false;
 	}
@@ -112,6 +116,7 @@ public class SnowFungusBlock extends Block implements BonemealableBlock
 	@Override
 	public boolean isValidBonemealTarget(@NotNull LevelReader level,
 	                                     @NotNull BlockPos pos,
+	                                     //~ if <1.21 'state)' -> 'state, boolean isClient)'
 	                                     @NotNull BlockState state)
 	{
 		return !findSpreadSpots(level, pos).isEmpty();
