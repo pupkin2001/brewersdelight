@@ -9,6 +9,7 @@ import pupkin.brewersdelight.BrewersDelight;
 import pupkin.brewersdelight.block.BrewersBlocks;
 //? if >=1.21
 import umpaz.brewinandchewin.common.tag.BnCTags;
+import vectorwing.farmersdelight.common.tag.CompatibilityTags;
 import vectorwing.farmersdelight.common.tag.ModTags;
 
 import javax.annotation.Nullable;
@@ -31,5 +32,17 @@ public class BDBlockTagProvider extends BlockTagsProvider
 		//~ if <1.21 'ModTags.Blocks.' -> 'ModTags.'
 		tag(ModTags.Blocks.MINEABLE_WITH_KNIFE).add(BrewersBlocks.UNRIPE_FROSTSTONE_CHEESE_WHEEL.get(),
 		                                            BrewersBlocks.FROSTSTONE_CHEESE_WHEEL.get());
+		
+		addSeasonTags();
+	}
+	
+	private void addSeasonTags()
+	{
+		tag(CompatibilityTags.SERENE_SEASONS_SPRING_CROPS_BLOCK).add(BrewersBlocks.CATTAIL.get());
+		tag(CompatibilityTags.SERENE_SEASONS_SUMMER_CROPS_BLOCK).add(BrewersBlocks.CATTAIL.get());
+		// Only winter crops grow in snowy biomes
+		tag(CompatibilityTags.SERENE_SEASONS_WINTER_CROPS_BLOCK).add(BrewersBlocks.SNOW_FUNGUS.get());
+		// Serene Seasons can be set to break crops out of season, without drops
+		tag(CompatibilityTags.SERENE_SEASONS_UNBREAKABLE_FERTILE_CROPS).add(BrewersBlocks.CATTAIL.get(), BrewersBlocks.SNOW_FUNGUS.get());
 	}
 }

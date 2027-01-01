@@ -110,6 +110,18 @@ repositories {
 			includeGroup 'curse.maven'
 		}
 	}
+	
+	exclusiveContent {
+		forRepository {
+			maven {
+				name = 'Modrinth'
+				url = 'https://api.modrinth.com/maven'
+			}
+		}
+		filter {
+			includeGroup 'maven.modrinth'
+		}
+	}
 }
 
 dependencies {
@@ -125,6 +137,8 @@ dependencies {
 	add soft, "curse.maven:mysterious-mountain-lib-368098:${mmlib_version}"
 	add soft, "curse.maven:croptopia-415438:${croptopia_version}"
 	add soft, "curse.maven:epherolib-885449:${epherolib_version}"
+	add soft, "maven.modrinth:s3dmwKy5:${glitchcore_version}"
+	add soft, "maven.modrinth:e0bNACJD:${serene_seasons_version}"
 	
 	add soft, "curse.maven:jei-238222:${jei_version}"
 	add soft, "curse.maven:appleskin-248787:${appleskin_version}"

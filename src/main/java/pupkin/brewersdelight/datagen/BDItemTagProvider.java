@@ -23,6 +23,7 @@ import pupkin.brewersdelight.tag.BrewersTags;
 import umpaz.brewinandchewin.common.item.BoozeItem;
 import umpaz.brewinandchewin.common.registry.BnCItems;
 import umpaz.brewinandchewin.common.tag.BnCTags;
+import vectorwing.farmersdelight.common.tag.CompatibilityTags;
 
 import javax.annotation.Nullable;
 import java.util.List;
@@ -77,6 +78,14 @@ public class BDItemTagProvider extends ItemTagsProvider
 		//tag(BnCTags.CHEESE_WEDGES).add(BrewersItems.FROSTSTONE_CHEESE_WEDGE.get());
 		
 		addIngredientTags();
+		addSeasonTags();
+	}
+	
+	private void addSeasonTags()
+	{
+		tag(CompatibilityTags.SERENE_SEASONS_SPRING_CROPS).add(BrewersItems.CATTAIL_ITEM.get());
+		tag(CompatibilityTags.SERENE_SEASONS_SUMMER_CROPS).add(BrewersItems.CATTAIL_ITEM.get());
+		tag(CompatibilityTags.SERENE_SEASONS_WINTER_CROPS).add(BrewersItems.SNOW_FUNGUS_ITEM.get());
 	}
 	
 	private void addIngredientTags()
